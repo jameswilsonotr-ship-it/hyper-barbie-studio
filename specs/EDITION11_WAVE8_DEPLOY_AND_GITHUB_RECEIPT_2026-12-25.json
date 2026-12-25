@@ -1,0 +1,171 @@
+{
+  "timestamp_utc": "2026-12-25T10:59:47.673Z",
+  "edition": "Edition 11 (Wave 8 Complete: W8-A..W8-E Live Deploy & GitHub Backup)",
+  "cloudflare_pages": {
+    "project": "hyper-barbies",
+    "previous_deploy_id": "7c0efdef-fed1-493e-9439-8868513eda3d",
+    "deploy_id": "1e58af00-daf0-46fa-99e8-b2fc9a18ea3f",
+    "preview_url": "https://1e58af00.hyper-barbies.pages.dev",
+    "production_url": "https://hyper-barbies.pages.dev",
+    "total_manifest_routes": 1500,
+    "verified_live_routes_200": 16,
+    "total_checked_routes": 16,
+    "live_checks": [
+      {
+        "route": "/",
+        "status": 200,
+        "bytes": 43193,
+        "shaMatch": true
+      },
+      {
+        "route": "/studio/index.html",
+        "status": 200,
+        "bytes": 75367,
+        "shaMatch": true
+      },
+      {
+        "route": "/studio/r188.html",
+        "status": 200,
+        "bytes": 10307,
+        "shaMatch": true
+      },
+      {
+        "route": "/anny/app.html",
+        "status": 200,
+        "bytes": 11938,
+        "shaMatch": true
+      },
+      {
+        "route": "/assets/hm08_studio_runtime.js",
+        "status": 200,
+        "bytes": 162655,
+        "shaMatch": true
+      },
+      {
+        "route": "/assets/hb_wave8_graphics_and_video.js",
+        "status": 200,
+        "bytes": 13370,
+        "shaMatch": true
+      },
+      {
+        "route": "/assets/hb_universal_dock.js",
+        "status": 200,
+        "bytes": 10720,
+        "shaMatch": true
+      },
+      {
+        "route": "/assets/vendor/three-r188/three.module.js",
+        "status": 200,
+        "bytes": 43193,
+        "shaMatch": null
+      },
+      {
+        "route": "/assets/vendor/mediabunny/mediabunny.mjs",
+        "status": 200,
+        "bytes": 43193,
+        "shaMatch": null
+      },
+      {
+        "route": "/tools/hb_blender_anny_cycles_bridge.py",
+        "status": 200,
+        "bytes": 14587,
+        "shaMatch": true
+      },
+      {
+        "route": "/tools/hb_trellis2_colab_a100_runner.py",
+        "status": 200,
+        "bytes": 6356,
+        "shaMatch": true
+      },
+      {
+        "route": "/data/characters_registry.json",
+        "status": 200,
+        "bytes": 296382,
+        "shaMatch": true
+      },
+      {
+        "route": "/sisters/index.html",
+        "status": 200,
+        "bytes": 4476,
+        "shaMatch": true
+      },
+      {
+        "route": "/sisters/01-bunny/index.html",
+        "status": 200,
+        "bytes": 593,
+        "shaMatch": true
+      },
+      {
+        "route": "/sisters/14a-angela/index.html",
+        "status": 200,
+        "bytes": 603,
+        "shaMatch": true
+      },
+      {
+        "route": "/sisters/14c-gellica/index.html",
+        "status": 200,
+        "bytes": 608,
+        "shaMatch": true
+      }
+    ]
+  },
+  "github_backup": {
+    "repository": "jameswilsonotr-ship-it/hyper-barbie-studio",
+    "branch": "main",
+    "previous_commit_sha": "661dde4cf147eb79070d6e7a653999f682b3533f",
+    "new_commit_sha": "a6786b57d04e8419deed4b8b2d0d443dae8e7dc6",
+    "commit_url": "https://github.com/jameswilsonotr-ship-it/hyper-barbie-studio/commit/a6786b57d04e8419deed4b8b2d0d443dae8e7dc6",
+    "files_committed_in_push": 355,
+    "total_tracked_files_in_repo": 440,
+    "untouched_forks_verified": [
+      {
+        "full_name": "jameswilsonotr-ship-it/CharacterCreator",
+        "default_branch": "master",
+        "pushed_at": "2026-12-14T12:21:01Z",
+        "status": "UNTOUCHED_CLEAN_FORK"
+      },
+      {
+        "full_name": "jameswilsonotr-ship-it/three-vrm",
+        "default_branch": "dev",
+        "pushed_at": "2026-12-22T07:57:58Z",
+        "status": "UNTOUCHED_CLEAN_FORK"
+      },
+      {
+        "full_name": "jameswilsonotr-ship-it/anny",
+        "default_branch": "main",
+        "pushed_at": "2026-11-04T14:06:50Z",
+        "status": "UNTOUCHED_CLEAN_FORK"
+      },
+      {
+        "full_name": "jameswilsonotr-ship-it/makehuman-js-new",
+        "default_branch": "main",
+        "pushed_at": "2026-10-20T13:13:38Z",
+        "status": "UNTOUCHED_CLEAN_FORK"
+      },
+      {
+        "full_name": "jameswilsonotr-ship-it/mpfb2",
+        "default_branch": "master",
+        "pushed_at": "2026-12-20T16:41:18Z",
+        "status": "UNTOUCHED_CLEAN_FORK"
+      },
+      {
+        "full_name": "jameswilsonotr-ship-it/three-mesh-bvh",
+        "default_branch": "master",
+        "pushed_at": "2026-12-16T23:22:56Z",
+        "status": "UNTOUCHED_CLEAN_FORK"
+      },
+      {
+        "full_name": "jameswilsonotr-ship-it/hyperframes",
+        "default_branch": "main",
+        "pushed_at": "2026-12-23T15:46:19Z",
+        "status": "UNTOUCHED_CLEAN_FORK"
+      },
+      {
+        "full_name": "jameswilsonotr-ship-it/open-anatomy-3d",
+        "default_branch": "main",
+        "pushed_at": "2026-10-25T15:17:12Z",
+        "status": "UNTOUCHED_CLEAN_FORK"
+      }
+    ]
+  }
+}

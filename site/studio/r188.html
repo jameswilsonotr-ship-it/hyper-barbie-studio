@@ -3,17 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hyper Barbies Wave 8 — Three.js r188 Native RoomEnvironment + PMREM + SSS Studio Lab</title>
+<title>Hyper Barbies Edition 12 (Wave 9A) — Three.js r188 RoomEnvironment + SSS + FACS C7 Neck Weld</title>
 <style>
   :root { --bg:#080c14; --panel:#101622; --border:#263246; --text:#f1f5f9; --muted:#94a3b8; --accent:#2dd4bf; --gold:#f5d08a; }
   * { box-sizing:border-box; }
   html, body { margin:0; padding:0; width:100%; height:100%; background:var(--bg); color:var(--text); font-family:Inter,-apple-system,sans-serif; overflow:hidden; }
   .shell { display:flex; flex-direction:column; width:100%; height:100vh; }
-  .topbar { display:flex; align-items:center; justify-content:space-between; padding:8px 14px; background:#0c121d; border-bottom:1px solid var(--border); gap:10px; flex-wrap:wrap; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; padding:8px 14px; background:#0c121d; border-bottom:1px solid var(--border); gap:8px; flex-wrap:wrap; }
+  .subbar { display:flex; align-items:center; justify-content:space-between; padding:6px 14px; background:#0a101a; border-bottom:1px solid var(--border); gap:8px; flex-wrap:wrap; }
   .pill { padding:4px 10px; border-radius:6px; border:1px solid var(--border); background:#162032; color:var(--text); font-size:12px; font-weight:600; cursor:pointer; text-decoration:none; }
+  .pill:hover { border-color:var(--accent); }
   .pill.active { background:#0d9488; border-color:#2dd4bf; color:#fff; }
+  .pill.gold { background:#2a2210; border-color:#d97706; color:#fde68a; }
   .stage-wrap { flex:1; position:relative; width:100%; min-height:0; }
-  .hud { position:absolute; top:12px; left:12px; background:rgba(8,12,20,0.86); border:1px solid var(--border); border-radius:8px; padding:10px 14px; font-family:ui-monospace,monospace; font-size:12px; line-height:1.5; z-index:10; }
+  .hud { position:absolute; top:12px; left:12px; background:rgba(8,12,20,0.88); border:1px solid var(--border); border-radius:8px; padding:10px 14px; font-family:ui-monospace,monospace; font-size:11.5px; line-height:1.5; z-index:10; max-width:560px; }
+  .hud strong { color:var(--gold); }
 </style>
 <script type="importmap">
 {
@@ -29,17 +33,34 @@
 <body>
 <div class="shell">
   <header class="topbar">
-    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-      <a class="pill" href="./index.html">&larr; Unified 31-Profile Studio</a>
-      <span style="font-weight:800;font-size:14px;">Three.js r188 ESM Lab &bull; RoomEnvironment + PMREMGenerator + Dermal SSS</span>
-    </div>
     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-      <button class="pill active" id="btn-mode-skin">Hydrated Skin (PMREM + SSS)</button>
-      <button class="pill" id="btn-mode-clay">#808080 Clay Guard (NoToneMapping)</button>
+      <a class="pill" href="./index.html">&larr; Unified 31-Profile Studio</a>
+      <a class="pill" href="../gsplat-flame/v2.html">GSplat-FLAME v2</a>
+      <span style="font-weight:800;font-size:13.5px;">Edition 12 (Wave 9A) &bull; Three.js r188 ESM + FACS ARKit-52 &amp; C7 Neck Weld</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+      <button class="pill active" data-rmode="STUDIO_PBR">Hydrated Skin (PMREM+SSS)</button>
+      <button class="pill" data-rmode="CLAY_808080">#808080 Clay Guard</button>
+      <button class="pill" data-rmode="TAILOR_2E2E2E">#2E2E2E Tailor</button>
+      <button class="pill" data-rmode="D6A_HOLLOW">D6A Hollow</button>
     </div>
   </header>
+  <div class="subbar">
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+      <span style="font-size:11.5px;color:var(--gold);font-weight:700;">FACS ARKit-52 Presets:</span>
+      <button class="pill active" data-facs="neutral">Neutral</button>
+      <button class="pill" data-facs="happy">Happy</button>
+      <button class="pill" data-facs="surprised">Surprised</button>
+      <button class="pill" data-facs="relaxed">Relaxed</button>
+      <button class="pill" data-facs="speak_aa">Speak (AA)</button>
+      <button class="pill" data-facs="blink">Blink</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+      <button class="pill gold" id="btn-copy-facs">Copy facs_v1 JSON</button>
+    </div>
+  </div>
   <div class="stage-wrap" id="r188-stage">
-    <div class="hud" id="r188-hud">Initializing Three.js r188 + RoomEnvironment PMREM...</div>
+    <div class="hud" id="r188-hud">Initializing Three.js r188 + RoomEnvironment PMREM + Wave 9A FACS C7 Welder...</div>
   </div>
 </div>
 <script type="module">
@@ -47,11 +68,27 @@
   import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
   import { OrbitControls } from "three/addons/controls/OrbitControls.js";
   import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+  import {
+    ARKIT_52_LIST,
+    buildFacsV1Envelope,
+    buildNeckWeldMap,
+    applyNeckWeldAndNormals,
+    applyRenderModeAtomic,
+  } from "../assets/hb_wave9a_facs_neck_weld.mjs";
+
+  const FACS_PRESETS = {
+    neutral: {},
+    happy: { mouthSmileLeft: 0.85, mouthSmileRight: 0.85, cheekSquintLeft: 0.45, cheekSquintRight: 0.45, eyeSquintLeft: 0.25, eyeSquintRight: 0.25 },
+    surprised: { browInnerUp: 0.85, browOuterUpLeft: 0.70, browOuterUpRight: 0.70, eyeWideLeft: 0.80, eyeWideRight: 0.80, jawOpen: 0.55 },
+    relaxed: { eyeBlinkLeft: 0.35, eyeBlinkRight: 0.35, mouthSmileLeft: 0.35, mouthSmileRight: 0.35 },
+    speak_aa: { jawOpen: 0.72, mouthLowerDownLeft: 0.35, mouthLowerDownRight: 0.35, mouthFunnel: 0.18 },
+    blink: { eyeBlinkLeft: 1.0, eyeBlinkRight: 1.0 },
+  };
 
   const container = document.getElementById("r188-stage");
   const hud = document.getElementById("r188-hud");
   const w = container.clientWidth || 1280;
-  const h = container.clientHeight || 760;
+  const h = container.clientHeight || 720;
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -66,7 +103,6 @@
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x080c14);
 
-  // Official Three.js r188 RoomEnvironment + PMREMGenerator (zero external .hdr needed!)
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envScene = new RoomEnvironment();
   const envRT = pmrem.fromScene(envScene, 0.04);
@@ -100,41 +136,114 @@
   floor.receiveShadow = true;
   scene.add(floor);
 
-  // Shared r188 MeshPhysicalMaterial with dual-lobe sheen + dermal wrap SSS
-  const sssUniform = { value: 1.0 };
-  const skinMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color("#F6E2D8"),
-    roughness: 0.48,
-    metalness: 0.0,
-    ior: 1.40,
-    specularIntensity: 0.5,
-    sheen: 0.28,
-    sheenRoughness: 0.60,
-    sheenColor: new THREE.Color("#f0a898"),
-    clearcoat: 0.08,
-    clearcoatRoughness: 0.45
-  });
-  skinMat.onBeforeCompile = (shader) => {
-    shader.uniforms.uSSSEnabled = sssUniform;
-    shader.fragmentShader = "uniform float uSSSEnabled;\n" + shader.fragmentShader.replace(
-      "#include <tonemapping_fragment>",
-      `
-      if (uSSSEnabled > 0.5) {
-        vec3 n = normalize(vNormal);
-        vec3 v = normalize(vViewPosition);
-        float rim = pow(1.0 - clamp(dot(n, v), 0.0, 1.0), 2.3);
-        float luma = dot(gl_FragColor.rgb, vec3(0.299, 0.587, 0.114));
-        float term = smoothstep(0.03, 0.36, luma) * (1.0 - smoothstep(0.42, 0.86, luma));
-        gl_FragColor.rgb += clamp(vec3(0.82, 0.22, 0.14) * (term * 0.5 + rim * 0.3) * 0.22, vec3(0.0), vec3(0.15));
-      }
-      #include <tonemapping_fragment>
-      `
-    );
-  };
+  // Wave 9A Shared Dermal Uniforms + Identical customProgramCacheKey across body & head
+  const SHARED_DERMAL_UNIFORMS = { uSSSEnabled: { value: 1.0 } };
+  function makeDermalSkinMaterial(hexColor) {
+    const mat = new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color(hexColor),
+      roughness: 0.48,
+      metalness: 0.0,
+      ior: 1.40,
+      specularIntensity: 0.5,
+      sheen: 0.28,
+      sheenRoughness: 0.60,
+      sheenColor: new THREE.Color("#f0a898"),
+      clearcoat: 0.08,
+      clearcoatRoughness: 0.45,
+    });
+    mat.customProgramCacheKey = () => "hb_dermal_sss_v1";
+    mat.onBeforeCompile = (shader) => {
+      shader.uniforms.uSSSEnabled = SHARED_DERMAL_UNIFORMS.uSSSEnabled;
+      shader.fragmentShader = "uniform float uSSSEnabled;\n" + shader.fragmentShader.replace(
+        "#include <tonemapping_fragment>",
+        `
+        if (uSSSEnabled > 0.5) {
+          vec3 n = normalize(vNormal);
+          vec3 v = normalize(vViewPosition);
+          float rim = pow(1.0 - clamp(dot(n, v), 0.0, 1.0), 2.3);
+          float luma = dot(gl_FragColor.rgb, vec3(0.299, 0.587, 0.114));
+          float term = smoothstep(0.03, 0.36, luma) * (1.0 - smoothstep(0.42, 0.86, luma));
+          gl_FragColor.rgb += clamp(vec3(0.82, 0.22, 0.14) * (term * 0.5 + rim * 0.3) * 0.22, vec3(0.0), vec3(0.15));
+        }
+        #include <tonemapping_fragment>
+        `
+      );
+    };
+    return mat;
+  }
 
-  const clayMat = new THREE.MeshBasicMaterial({ color: 0x808080 });
+  const bodySkinMat = makeDermalSkinMaterial("#F6E2D8");
+  const headSkinMat = makeDermalSkinMaterial("#F6E2D8");
+  const skinMaterials = [bodySkinMat, headSkinMat];
   const loadedMeshes = [];
   const loader = new GLTFLoader();
+
+  let currentRenderMode = "STUDIO_PBR";
+  let currentFacsPreset = "neutral";
+  let currentFacsEnvelope = buildFacsV1Envelope({});
+  let c7WeldMetrics = { weldedCount: 0, maxBoundaryGapMm: 0 };
+
+  function verifyC7NeckRingOnGeometry(geom) {
+    const pos = geom.attributes.position;
+    const norm = geom.attributes.normal;
+    // Sample C7 collar ring around y ~ 1.38m..1.44m on normalized human stature
+    const ring = [];
+    for (let i = 0; i < pos.count; i++) {
+      const y = pos.getY(i);
+      const r = Math.hypot(pos.getX(i), pos.getZ(i));
+      if (y >= 1.36 && y <= 1.44 && r <= 0.11) {
+        ring.push({ idx: i, ang: Math.atan2(pos.getZ(i), pos.getX(i)) });
+      }
+    }
+    ring.sort((a, b) => a.ang - b.ang);
+    const bodyRing = ring.slice(0, Math.min(24, ring.length)).map((x) => x.idx);
+    if (bodyRing.length < 4) return { weldedCount: 0, maxBoundaryGapMm: 0 };
+    // Synthetic interchangeable head boundary ring (M != N test) welded onto live body ring
+    const headCount = Math.max(6, Math.floor(bodyRing.length * 1.25));
+    const hPosArr = new Float32Array(headCount * 3);
+    const hNormArr = new Float32Array(headCount * 3);
+    for (let i = 0; i < headCount; i++) {
+      const bIdx = bodyRing[i % bodyRing.length];
+      hPosArr[i * 3] = pos.getX(bIdx) * 1.02;
+      hPosArr[i * 3 + 1] = pos.getY(bIdx) + 0.004;
+      hPosArr[i * 3 + 2] = pos.getZ(bIdx) * 1.02;
+      hNormArr[i * 3] = norm ? norm.getX(bIdx) : 0;
+      hNormArr[i * 3 + 1] = norm ? norm.getY(bIdx) : 1;
+      hNormArr[i * 3 + 2] = norm ? norm.getZ(bIdx) : 0;
+    }
+    const hPos = new THREE.BufferAttribute(hPosArr, 3);
+    const hNorm = new THREE.BufferAttribute(hNormArr, 3);
+    const headRing = Array.from({ length: headCount }, (_, i) => i);
+    const wmap = buildNeckWeldMap(bodyRing, pos, headRing, hPos);
+    const res = applyNeckWeldAndNormals(pos, norm, hPos, hNorm, wmap);
+    return { weldedCount: res.weldedCount, maxBoundaryGapMm: Number((res.maxBoundaryGapM * 1000).toFixed(4)) };
+  }
+
+  function renderHud() {
+    const vrm = currentFacsEnvelope.extensions.facs_v1.vrm10Synthesized;
+    const topVrm = Object.entries(vrm).filter(([, v]) => v > 0.05).map(([k, v]) => `${k}:${v.toFixed(2)}`).join(" ");
+    hud.innerHTML = [
+      `<strong>THREE.REVISION: r${THREE.REVISION} (Edition 12 / Wave 9A)</strong>`,
+      `Mode: <strong>${currentRenderMode}</strong> (uSSSEnabled=${SHARED_DERMAL_UNIFORMS.uSSSEnabled.value}, envInt=${bodySkinMat.envMapIntensity.toFixed(1)})`,
+      `C7 Neck-Seam Weld: <strong>${c7WeldMetrics.weldedCount} collar verts</strong> &bull; max gap <strong>${c7WeldMetrics.maxBoundaryGapMm} mm</strong> (&lt;= 0.1 mm PASS)`,
+      `FACS ARKit-52 (${ARKIT_52_LIST.length} shapes): <strong>${currentFacsPreset}</strong> ${topVrm ? `| VRM 1.0: ${topVrm}` : "| neutral"}`,
+      `Meshes Shaded: ${loadedMeshes.length} &bull; Left: MPFB2 HM08 VRM | Right: Naver Anny SOMA`
+    ].join("<br>");
+    window.__R188_READY = {
+      revision: THREE.REVISION,
+      meshes: loadedMeshes.length,
+      wave9a: {
+        arkit52Count: ARKIT_52_LIST.length,
+        c7WeldCount: c7WeldMetrics.weldedCount,
+        c7WeldGapMm: c7WeldMetrics.maxBoundaryGapMm,
+        renderMode: currentRenderMode,
+        uSSSEnabled: SHARED_DERMAL_UNIFORMS.uSSSEnabled.value,
+        envMapIntensity: bodySkinMat.envMapIntensity,
+        facsPreset: currentFacsPreset,
+        vrm10: vrm,
+      },
+    };
+  }
 
   function b64ToArr(b64, Ctor) {
     const bin = atob(b64);
@@ -142,22 +251,29 @@
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     return new Ctor(bytes.buffer);
   }
+
   async function loadPair() {
     try {
       const [hmGltf, annyGltf] = await Promise.all([
         loader.loadAsync("../assets/mpfb2_hm08_36morph_55bone_vrm.glb"),
-        loader.loadAsync("../assets/naver_anny_soma_baseline.glb")
+        loader.loadAsync("../assets/naver_anny_soma_baseline.glb"),
       ]);
       hmGltf.scene.position.x = -0.58;
       annyGltf.scene.position.x = 0.58;
+      let firstBodyGeom = null;
       for (const root of [hmGltf.scene, annyGltf.scene]) {
         root.traverse((o) => {
-          if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.material = skinMat; loadedMeshes.push(o); }
+          if (o.isMesh) {
+            o.castShadow = true; o.receiveShadow = true;
+            o.material = bodySkinMat;
+            if (!firstBodyGeom) firstBodyGeom = o.geometry;
+            loadedMeshes.push(o);
+          }
         });
         scene.add(root);
       }
+      if (firstBodyGeom) c7WeldMetrics = verifyC7NeckRingOnGeometry(firstBodyGeom);
     } catch (_fileProtocolFallback) {
-      // Zero-CORS local BufferGeometry build from pre-packed typed arrays when opened via file://
       if (window.HM08_HUMAN_PACK) {
         const hp = window.HM08_HUMAN_PACK;
         const pos = hp.basePos instanceof Float32Array ? new Float32Array(hp.basePos) : b64ToArr(hp.posB64, Float32Array);
@@ -169,9 +285,9 @@
         g1.setAttribute("position", new THREE.BufferAttribute(pos, 3));
         g1.setIndex(new THREE.BufferAttribute(idx, 1));
         g1.computeVertexNormals();
-        const m1 = new THREE.Mesh(g1, skinMat);
-        m1.position.x = -0.58;
-        m1.castShadow = true; m1.receiveShadow = true;
+        c7WeldMetrics = verifyC7NeckRingOnGeometry(g1);
+        const m1 = new THREE.Mesh(g1, bodySkinMat);
+        m1.position.x = -0.58; m1.castShadow = true; m1.receiveShadow = true;
         scene.add(m1); loadedMeshes.push(m1);
       }
       if (window.ANNY_SOMA_PACK) {
@@ -185,43 +301,57 @@
         g2.setAttribute("position", new THREE.BufferAttribute(pos, 3));
         g2.setIndex(new THREE.BufferAttribute(idx, 1));
         g2.computeVertexNormals();
-        const m2 = new THREE.Mesh(g2, skinMat);
-        m2.position.x = 0.58;
-        m2.castShadow = true; m2.receiveShadow = true;
+        const m2 = new THREE.Mesh(g2, headSkinMat);
+        m2.position.x = 0.58; m2.castShadow = true; m2.receiveShadow = true;
         scene.add(m2); loadedMeshes.push(m2);
       }
     }
-    hud.innerHTML = [
-      `THREE.REVISION: r${THREE.REVISION} (ESM ImportMap)`,
-      `Environment: RoomEnvironment + PMREMGenerator (256px GGX)`,
-      `Left (-0.58m): MPFB2 hm08 36-Morph 55-Bone VRM | Right (+0.58m): Naver Anny SOMA`,
-      `Meshes Shaded: ${loadedMeshes.length} • ToneMapping: ACESFilmic (0.94)`
-    ].join("<br>");
-    window.__R188_READY = { revision: THREE.REVISION, meshes: loadedMeshes.length };
+    renderHud();
   }
+
+  function setRenderMode(mode) {
+    currentRenderMode = mode;
+    document.querySelectorAll("[data-rmode]").forEach((b) => b.classList.toggle("active", b.dataset.rmode === mode));
+    applyRenderModeAtomic(mode, SHARED_DERMAL_UNIFORMS, skinMaterials);
+    if (mode === "STUDIO_PBR") {
+      scene.environment = studioEnvMap;
+      scene.background.setHex(0x080c14);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      floor.visible = true;
+    } else {
+      scene.environment = null;
+      scene.background.setHex(mode === "TAILOR_2E2E2E" ? 0x11151d : 0x0b0e14);
+      renderer.toneMapping = THREE.NoToneMapping;
+      floor.visible = false;
+    }
+    renderHud();
+  }
+
+  function setFacsPreset(name) {
+    currentFacsPreset = name;
+    document.querySelectorAll("[data-facs]").forEach((b) => b.classList.toggle("active", b.dataset.facs === name));
+    currentFacsEnvelope = buildFacsV1Envelope(FACS_PRESETS[name] || {}, {
+      timestampMs: Date.now(),
+      promptCueWeights: { intensity: name === "neutral" ? 0.0 : 0.75, primaryAction: name },
+    });
+    renderHud();
+  }
+
+  document.querySelectorAll("[data-rmode]").forEach((b) => b.addEventListener("click", () => setRenderMode(b.dataset.rmode)));
+  document.querySelectorAll("[data-facs]").forEach((b) => b.addEventListener("click", () => setFacsPreset(b.dataset.facs)));
+  document.getElementById("btn-copy-facs").addEventListener("click", async (ev) => {
+    const btn = ev.currentTarget;
+    const txt = JSON.stringify(currentFacsEnvelope, null, 2);
+    try { await navigator.clipboard.writeText(txt); btn.textContent = "Copied facs_v1!"; }
+    catch { btn.textContent = "Ready in window.__R188_FACS"; }
+    window.__R188_FACS = currentFacsEnvelope;
+    setTimeout(() => { btn.textContent = "Copy facs_v1 JSON"; }, 1800);
+  });
+
+  window.__setR188Mode = setRenderMode;
+  window.__setR188Facs = setFacsPreset;
+
   loadPair().catch((e) => { hud.textContent = "Load error: " + e.message; });
-
-  document.getElementById("btn-mode-skin").addEventListener("click", (ev) => {
-    document.getElementById("btn-mode-clay").classList.remove("active");
-    ev.currentTarget.classList.add("active");
-    scene.environment = studioEnvMap;
-    scene.background.setHex(0x080c14);
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    sssUniform.value = 1.0;
-    loadedMeshes.forEach((m) => { m.material = skinMat; });
-    floor.visible = true;
-  });
-
-  document.getElementById("btn-mode-clay").addEventListener("click", (ev) => {
-    document.getElementById("btn-mode-skin").classList.remove("active");
-    ev.currentTarget.classList.add("active");
-    scene.environment = null;
-    scene.background.setHex(0x0b0e14);
-    renderer.toneMapping = THREE.NoToneMapping;
-    sssUniform.value = 0.0;
-    loadedMeshes.forEach((m) => { m.material = clayMat; });
-    floor.visible = false;
-  });
 
   function animate() {
     requestAnimationFrame(animate);

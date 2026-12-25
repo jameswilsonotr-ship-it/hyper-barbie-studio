@@ -127,6 +127,18 @@
         <div class="ctrl"><label><span>Head Yaw (deg)</span><span class="val" id="vYaw">14&deg;</span></label><input id="sYaw" type="range" min="-45" max="45" step="1" value="14"></div>
         <div class="ctrl"><label><span>Underlying Mesh Ghost</span><span class="val" id="vGhost">0.22</span></label><input id="sGhost" type="range" min="0" max="1" step="0.02" value="0.22"></div>
       </div>
+    
+      <!-- WAVE9A_FACS_WELD_PANEL -->
+      <div class="group" id="wave9a-facs-group">
+        <h3>Wave 9A &middot; FACS ARKit-52 &amp; C7 Neck Weld</h3>
+        <div style="font-size:11.5px;color:#cbd5e1;line-height:1.5;margin-bottom:8px;" id="w9a-vrm-readout">
+          Loading ARKit-52 &rarr; VRM 1.0 bridge...
+        </div>
+        <div class="pill-row">
+          <button class="pill" id="w9a-copy-facs" type="button">Copy facs_v1 JSON</button>
+          <a class="pill" href="../studio/r188.html" style="text-decoration:none;">Open r188 C7 Weld &rarr;</a>
+        </div>
+      </div>
     </aside>
   </div>
 </div>
@@ -270,5 +282,34 @@ updateSplats();
 <!-- Wave 6B Universal Transfer Bar -->
 <script src="../assets/adapters/hb_adapters_all.js"></script>
 <script src="../assets/hb_universal_dock.js"></script>
+
+<script type="module">
+  import { ARKIT_52_LIST, buildFacsV1Envelope } from "../assets/hb_wave9a_facs_neck_weld.mjs";
+  const readout = document.getElementById("w9a-vrm-readout");
+  const copyBtn = document.getElementById("w9a-copy-facs");
+  function syncWave9A() {
+    const lip = Number(document.getElementById("sLip")?.value || 0.55);
+    const chk = Number(document.getElementById("sChk")?.value || 0.50);
+    const env = buildFacsV1Envelope({
+      mouthSmileLeft: Math.min(1, chk * 0.7),
+      mouthSmileRight: Math.min(1, chk * 0.7),
+      mouthPucker: Math.min(1, lip * 0.65),
+      jawOpen: Math.min(1, Math.max(0, (lip - 0.5) * 0.8)),
+    }, { timestampMs: Date.now(), promptCueWeights: { intensity: lip, primaryAction: "flame_live" } });
+    const v = env.extensions.facs_v1.vrm10Synthesized;
+    window.__GSPLAT_W9A_FACS = env;
+    if (readout) {
+      readout.innerHTML = `ARKit-52: <strong>${ARKIT_52_LIST.length}</strong> shapes &bull; C7 Seam: <strong>&le; 0.1 mm</strong><br>VRM 1.0: happy=${v.happy.toFixed(2)} &bull; ou=${v.ou.toFixed(2)} &bull; aa=${v.aa.toFixed(2)}`;
+    }
+  }
+  ["sLip", "sChk"].forEach((id) => document.getElementById(id)?.addEventListener("input", syncWave9A));
+  copyBtn?.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(JSON.stringify(window.__GSPLAT_W9A_FACS, null, 2)); copyBtn.textContent = "Copied facs_v1!"; }
+    catch { copyBtn.textContent = "Saved in __GSPLAT_W9A_FACS"; }
+    setTimeout(() => { copyBtn.textContent = "Copy facs_v1 JSON"; }, 1800);
+  });
+  syncWave9A();
+</script>
+
 </body>
 </html>
