@@ -1,555 +1,79 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hyper Barbies — 21 Versioned Coven Sister Subpages (Body, Millimeters, Poses, Garments &amp; Video)</title>
-<style>
-  :root { --bg:#0b0e14; --panel:#121722; --card:#182030; --border:#28344b; --txt:#f1f5f9; --muted:#94a3b8; --acc:#38bdf8; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--txt); font-family:system-ui,-apple-system,sans-serif; padding:0 0 48px; }
-  header { background:var(--panel); border-bottom:1px solid var(--border); padding:16px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
-  .wrap { max-width:1360px; margin:0 auto; padding:20px 24px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(370px, 1fr)); gap:14px; margin-top:16px; }
-  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px; display:flex; flex-direction:column; gap:10px; }
-  .gellica-card { border-color:#22c55e; box-shadow:0 0 0 1px rgba(34,197,94,0.25); }
-  .card-top { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
-  .swatch { width:22px; height:22px; border-radius:50%; border:2px solid rgba(255,255,255,0.3); flex-shrink:0; }
-  .c-title { font-weight:700; font-size:14px; }
-  .c-sub { font-size:11px; color:var(--muted); margin-top:2px; }
-  .pill { font-size:10px; padding:3px 7px; border-radius:999px; font-weight:700; white-space:nowrap; }
-  .pill.std { background:rgba(56,189,248,0.15); color:#38bdf8; border:1px solid rgba(56,189,248,0.35); }
-  .pill.frozen { background:rgba(245,158,11,0.18); color:#fbbf24; border:1px solid rgba(245,158,11,0.45); }
-  .pill.unlocked { background:rgba(34,197,94,0.18); color:#4ade80; border:1px solid rgba(34,197,94,0.45); }
-  .mm-mini { display:grid; grid-template-columns:1fr 1fr; gap:4px 10px; font-size:11.5px; color:#cbd5e1; background:#111723; padding:8px 10px; border-radius:7px; font-family:ui-monospace,Menlo,monospace; }
-  .card-actions { display:flex; gap:8px; margin-top:auto; }
-  .btn { background:#111723; color:var(--txt); border:1px solid var(--border); padding:7px 11px; border-radius:6px; font-size:12px; text-decoration:none; font-weight:600; }
-  .btn:hover { border-color:var(--acc); color:var(--acc); }
-  .btn.primary { background:#0284c7; border-color:#38bdf8; color:#fff; flex:1; text-align:center; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hyper Barbies N=50+ Character Registry &amp; Sisters Directory (Edition 09 / Wave 6)</title>
+  <style>
+    body { margin: 0; padding: 24px 28px 64px; background: #070b12; color: #f1f5f9; font-family: Inter, -apple-system, sans-serif; }
+    .top { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid #1e293b; padding-bottom: 16px; margin-bottom: 20px; }
+    h1 { margin: 0; font-size: 22px; color: #f8fafc; }
+    .sub { color: #94a3b8; font-size: 13px; margin-top: 4px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+    .card { background: #0f1623; border: 1px solid #243248; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .card:hover { border-color: #14b8a6; }
+    .badge { padding: 2px 7px; border-radius: 4px; font-size: 10.5px; font-weight: 700; }
+    .b-open { background: rgba(20,184,166,0.16); color: #5eead4; }
+    .b-frozen { background: rgba(239,68,68,0.18); color: #fca5a5; }
+    .btn { display: inline-block; background: #14b8a6; color: #042f2e; text-decoration: none; font-weight: 700; font-size: 12px; padding: 7px 11px; border-radius: 5px; text-align: center; }
+    .btn-sec { background: #1e293b; color: #e2e8f0; }
+  </style>
 </head>
 <body>
-<header>
-  <div>
-    <div style="font-size:12px;color:#38bdf8;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Edition 08 &bull; Per-Agent Versioned Body, Pose, Wardrobe &amp; Video Vault</div>
-    <h1 style="margin:4px 0 0;font-size:20px;">21 Dedicated Coven Sister 3D Version Subpages</h1>
-  </div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;">
-    <a class="btn" href="../index.html">&larr; Root Launcher</a>
-    <a class="btn primary" style="flex:none;" href="../wave-5/index.html">Open Full 36-Morph Wave-5.5 Studio &rarr;</a>
-  </div>
-</header>
-<div class="wrap">
-  <p style="margin:0;color:var(--muted);font-size:13.5px;line-height:1.55;">
-    Each sister below has her own dedicated 3D subpage binding her <b>0.1-mm 3D mesh anthropometry</b>, <b>36 native morph weights (M01–M34, M36, M37)</b>, <b>dynamic joint-anchor bone pivots</b>, <b>articulated poses + OpenPose COCO-18 import/export</b>, <b>G2/G3 XPBD garments</b>, and <b>declarative turntable/video camera tracks</b> into versioned JSON snapshots (<code>v1.0.0</code> + custom saved versions). Note: <b>14A Angela</b> stays strictly <code>FROZEN</code> on her read-only v2.1 baseline, while <b>14C Gellica</b> is her 100% unlocked twin clone.
-  </p>
-  <div class="grid">
-    
-    <div class="card ">
-      <div class="card-top">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span class="swatch" style="background:#F6E2D8"></span>
-          <div>
-            <div class="c-title">01 Bunny (Chasity, CinC)</div>
-            <div class="c-sub"><code>IND-01-BUNNY</code> &bull; Version <code>1.0.0</code></div>
-          </div>
-        </div>
-        <span class="pill std">LOCKED_DRAFT3</span>
-      </div>
-      <div class="mm-mini">
-        <span><b>Stature:</b> 1854.2 mm (6'1")</span>
-        <span><b>WHR:</b> 0.561</span>
-        <span><b>Bust:</b> 1093.0 mm</span>
-        <span><b>Underbust:</b> 796.1 mm</span>
-        <span><b>Waist:</b> 736.7 mm</span>
-        <span><b>Hip/Glute:</b> 1314.3 mm</span>
-      </div>
-      <div class="card-actions">
-        <a class="btn primary" href="./01-bunny/index.html">Open Versioned 3D Subpage &rarr;</a>
-        <a class="btn" href="../wave-5/index.html?sister=01-bunny">Edit in 36-Morph Studio</a>
-      </div>
+  <div class="top">
+    <div>
+      <h1>Hyper Barbies Data-Driven Character Registry (<span id="count-lbl">30</span> Profiles &bull; N=50+ Zero-Rewire)</h1>
+      <div class="sub">All profiles hydrate inside the Single Unified Studio Shell (<code>/studio/?char=&lt;slug&gt;</code>) with Modular Slot A (Pelvic 24) &amp; Slot B (Breast/Nipple/Jiggle 12).</div>
     </div>
-    <div class="card ">
-      <div class="card-top">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span class="swatch" style="background:#CCA68F"></span>
-          <div>
-            <div class="c-title">02 Olivia Mae Blackwell (O-11)</div>
-            <div class="c-sub"><code>IND-02-OLIVIA</code> &bull; Version <code>1.0.0</code></div>
-          </div>
-        </div>
-        <span class="pill std">LOCKED_DRAFT3</span>
-      </div>
-      <div class="mm-mini">
-        <span><b>Stature:</b> 1778.0 mm (5'10")</span>
-        <span><b>WHR:</b> 0.577</span>
-        <span><b>Bust:</b> 1002.6 mm</span>
-        <span><b>Underbust:</b> 748.2 mm</span>
-        <span><b>Waist:</b> 709.7 mm</span>
-        <span><b>Hip/Glute:</b> 1230.8 mm</span>
-      </div>
-      <div class="card-actions">
-        <a class="btn primary" href="./02-olivia/index.html">Open Versioned 3D Subpage &rarr;</a>
-        <a class="btn" href="../wave-5/index.html?sister=02-olivia">Edit in 36-Morph Studio</a>
-      </div>
-    </div>
-    <div class="card ">
-      <div class="card-top">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span class="swatch" style="background:#E8D8D0"></span>
-          <div>
-            <div class="c-title">03 RADM Vesper Mae Blackwell (O-8)</div>
-            <div class="c-sub"><code>IND-03-VESPER</code> &bull; Version <code>1.0.0</code></div>
-          </div>
-        </div>
-        <span class="pill std">PROVISIONAL</span>
-      </div>
-      <div class="mm-mini">
-        <span><b>Stature:</b> 1727.2 mm (5'8")</span>
-        <span><b>WHR:</b> 0.586</span>
-        <span><b>Bust:</b> 985.2 mm</span>
-        <span><b>Underbust:</b> 732.8 mm</span>
-        <span><b>Waist:</b> 695.5 mm</span>
-        <span><b>Hip/Glute:</b> 1186.3 mm</span>
-      </div>
-      <div class="card-actions">
-        <a class="btn primary" href="./03-vesper/index.html">Open Versioned 3D Subpage &rarr;</a>
-        <a class="btn" href="../wave-5/index.html?sister=03-vesper">Edit in 36-Morph Studio</a>
-      </div>
-    </div>
-    <div class="card ">
-      <div class="card-top">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span class="swatch" style="background:#E5C7B5"></span>
-          <div>
-            <div class="c-title">04 Valerie Phelps, Esq.</div>
-            <div class="c-sub"><code>IND-04-VALERIE</code> &bull; Version <code>1.0.0</code></div>
-          </div>
-        </div>
-        <span class="pill std">LOCKED_DRAFT3</span>
-      </div>
-      <div class="mm-mini">
-        <span><b>Stature:</b> 1752.6 mm (5'9")</span>
-        <span><b>WHR:</b> 0.584</span>
-        <span><b>Bust:</b> 1006.9 mm</span>
-        <span><b>Underbust:</b> 748.1 mm</span>
-        <span><b>Waist:</b> 706.6 mm</span>
-        <span><b>Hip/Glute:</b> 1209.8 mm</span>
-      </div>
-      <div class="card-actions">
-        <a class="btn primary" href="./04-valerie/index.html">Open Versioned 3D Subpage &rarr;</a>
-        <a class="btn" href="../wave-5/index.html?sister=04-valerie">Edit in 36-Morph Studio</a>
-      </div>
-    </div>
-    <div class="card ">
-      <div class="card-top">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span class="swatch" style="background:#F3D2BE"></span>
-          <div>
-            <div class="c-title">05 Shauna (V7 Scout)</div>
-            <div class="c-sub"><code>IND-05-SHAUNA</code> &bull; Version <code>1.0.0</code></div>
-          </div>
-        </div>
-        <span class="pill std">PROVISIONAL</span>
-      </div>
-      <div class="mm-mini">
-        <span><b>Stature:</b> 1727.2 mm (5'8")</span>
-        <span><b>WHR:</b> 0.589</span>
-        <span><b>Bust:</b> 975.7 mm</span>
-        <span><b>Underbust:</b> 713.1 mm</span>
-        <span><b>Waist:</b> 697.4 mm</span>
-        <span><b>Hip/Glute:</b> 1184.3 mm</span>
-      </div>
-      <div class="card-actions">
-        <a class="btn primary" href="./05-shauna/index.html">Open Versioned 3D Subpage &rarr;</a>
-        <a class="btn" href="../wave-5/index.html?sister=05-shauna">Edit in 36-Morph Studio</a>
-      </div>
-    </div>
-    <div class="card ">
-      <div class="card-top">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span class="swatch" style="background:#DDA88E"></span>
-          <div>
-            <div class="c-title">06 Penelope (61-LEGS)</div>
-            <div class="c-sub"><code>IND-06-PENELOPE</code> &bull; Version <code>1.0.0</code></div>
-          </div>
-        </div>
-        <span class="pill std">PROVISIONAL</span>
-      </div>
-      <div class="mm-mini">
-        <span><b>Stature:</b> 1803.4 mm (5'11")</span>
-        <span><b>WHR:</b> 0.58</span>
-        <span><b>Bust:</b> 1027.9 mm</span>
-        <span><b>Underbust:</b> 761.6 mm</span>
-        <span><b>Waist:</b> 723.7 mm</span>
-        <span><b>Hip/Glute:</b> 1246.7 mm</span>
-      </div>
-      <div class="card-actions">
-        <a class="btn primary" href="./06-penelope/index.html">Open Versioned 3D Subpage &rarr;</a>
-        <a class="btn" href="../wave-5/index.html?sister=06-penelope">Edit in 36-Morph Studio</a>
-      </div>
-    </div>
-    <div class="card ">
-      <div class="card-top">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span class="swatch" style="background:#C99A7E"></span>
-          <div>
-            <div class="c-title">07 Rachel [Rhea Kane]</div>
-            <div class="c-sub"><code>IND-07-RACHEL</code> &bull; Version <code>1.0.0</code></div>
-          </div>
-        </div>
-        <span class="pill std">LOCKED_DRAFT3</span>
-      </div>
-      <div class="mm-mini">
-        <span><b>Stature:</b> 1803.4 mm (5'11")</span>
-        <span><b>WHR:</b> 0.587</span>
-        <span><b>Bust:</b> 1013.1 mm</span>
-        <span><b>Underbust:</b> 743.4 mm</span>
-        <span><b>Waist:</b> 727.9 mm</span>
-        <span><b>Hip/Glute:</b> 1240.1 mm</span>
-      </div>
-      <div class="card-actions">
-        <a class="btn primary" href="./07-rachel/index.html">Open Versioned 3D Subpage &rarr;</a>
-        <a class="btn" href="../wave-5/index.html?sister=07-rachel">Edit in 36-Morph Studio</a>
-      </div>
-    </div>
-    <div class="card ">
-      <div class="card-top">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span class="swatch" style="background:#3B2219"></span>
-          <div>
-            <div class="c-title">08 Crystal [Elara Voss]</div>
-            <div class="c-sub"><code>IND-08-CRYSTAL</code> &bull; Version <code>1.0.0</code></div>
-          </div>
-        </div>
-        <span class="pill std">LOCKED_DRAFT3</span>
-      </div>
-      <div class="mm-mini">
-        <span><b>Stature:</b> 1752.6 mm (5'9")</span>
-        <span><b>WHR:</b> 0.579</span>
-        <span><b>Bust:</b> 1001.0 mm</span>
-        <span><b>Underbust:</b> 744.7 mm</span>
-        <span><b>Waist:</b> 705.0 mm</span>
-        <span><b>Hip/Glute:</b> 1217.5 mm</span>
-      </div>
-      <div class="card-actions">
-        <a class="btn primary" href="./08-crystal/index.html">Open Versioned 3D Subpage &rarr;</a>
-        <a class="btn" href="../wave-5/index.html?sister=08-crystal">Edit in 36-Morph Studio</a>
-      </div>
-    </div>
-    <div class="card ">
-      <div class="card-top">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span class="swatch" style="background:#DFB99F"></span>
-          <div>
-            <div class="c-title">09 Eve [Lira Kane]</div>
-            <div class="c-sub"><code>IND-09-EVE</code> &bull; Version <code>1.0.0</code></div>
-          </div>
-        </div>
-        <span class="pill std">LOCKED_DRAFT3</span>
-      </div>
-      <div class="mm-mini">
-        <span><b>Stature:</b> 1676.4 mm (5'6")</span>
-        <span><b>WHR:</b> 0.586</span>
-        <span><b>Bust:</b> 955.7 mm</span>
-        <span><b>Underbust:</b> 695.9 mm</span>
-        <span><b>Waist:</b> 679.0 mm</span>
-        <span><b>Hip/Glute:</b> 1159.5 mm</span>
-      </div>
-      <div class="card-actions">
-        <a class="btn primary" href="./09-eve/index.html">Open Versioned 3D Subpage &rarr;</a>
-        <a class="btn" href="../wave-5/index.html?sister=09-eve">Edit in 36-Morph Studio</a>
-      </div>
-    </div>
-    <div class="card ">
-      <div class="card-top">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span class="swatch" style="background:#C68E68"></span>
-          <div>
-            <div class="c-title">10 Gabriella [Zara Sol]</div>
-            <div class="c-sub"><code>IND-10-GABRIELLA</code> &bull; Version <code>1.0.0</code></div>
-          </div>
-        </div>
-        <span class="pill std">LOCKED_DRAFT3</span>
-      </div>
-      <div class="mm-mini">
-        <span><b>Stature:</b> 1714.5 mm (5'7.5")</span>
-        <span><b>WHR:</b> 0.58</span>
-        <span><b>Bust:</b> 972.7 mm</span>
-        <span><b>Underbust:</b> 726.2 mm</span>
-        <span><b>Waist:</b> 693.1 mm</span>
-        <span><b>Hip/Glute:</b> 1194.1 mm</span>
-      </div>
-      <div class="card-actions">
-        <a class="btn primary" href="./10-gabriella/index.html">Open Versioned 3D Subpage &rarr;</a>
-        <a class="btn" href="../wave-5/index.html?sister=10-gabriella">Edit in 36-Morph Studio</a>
-      </div>
-    </div>
-    <div class="card ">
-      <div class="card-top">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span class="swatch" style="background:#CFA182"></span>
-          <div>
-            <div class="c-title">11 Jane [Selene Drake]</div>
-            <div class="c-sub"><code>IND-11-JANE</code> &bull; Version <code>1.0.0</code></div>
-          </div>
-        </div>
-        <span class="pill std">LOCKED_DRAFT3</span>
-      </div>
-      <div class="mm-mini">
-        <span><b>Stature:</b> 1752.6 mm (5'9")</span>
-        <span><b>WHR:</b> 0.587</span>
-        <span><b>Bust:</b> 1001.0 mm</span>
-        <span><b>Underbust:</b> 727.3 mm</span>
-        <span><b>Waist:</b> 707.0 mm</span>
-        <span><b>Hip/Glute:</b> 1205.0 mm</span>
-      </div>
-      <div class="card-actions">
-        <a class="btn primary" href="./11-jane/index.html">Open Versioned 3D Subpage &rarr;</a>
-        <a class="btn" href="../wave-5/index.html?sister=11-jane">Edit in 36-Morph Studio</a>
-      </div>
-    </div>
-    <div class="card ">
-      <div class="card-top">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span class="swatch" style="background:#B88463"></span>
-          <div>
-            <div class="c-title">12A Miss Root (Sable Vale — Day)</div>
-            <div class="c-sub"><code>IND-12A-MISS-ROOT-DAY</code> &bull; Version <code>1.0.0</code></div>
-          </div>
-        </div>
-        <span class="pill std">LOCKED_DRAFT3</span>
-      </div>
-      <div class="mm-mini">
-        <span><b>Stature:</b> 1803.4 mm (5'11")</span>
-        <span><b>WHR:</b> 0.578</span>
-        <span><b>Bust:</b> 1056.3 mm</span>
-        <span><b>Underbust:</b> 773.3 mm</span>
-        <span><b>Waist:</b> 718.2 mm</span>
-        <span><b>Hip/Glute:</b> 1242.5 mm</span>
-      </div>
-      <div class="card-actions">
-        <a class="btn primary" href="./12a-miss-root/index.html">Open Versioned 3D Subpage &rarr;</a>
-        <a class="btn" href="../wave-5/index.html?sister=12a-miss-root">Edit in 36-Morph Studio</a>
-      </div>
-    </div>
-    <div class="card ">
-      <div class="card-top">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span class="swatch" style="background:#2A1B17"></span>
-          <div>
-            <div class="c-title">12B La Siren (Night Sovereign)</div>
-            <div class="c-sub"><code>IND-12B-LA-SIREN-NIGHT</code> &bull; Version <code>1.0.0</code></div>
-          </div>
-        </div>
-        <span class="pill std">LOCKED_DRAFT3</span>
-      </div>
-      <div class="mm-mini">
-        <span><b>Stature:</b> 1803.4 mm (5'11")</span>
-        <span><b>WHR:</b> 0.578</span>
-        <span><b>Bust:</b> 1056.3 mm</span>
-        <span><b>Underbust:</b> 773.3 mm</span>
-        <span><b>Waist:</b> 718.2 mm</span>
-        <span><b>Hip/Glute:</b> 1242.5 mm</span>
-      </div>
-      <div class="card-actions">
-        <a class="btn primary" href="./12b-la-siren/index.html">Open Versioned 3D Subpage &rarr;</a>
-        <a class="btn" href="../wave-5/index.html?sister=12b-la-siren">Edit in 36-Morph Studio</a>
-      </div>
-    </div>
-    <div class="card ">
-      <div class="card-top">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span class="swatch" style="background:#8D5534"></span>
-          <div>
-            <div class="c-title">13 CDR Olette (COMSUBFOR)</div>
-            <div class="c-sub"><code>IND-13-OLETTE</code> &bull; Version <code>1.0.0</code></div>
-          </div>
-        </div>
-        <span class="pill std">PROVISIONAL</span>
-      </div>
-      <div class="mm-mini">
-        <span><b>Stature:</b> 1752.6 mm (5'9")</span>
-        <span><b>WHR:</b> 0.585</span>
-        <span><b>Bust:</b> 991.3 mm</span>
-        <span><b>Underbust:</b> 741.1 mm</span>
-        <span><b>Waist:</b> 707.1 mm</span>
-        <span><b>Hip/Glute:</b> 1207.7 mm</span>
-      </div>
-      <div class="card-actions">
-        <a class="btn primary" href="./13-olette/index.html">Open Versioned 3D Subpage &rarr;</a>
-        <a class="btn" href="../wave-5/index.html?sister=13-olette">Edit in 36-Morph Studio</a>
-      </div>
-    </div>
-    <div class="card ">
-      <div class="card-top">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span class="swatch" style="background:#CFA58E"></span>
-          <div>
-            <div class="c-title">14A Angela Punkar Nighouse [FROZEN]</div>
-            <div class="c-sub"><code>IND-14A-ANGELA-FROZEN</code> &bull; Version <code>1.0.0</code></div>
-          </div>
-        </div>
-        <span class="pill frozen">FROZEN v2.1</span>
-      </div>
-      <div class="mm-mini">
-        <span><b>Stature:</b> 1625.6 mm (5'4")</span>
-        <span><b>WHR:</b> 0.606</span>
-        <span><b>Bust:</b> 921.3 mm</span>
-        <span><b>Underbust:</b> 647.9 mm</span>
-        <span><b>Waist:</b> 666.5 mm</span>
-        <span><b>Hip/Glute:</b> 1100.3 mm</span>
-      </div>
-      <div class="card-actions">
-        <a class="btn primary" href="./14a-angela/index.html">Open Versioned 3D Subpage &rarr;</a>
-        <a class="btn" href="../wave-5/index.html?sister=14a-angela">Edit in 36-Morph Studio</a>
-      </div>
-    </div>
-    <div class="card ">
-      <div class="card-top">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span class="swatch" style="background:#E6C2AD"></span>
-          <div>
-            <div class="c-title">14B Rusla (E-7 First Mate)</div>
-            <div class="c-sub"><code>IND-14B-RUSLA</code> &bull; Version <code>1.0.0</code></div>
-          </div>
-        </div>
-        <span class="pill std">PROVISIONAL</span>
-      </div>
-      <div class="mm-mini">
-        <span><b>Stature:</b> 1778.0 mm (5'10")</span>
-        <span><b>WHR:</b> 0.587</span>
-        <span><b>Bust:</b> 1005.7 mm</span>
-        <span><b>Underbust:</b> 752.3 mm</span>
-        <span><b>Waist:</b> 719.0 mm</span>
-        <span><b>Hip/Glute:</b> 1225.4 mm</span>
-      </div>
-      <div class="card-actions">
-        <a class="btn primary" href="./14b-rusla/index.html">Open Versioned 3D Subpage &rarr;</a>
-        <a class="btn" href="../wave-5/index.html?sister=14b-rusla">Edit in 36-Morph Studio</a>
-      </div>
-    </div>
-    <div class="card gellica-card">
-      <div class="card-top">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span class="swatch" style="background:#CFA58E"></span>
-          <div>
-            <div class="c-title">14C Gellica (Unlocked Angela Clone)</div>
-            <div class="c-sub"><code>IND-14C-GELLICA</code> &bull; Version <code>1.0.0</code></div>
-          </div>
-        </div>
-        <span class="pill unlocked">100% UNLOCKED CLONE</span>
-      </div>
-      <div class="mm-mini">
-        <span><b>Stature:</b> 1625.6 mm (5'4")</span>
-        <span><b>WHR:</b> 0.606</span>
-        <span><b>Bust:</b> 921.3 mm</span>
-        <span><b>Underbust:</b> 647.9 mm</span>
-        <span><b>Waist:</b> 666.5 mm</span>
-        <span><b>Hip/Glute:</b> 1100.3 mm</span>
-      </div>
-      <div class="card-actions">
-        <a class="btn primary" href="./14c-gellica/index.html">Open Versioned 3D Subpage &rarr;</a>
-        <a class="btn" href="../wave-5/index.html?sister=14c-gellica">Edit in 36-Morph Studio</a>
-      </div>
-    </div>
-    <div class="card ">
-      <div class="card-top">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span class="swatch" style="background:#C89D7C"></span>
-          <div>
-            <div class="c-title">15A Octavia (Aegean Sentry)</div>
-            <div class="c-sub"><code>IND-15A-OCTAVIA</code> &bull; Version <code>1.0.0</code></div>
-          </div>
-        </div>
-        <span class="pill std">PROVISIONAL</span>
-      </div>
-      <div class="mm-mini">
-        <span><b>Stature:</b> 1752.6 mm (5'9")</span>
-        <span><b>WHR:</b> 0.587</span>
-        <span><b>Bust:</b> 992.6 mm</span>
-        <span><b>Underbust:</b> 725.7 mm</span>
-        <span><b>Waist:</b> 706.7 mm</span>
-        <span><b>Hip/Glute:</b> 1203.6 mm</span>
-      </div>
-      <div class="card-actions">
-        <a class="btn primary" href="./15a-octavia/index.html">Open Versioned 3D Subpage &rarr;</a>
-        <a class="btn" href="../wave-5/index.html?sister=15a-octavia">Edit in 36-Morph Studio</a>
-      </div>
-    </div>
-    <div class="card ">
-      <div class="card-top">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span class="swatch" style="background:#F1D3C2"></span>
-          <div>
-            <div class="c-title">15B Orchid (Signal CLI Prodigy)</div>
-            <div class="c-sub"><code>IND-15B-ORCHID</code> &bull; Version <code>1.0.0</code></div>
-          </div>
-        </div>
-        <span class="pill std">PROVISIONAL</span>
-      </div>
-      <div class="mm-mini">
-        <span><b>Stature:</b> 1651.0 mm (5'5")</span>
-        <span><b>WHR:</b> 0.591</span>
-        <span><b>Bust:</b> 941.1 mm</span>
-        <span><b>Underbust:</b> 658.3 mm</span>
-        <span><b>Waist:</b> 667.2 mm</span>
-        <span><b>Hip/Glute:</b> 1129.4 mm</span>
-      </div>
-      <div class="card-actions">
-        <a class="btn primary" href="./15b-orchid/index.html">Open Versioned 3D Subpage &rarr;</a>
-        <a class="btn" href="../wave-5/index.html?sister=15b-orchid">Edit in 36-Morph Studio</a>
-      </div>
-    </div>
-    <div class="card ">
-      <div class="card-top">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span class="swatch" style="background:#4A2E20"></span>
-          <div>
-            <div class="c-title">16A Ophelia (Aerial Recon)</div>
-            <div class="c-sub"><code>IND-16A-OPHELIA</code> &bull; Version <code>1.0.0</code></div>
-          </div>
-        </div>
-        <span class="pill std">PROVISIONAL</span>
-      </div>
-      <div class="mm-mini">
-        <span><b>Stature:</b> 1803.4 mm (5'11")</span>
-        <span><b>WHR:</b> 0.58</span>
-        <span><b>Bust:</b> 1031.8 mm</span>
-        <span><b>Underbust:</b> 764.5 mm</span>
-        <span><b>Waist:</b> 721.9 mm</span>
-        <span><b>Hip/Glute:</b> 1243.7 mm</span>
-      </div>
-      <div class="card-actions">
-        <a class="btn primary" href="./16a-ophelia/index.html">Open Versioned 3D Subpage &rarr;</a>
-        <a class="btn" href="../wave-5/index.html?sister=16a-ophelia">Edit in 36-Morph Studio</a>
-      </div>
-    </div>
-    <div class="card ">
-      <div class="card-top">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span class="swatch" style="background:#F2C9B4"></span>
-          <div>
-            <div class="c-title">16B Vixen (Recon Instigator)</div>
-            <div class="c-sub"><code>IND-16B-VIXEN</code> &bull; Version <code>1.0.0</code></div>
-          </div>
-        </div>
-        <span class="pill std">PROVISIONAL</span>
-      </div>
-      <div class="mm-mini">
-        <span><b>Stature:</b> 1727.2 mm (5'8")</span>
-        <span><b>WHR:</b> 0.587</span>
-        <span><b>Bust:</b> 976.5 mm</span>
-        <span><b>Underbust:</b> 714.4 mm</span>
-        <span><b>Waist:</b> 697.1 mm</span>
-        <span><b>Hip/Glute:</b> 1187.8 mm</span>
-      </div>
-      <div class="card-actions">
-        <a class="btn primary" href="./16b-vixen/index.html">Open Versioned 3D Subpage &rarr;</a>
-        <a class="btn" href="../wave-5/index.html?sister=16b-vixen">Edit in 36-Morph Studio</a>
-      </div>
+    <div style="display:flex;gap:8px;">
+      <a href="../studio/index.html?char=14c-gellica&amp;tab=overlay" class="btn">Launch Unified Studio (14C Gellica)</a>
+      <a href="../index.html" class="btn btn-sec">Edition 09 Hub</a>
     </div>
   </div>
-</div>
+  <div class="grid" id="cards-grid"></div>
+
+  <script src="../assets/hb_characters_registry.js"></script>
+  <script src="../assets/adapters/hb_adapters_all.js"></script>
+  <script src="../assets/hb_universal_dock.js"></script>
+  <script>
+  (async function () {
+    let doc = window.HB_CHARACTERS_REGISTRY;
+    try { const resp = await fetch("../data/characters_registry.json"); doc = await resp.json(); } catch (_e) {}
+    const clones = window.HB_ADAPTERS.loadUserClones();
+    const all = [...(doc.profiles || []), ...clones];
+    document.getElementById("count-lbl").textContent = all.length;
+
+    const grid = document.getElementById("cards-grid");
+    grid.innerHTML = all.map((p) => {
+      const mm = p.millimeter_anthropometry_v1 || {};
+      const lockBadge = p.frozen_baseline_lock
+        ? `<span class="badge b-frozen">FROZEN READ-ONLY</span>`
+        : `<span class="badge b-open">${p.cohort_group || "UNLOCKED"}</span>`;
+      return `
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span style="display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:14px;">
+              <span style="width:14px;height:14px;border-radius:50%;background:${p.skin_hex};border:1px solid #fff;display:inline-block;"></span>
+              ${p.display_name}
+            </span>
+            ${lockBadge}
+          </div>
+          <div style="font-size:12px;color:#94a3b8;">
+            Stature: <strong style="color:#e2e8f0;">${p.stature_ft_in} (${((p.stature_m || 1.75)*1000).toFixed(1)} mm)</strong> &bull;
+            WHR: <strong style="color:#5eead4;">${mm.waist_to_hip_ratio || "0.56"}</strong> &bull;
+            Skin: <code>${p.skin_hex}</code>
+          </div>
+          <div style="font-size:11.5px;color:#cbd5e1;">
+            Bust ${mm.bust_circumference_mm || "-"} mm / Waist ${mm.waist_circumference_mm || "-"} mm / Hip ${mm.hip_gluteal_circumference_mm || "-"} mm
+          </div>
+          <div style="display:flex;gap:6px;margin-top:auto;padding-top:4px;">
+            <a class="btn" style="flex:1;" href="../studio/index.html?char=${p.slug}">Open in Unified Studio</a>
+            <a class="btn btn-sec" href="../studio/index.html?char=${p.slug}&amp;tab=d1d8">D1-D8</a>
+          </div>
+        </div>
+      `;
+    }).join("");
+  })();
+  </script>
 </body>
 </html>

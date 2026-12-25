@@ -1,0 +1,46 @@
+{
+  "edition": "Edition 09 (Wave 6 Unified N=50+ Dual-Overlay & Slot D0 -> D1..D8 Studio)",
+  "timestamp": "2026-12-25T06:35:00Z",
+  "js_uncaught_errors": 0,
+  "gellica_dual_overlays_and_bare_jiggle": {
+    "registryCount": 30,
+    "activeSlug": "14c-gellica",
+    "slotAVisible": true,
+    "slotBVisible": true,
+    "slotBMm": {
+      "nippleProjMm": 9.4,
+      "nippleDiaMm": 12.4,
+      "areolaDiaMm": 44.4,
+      "actualRatio": 0.279,
+      "areolaPuffMm": 1.1,
+      "cleavageImdMm": 14.2,
+      "tierProjectionMm": 73.2,
+      "tierVolumeCc": 810
+    },
+    "bareJiggleMm": 0.99,
+    "universalDockMounted": true
+  },
+  "clothing_gated_clamp_and_angela_frozen_clone31": {
+    "clothedJiggleMm": 1.38,
+    "clothedClampedUnder4Mm": true,
+    "slotAHiddenUnderCloth": true,
+    "angelaFrozen": true,
+    "slotADisabled": true,
+    "slotBDisabled": true,
+    "newRegistryCount": 31,
+    "newCloneSlug": "31-angela-unlocked-wave6-clone",
+    "newCloneUnlocked": true
+  },
+  "bunny_slot_d0_to_d1d8_exporter": {
+    "hasAll6Plates": true,
+    "envelopeSchema": "interop-bridge-envelope/v1",
+    "dec06Guard": "STRICT_SEPARATION_PRESERVED (Homegrown IND-*/AGENTIFY-* != Rockstar GAID-*)"
+  },
+  "universal_bus_jump_to_mpfb2": {
+    "dockPresent": true,
+    "statusText": "Loaded: 01 Bunny (Chasity, CinC)",
+    "handoffSlug": "01-bunny"
+  },
+  "legacy_sister_subpage_redirect": "/working_dir/c_1024de7fe7f992f3/artifacts/file_generation/ttl=63d/intermediate/ed06_site/studio/index.html?char=14c-gellica",
+  "status": "ALL_CHECKS_PASSED"
+}

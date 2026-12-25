@@ -1,25 +1,29 @@
-# Hyper Barbie Studio — Edition 08 (Wave 5.5 Complete Backup)
+# Hyper Barbie Studio — Edition 09 (Wave 6 Unified N=50+ Studio, Dual Modular Overlays & Slot D0 -> D1..D8 Bridge)
 
-Live Production Deployment: **https://hyper-barbies.pages.dev/**  
-Wave-5.5 21-Sister, Millimeter & OpenPose Studio: **https://hyper-barbies.pages.dev/wave-5/index.html**  
-21 Dedicated Per-Sister Version Subpages: **https://hyper-barbies.pages.dev/sisters/index.html**  
-14C Gellica (100% Unlocked Clone of 14A Angela): **https://hyper-barbies.pages.dev/sisters/14c-gellica/index.html**
+Live Production Hub: **https://hyper-barbies.pages.dev/**  
+Unified N=50+ Studio (14C Gellica + Dual Overlays): **https://hyper-barbies.pages.dev/studio/index.html?char=14c-gellica&tab=overlay**  
+Slot D0 -> D1..D8 Deterministic Exporter (01 Bunny): **https://hyper-barbies.pages.dev/studio/index.html?char=01-bunny&tab=d1d8**  
+30+ Data-Driven Sisters & Cohort Directory: **https://hyper-barbies.pages.dev/sisters/index.html**
 
-## Repository Contents (Complete Solid Backup)
+## Wave 6 (Edition 09) Locked OpenSpec Architecture (`OS6-Q1..OS6-Q8 = All Option A` + `Overlay Slot B`)
 
-- **`site/`** — Complete live Edition 08 web application (`89` files), including:
-  - `site/wave-5/index.html` — 36 native sparse body morphs (`M01`–`M34` + `M36` + `M37`), 21 human Coven profiles (`14A Angela [FROZEN]` + `14C Gellica [100% UNLOCKED]`), live `0.1 mm` anthropometry table, articulated 3D poses, `G2`/`G3` + `XPBD` drape solver, and non-destructive OpenPose JSON / ControlNet PNG / `.OBJ` bridge.
-  - `site/sisters/` — Directory + **21 dedicated `/sisters/<slug>/index.html` versioned subpages** binding body math, millimeter measurements, poses, clothing, and declarative video/turntable camera tracks into FNV-1a fingerprinted version snapshots.
-  - `site/assets/` — Binary glTF 2.0 `.glb` meshes (`mpfb2_hm08_36morph_53bone.glb`, `mpfb2_hm08_36morph_55bone_vrm.glb`, `hm08_intimate_overlay_def_m35.glb`, `mpfb2_hm08_female_baseline.glb`, `naver_anny_soma_baseline.glb`), `hm08_joint_anchors.json`, `hm08_piercing_tattoo_landmarks.json`, `coven_21_profiles_36morph_presets.json`, `hm08_human_pack.js`, `hm08_studio_runtime.js`, `hb_interop_bridge.js`, and `three_bundle.js`.
-  - All 12 real-mesh upgraded studio laboratories (`mpfb2/`, `anny/`, `three-xpbd/`, `coven-switcher/`, `wave-3/`, `wave-4/`, `makehuman-js/`, `ccapture/`, `gsplat-flame/`, `hyperframes/`, `metahuman-to-glb/`, `development/`).
-- **`tools/`** — All deterministic Python & Node compilers, `.glb` packers, millimeter cross-section calculators, handbook plate renderers, and headless Chromium WebGL verification scripts.
-- **`specs/`** — 21-Sister 36-Morph & Millimeter Presets JSON, 21-Sister Millimeter & Redline Book MD, 70-Page 3D Vertex & Bone Kits Handbook MD, Non-Destructive Multi-Repo Interop Architecture MD, and Master Task Plan.
-- **`pinned-repos/`** — 15 SHA-pinned upstream repositories (`fetch_pinned_repos.sh` + manifests). All upstream forks on `jameswilsonotr-ship-it` (`mpfb2`, `anny`, `CharacterCreator`, `three-vrm`, `makehuman-js-new`, `three-mesh-bvh`, `hyperframes`, `open-anatomy-3d`) remain **100% untouched** and interoperate non-destructively via `site/assets/hb_interop_bridge.js`.
-- **`qa-screenshots/`** — Verified Chromium WebGL renders of Wave 5.5 (`14C Gellica` + live millimeters + 3D OpenPose skeleton) and the 21-Sister Version Subpages.
+- **Single Unified `N=50+` Data-Driven Studio Shell (`site/studio/index.html` + `site/data/characters_registry.json`)**:
+  - 5 clean preset-card-first tabs (`1. Scale/mm`, `2. Body 36`, `3. Snap A+B`, `4. Pose/Cloth`, `5. D1-D8/Bus`).
+  - Ships with **30 built-in profiles** (`21` Coven human sisters + `9` Agentify Run 15 cohort `#22..#30`) and scales to `50 -> 200+` characters via pure JSON + `+ Clone Sister to Sandbox` + named Version Snapshots with zero HTML rewiring.
+  - Enforces strict read-only `FROZEN` baseline lock on `14A Angela` while keeping `14C Gellica` 100% unlocked.
+- **Dual Modular Barycentric Overlays (`0.000 mm` Seam Error Across Arbitrary Morphs, Heights & Poses)**:
+  - **Overlay Slot A (`site/assets/hm08_intimate_overlay_def_m35.glb`)**: `2,237`-vertex pelvic sub-mesh with `24` sparse morphs (`D1..D6, E1..E6, F1..F6, M35_1..M35_6`), `13` 3D AWG piercing sockets, and `5` UV tattoo zones.
+  - **Overlay Slot B (`site/assets/hm08_breast_nipple_areola_overlay.glb`)**: `5,714`-vertex subdivided anterior breast-cup plug-in with `12` sparse morphs (`NB_01..NB_12`: nipple projection `1.5-12.5 mm`, nipple diameter `7.0-16.0 mm`, `0.28` Nipple:Areola ratio lock, areola diameter `24-58 mm`, secondary mound puff, Montgomery micro-relief, skin-hex-harmonized pigment ring, upper/lower/lateral/medial poles, and 1-click `I-10 52.7mm/530cc` / `I-20 62.0mm/664cc` / `I-30 73.2mm/810cc` cards) + 3-mode `55`-bone `J_Sec_L/R_Bust1` SpringBone solver (`CLOTHING_GATED` default co-skinned 1:1 with `G2/G3` garments, `INSPECT_ONLY`, `ALWAYS_ON`).
+- **Universal Cross-App Transfer Bar (`site/assets/adapters/hb_adapters_all.js` + `site/assets/hb_universal_dock.js`)**:
+  - Mounted across `/studio/` and all 13 hosted laboratories (`Copy JSON`, `Paste JSON`, `Save File`, `Load File`, `#hb1=` URL hash permalink, and `Jump to App ->` via `localStorage` + `BroadcastChannel`).
+  - Non-destructively bridges `UNIVERSAL_V1`, `MPFB2`, `ANNY`, `POSEFORGE`, `OPENPOSE`, `VRM_55BONE`, `XPBD_CLOTH`, `CINEMA_VEO`, and `D1D8_BRIDGE` (`9/9` automated round-trip `PASS` via `node tools/test_all_adapters.mjs`) while keeping all 8 upstream forks on `jameswilsonotr-ship-it` 100% untouched on `main`.
+- **Deterministic `Slot D0 -> D1..D8` Studio Plate Exporter (`site/assets/hb_d1d8_plate_exporter.js`)**:
+  - Freezes `55`-bone SpringBones to static rest equilibrium and renders `0/45/90/180°` `#808080` Plain & `#2E2E2E` Tailor `D4` turnarounds, 5-layer interlocking jigsaw crops, `0.00%`-skin depth-occluded hollow `D6A` garments, headless `D7` rigs, `Q15` true-scale height-datum lineups, `COCO-18` OpenPose PNGs, and `DEC-06` isolated `interop-bridge-envelope/v1` JSON.
 
-## Run Locally in 1 Command
+## Run Locally & Verify Adapters
 
 ```bash
+node tools/test_all_adapters.mjs
 python3 -m http.server 8080 --directory site
-# Open http://localhost:8080/wave-5/index.html or http://localhost:8080/sisters/index.html
+# Open http://localhost:8080/studio/index.html?char=14c-gellica&tab=overlay
 ```

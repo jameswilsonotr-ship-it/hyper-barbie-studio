@@ -1,0 +1,15 @@
+schema: spec-driven
+project: hyper-barbies-3d-studio
+edition_baseline: edition-08-commit-23a4ba72
+canonical_drive_bay: "1-N06QOnSafTmma3PoGfD6CWjHmZIwKU-"
+dec_locks:
+  DEC-01: A
+  DEC-02: A
+  DEC-03: A
+  DEC-04: A
+  DEC-05: A
+  DEC-06: A
+  DEC-07: A
+  DEC-08: A
+  OS6-Q1..Q8: ALL_OPTION_A
+  OS6-SLOT-B-BREAST-JIGGLE: LOCKED_IN_WAVE_6A

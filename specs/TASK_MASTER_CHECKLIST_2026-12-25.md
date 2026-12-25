@@ -44,14 +44,27 @@
   - [x] **5C.2**: Run headless Chromium WebGL verification (`0` JS/WebGL errors, verify `.glb` downloads & pivot re-centering across `5'4"` Angela -> `5'10"` Olivia -> `6'1"` Bunny), deploy Edition 07 to `hyper-barbies.pages.dev`, and mirror all new `.glb`, JSON, and Markdown deliverables to Google Drive (`1-N06QOnSafTmma3PoGfD6CWjHmZIwKU-`).
 
 ## Part 4 — Wave 5.5 / Edition 08 (Gellica Clone, 21-Sister Millimeter Forms, Non-Destructive OpenPose Bridge, 21 Sister Version Subpages & Full GitHub Backup)
-- [/] **4.1 — `14C Gellica` Unlocked Clone & 21-Sister Millimeter Anthropometry (`build_wave5_5_gellica_mm_presets.py`)**:
+- [x] **4.1 — `14C Gellica` Unlocked Clone & 21-Sister Millimeter Anthropometry (`build_wave5_5_gellica_mm_presets.py`)**:
   - Clone `14A Angela Punkar Nighouse [FROZEN]` (`5'4"` / `1625.6 mm`, `#CFA58E`, full-C low-CoG baseline) into **`14C Gellica`** (`IND-14C-GELLICA`, spelled with a `G`, `frozen_baseline_lock: false`) with all 36 morph sliders, `V1..V4` variants, stature slider, poses, garments, and exports 100% unlocked.
   - Compute real 3D mesh cross-section millimeter anthropometry (`0.1 mm` precision across 16 anatomical girths/widths/projections + provisional `D/E/F + M35` millimeter overlay defaults) for all **21 human profiles**.
-- [ ] **4.2 — Non-Destructive Cross-Repo OpenPose / Preset Bridge & 21 Per-Sister Version Subpages (`build_wave5_5_interop_studio_and_sister_pages.py`)**:
+- [x] **4.2 — Non-Destructive Cross-Repo OpenPose / Preset Bridge & 21 Per-Sister Version Subpages (`build_wave5_5_interop_studio_and_sister_pages.py`)**:
   - Keep all upstream GitHub forks (`mpfb2`, `anny`, `CharacterCreator`, `three-vrm`, `makehuman-js-new`, `three-mesh-bvh`, `hyperframes`, `open-anatomy-3d`) 100% untouched; wire `assets/hb_interop_bridge.js` for non-destructive `Save/Load Preset JSON`, `Import/Export OpenPose COCO-18/BODY-25 3D & 2D JSON`, `Render ControlNet OpenPose PNG`, `Export Morphed & Posed .OBJ`, and `Export Hyperframes / Veo Shot JSON`.
   - Build `/sisters/index.html` and all **21 dedicated `/sisters/<slug>/index.html` versioned subpages** tying body morph math, millimeter measurements, poses, G2/G3 XPBD garments, and turntable/video camera motion into versioned snapshots (`v1.0.0` + user/agent `v1.x` versions).
-- [ ] **4.3 — Visual Chromium WebGL QA (`view_file` Eyes-On Inspection)**:
+- [x] **4.3 — Visual Chromium WebGL QA (`view_file` Eyes-On Inspection)**:
   - Run headless Chromium WebGL verification across `/index.html`, `/wave-5/index.html` (testing `14C Gellica` unlocked sliders + OpenPose skeleton + millimeter readout), `/sisters/index.html`, `/sisters/14a-angela/index.html`, and `/sisters/14c-gellica/index.html`; visually inspect captured PNG screenshots via `view_file`.
-- [ ] **4.4 — Full GitHub Backup Push (`jameswilsonotr-ship-it/hyper-barbie-studio`), Live Cloudflare Pages Deploy (`Edition 08`), and Google Drive Mirror**:
+- [x] **4.4 — Full GitHub Backup Push (`jameswilsonotr-ship-it/hyper-barbie-studio`), Live Cloudflare Pages Deploy (`Edition 08`), and Google Drive Mirror**:
   - Commit the complete live site (`site/`), `.glb` binaries, 21-sister presets & millimeter redline book, 70-page handbook Markdown, interop architecture docs, and all Python/Node builder scripts (`tools/`) to `jameswilsonotr-ship-it/hyper-barbie-studio@main` without mutating upstream forks.
   - Deploy Edition 08 to `https://hyper-barbies.pages.dev/` (strictly 3D lane only) and upload all updated Wave 5.5 / Edition 08 deliverables to Google Drive (`1-N06QOnSafTmma3PoGfD6CWjHmZIwKU-`).
+
+## Part 5: Wave 6 Formal OpenSpec Explore Session (2026-12-25)
+- [/] Enter `user:openspec-explore` v2.0.0 zero-mutation thinking-partner mode (0 mutations to live `hyper-barbies.pages.dev` or GitHub `main` until Bunny locks Wave-6 choices)
+- [/] Seed pinned Google Keep ballot `[OPENSPEC-EXPLORE] Hyper Barbies Wave 6 — Modular 24-Morph Overlay, N=50+ Unified UI, Universal Adapters & D1-D8 Bridge` (`OS6-Q1` through `OS6-Q8`)
+- [/] Author Wave-6 OpenSpec Explore Architecture & Q&A Markdown + compile Mandatory Turn PDF (`compile_and_render.py` + `view_file` visual QA)
+- [ ] Upload Turn PDF + raw `.md` spec to `My Drive / Vesper / hyper Barbies / 04_openspec` (`1-N06QOnSafTmma3PoGfD6CWjHmZIwKU-`) and pass `openspec_crossplay_linter.py --mode terminal_plain` (`exit 0`)
+- [x] Wave 6 OpenSpec Explore completed (`exit 0` Cross-Play `terminal_plain` linter pass): Turn PDF `1Y-l1LxZD_JR1ibUrhR9BcZ7znPZQazrT`, raw Markdown `1xZbZkcva6TZZL9lnEP3iernUiqgt86wX`, and pinned Google Keep ballot `[OPENSPEC-EXPLORE] Hyper Barbies Wave 6` staged awaiting Bunny's `OS6-Q1..OS6-Q8` lock.
+
+## Part 6: Wave 6 OpenSpec Crystallization & Dual-Overlay Lock (2026-12-25)
+- [x] Ingested CinC Bunny + Pirate Captain Olivia audit (`WAVE6_OPENSPEC_ANALYSIS_BREAST_JIGGLE_GAP_AND_OS6_RECS_2026-12-25.md`, `1TySQ3s1woxWvnGPe-d4Z565Uong3Aa__`) locking `OS6-Q1..OS6-Q8 = All Option A` and promoting **Overlay Slot B (Modular 12-Morph Breast / Nipple / Areola / Poles + 3-Mode 55-Bone SpringBone Jiggle)** straight into Wave 6A.
+- [x] Crystallized git-committed OpenSpec package `wave6-unified-studio-dual-overlays-and-d1d8-bridge` (`9/9` files `PASS` under `openspec_spark_validator.py --strict`, `0` errors, `0` warnings).
+- [x] Updated pinned Google Keep ballot to `[LOCKED]` and mirrored Turn PDF (`147SX1Us6iSfKsuUAWMUEAXoI2gSTLkCN`), `.zip` (`17gOE6HvELiS4yY5i6WfWx6XnLC2tEp2M`), and raw `.md` (`1lgM518wk0W0IlmyrUNt6ZSqERN4TV3Yf`) to `My Drive / Vesper / hyper Barbies / 04_openspec` (`exit 0` Cross-Play `terminal_plain` linter pass).
+- [ ] Ready on Bunny's go: Execute Wave 6A -> Wave 6B -> Wave 6C.
