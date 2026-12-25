@@ -1,0 +1,367 @@
+{
+  "spec_id": "HYPER_BARBIES_ADVANCED_SPEC_34_MORPHOLOGIES_AND_BASELINE_BIOMETRICS_v1",
+  "version": "1.0.0",
+  "date": "2026-12-24",
+  "status": "PROPOSED_FOR_RESEARCH_AND_WAVE5_PLANNING",
+  "supersedes": null,
+  "non_destructive_note": "Extends Edition 04 (15 Wave-2 modules / 540 Draft-3 blocks) into a 2-Tier Clinical Biometric Neutral Baseline + 34-Morphology / 7-Regional-Cluster architecture for Wave 5+.",
+  "architecture_two_tier": {
+    "layer_0_clinical_neutral_baseline": {
+      "concept": "Video-game character-creator style neutral human base mesh (hm08 19,158 total verts / 13,380 body verts; MPFB2 CC0 or NAVER Anny Apache-2.0) driven strictly by real clinical anthropometric parameters before any stylized hyper-proportion morphs are applied.",
+      "equation": "V_final(i) = V_neutral(i) + Delta_0(i; H, BMI, BF%, FFMI, Frame, E_Cooper) + sum_{k=M01..M34} w_k(i) * s(d_k(i)) * Delta_{k,perp}(i)",
+      "orthogonal_residual_rule": "Delta_{k,perp} = Delta_k - (<Delta_k, Delta_0> / (||Delta_0||^2 + eps)) * Delta_0, preventing double-counting between Layer-0 clinical mass and Layer-1 regional morphs.",
+      "c1_seam_blend": "s(t) = 3t^2 - 2t^3 with partition-of-unity normalization across cluster boundaries.",
+      "parameters": [
+        {
+          "id": "BIO-01",
+          "name": "Height (Stature)",
+          "symbol": "H (cm)",
+          "anchors": "Olivia 177.8 cm (5'10\"); Bunny 185.42 cm (6'1\"); Fixed 4.0-HU Pelvis Elongation Law (8.30-8.50 HU, 52.9-53.9% leg share)",
+          "role": "Global axial scale + sub-pelvic lower-extremity elongation below greater trochanter (never bobble-head scaling)."
+        },
+        {
+          "id": "BIO-02",
+          "name": "Body Mass Index (BMI)",
+          "symbol": "BMI = M_kg / H_m^2",
+          "anchors": "Decomposed into FFMI + FMI so muscle and adipose never conflate.",
+          "role": "Sets total soft-tissue volume envelope prior to fat/muscle partitioning."
+        },
+        {
+          "id": "BIO-03",
+          "name": "Body Fat Percentage",
+          "symbol": "BF% = (FM / M_kg) * 100",
+          "anchors": "Drives FMI = FM / H_m^2; athletic/dancer targets sit well below general-population mean.",
+          "role": "Controls subcutaneous adipose thickness along gynoid, mammary, and gluteofemoral pads and softens bony landmark contrast."
+        },
+        {
+          "id": "BIO-04",
+          "name": "Fat-Free Mass Index / Lean Muscle Ratio",
+          "symbol": "FFMI = FFM / H_m^2",
+          "anchors": "NHANES III female 1st-4th centile ref 13.54-14.03; FFMI + FMI === BMI.",
+          "role": "Drives skeletal muscle cross-section (deltoid, quad, gastrocnemius, gluteus maximus, erector spinae) independently of fat drape."
+        },
+        {
+          "id": "BIO-05",
+          "name": "Skeletal Frame Index",
+          "symbol": "R_SH = Biacromial/Biiliac; r = H / Wrist_cm",
+          "anchors": "Female wrist frame: Small r > 11.0, Medium 10.1-11.0, Large r < 10.1.",
+          "role": "Locks osteological joint-cube width (clavicles, ribcage base, iliac crest, wrist/ankle radii) without inflating muscle or fat."
+        },
+        {
+          "id": "BIO-06",
+          "name": "Soft-Tissue Elasticity & Cooper's Compliance",
+          "symbol": "E (kPa-MPa), nu ~ 0.49",
+          "anchors": "Adipose 0.43-3.6 kPa, Glandular 2.45-10 kPa, Skin 195-500 kPa, Cooper's ligaments 100 kPa FE / 5.8 +/- 4.2 MPa ex-vivo.",
+          "role": "Governs gravity sag (ptosis), jiggle damping, upper-pole slope, and cloth-indentation depth."
+        }
+      ],
+      "mathematical_guards": [
+        {
+          "guard": "Skeletal SDF Clamp (Rib-Cage Clipping)",
+          "rule": "phi_bone(V_final(i)) >= t_min_soft (3-5 mm at bony landmarks; scales with BF%) across ribs 5-12, sternum, iliac crest, sacrum."
+        },
+        {
+          "guard": "Signed Triangle Jacobian Check (Waist-to-Hip Pinch)",
+          "rule": "(e1' x e2') . n0 > 0.15 * ||e1 x e2||; violations trigger localized 2-ring cotangent Laplacian smoothing."
+        },
+        {
+          "guard": "Soft-Capped Saturation (Double-Inflation Guard)",
+          "rule": "||Delta_total(i)|| <= D_max(i) * tanh(||sum Delta_k|| / D_max(i)) after orthogonal residual projection."
+        },
+        {
+          "guard": "UV Stretch & Anisotropy Sentinel",
+          "rule": "Flag QA when isotropic stretch S > 1.35 or anisotropy A = sigma1/sigma2 > 1.50; trigger UV relaxation or tri-planar micro-detail."
+        }
+      ]
+    },
+    "layer_1_34_morphologies_in_7_clusters": [
+      {
+        "id": "M01",
+        "cluster": "C1: Global Proportions & Posture Frame",
+        "name": "Full-Body Allometric Proportions & Elongation",
+        "origin": "morph-proportions (Wave 1, Fixed-Pelvis 4.0-HU)",
+        "params": "8.40-8.45 HU (Bunny 6'1\"), leg share 52.5-53.9%, Cormic <=48%, WHR 0.53 stylized / 0.67-0.72 natural",
+        "baseline_mode": "Override"
+      },
+      {
+        "id": "M02",
+        "cluster": "C1: Global Proportions & Posture Frame",
+        "name": "Lumbar Lordosis & Sagittal Posture Coupling",
+        "origin": "morph-dimples-spine + Bay 46 posture vector",
+        "params": "Lumbar lordosis 45.5 deg S-curve, spinal furrow 6-14 mm, upright / forward45 / supine",
+        "baseline_mode": "Pin"
+      },
+      {
+        "id": "M03",
+        "cluster": "C2: Neck, Clavicle, Shoulder & Axilla",
+        "name": "Clavicular Ridge & Acromioclavicular (AC) Step",
+        "origin": "morph-clavicle-neck (Vol. 1 #01)",
+        "params": "2-finger clavicular depth, AC step offset, ridge salience",
+        "baseline_mode": "Pin"
+      },
+      {
+        "id": "M04",
+        "cluster": "C2: Neck, Clavicle, Shoulder & Axilla",
+        "name": "Suprasternal Notch & SCM V-Fossa",
+        "origin": "morph-clavicle-neck (Vol. 1 #02)",
+        "params": "42 deg sternocleidomastoid V-fossa angle, jugular notch depth",
+        "baseline_mode": "Pin"
+      },
+      {
+        "id": "M05",
+        "cluster": "C2: Neck, Clavicle, Shoulder & Axilla",
+        "name": "Infraclavicular Fossa (Mohrenheim's)",
+        "origin": "morph-clavicle-neck (Vol. 1 #03)",
+        "params": "Deltopectoral hollow depth inferior to lateral clavicle",
+        "baseline_mode": "Pin"
+      },
+      {
+        "id": "M06",
+        "cluster": "C2: Neck, Clavicle, Shoulder & Axilla",
+        "name": "Rolled Deltoid Cap",
+        "origin": "morph-clavicle-neck (Vol. 1 #04)",
+        "params": "Anterior/lateral swimmer deltoid radius & roll contour",
+        "baseline_mode": "Override"
+      },
+      {
+        "id": "M07",
+        "cluster": "C2: Neck, Clavicle, Shoulder & Axilla",
+        "name": "Axillary Fossa & Anterior/Posterior Folds",
+        "origin": "morph-axilla (Wave 2)",
+        "params": "Pec major anterior fold (1+0.35a, 0-165 deg), lat/teres posterior fold (2:1 scapulohumeral rhythm), vault concavity smoothstep(0.05,0.90,a)",
+        "baseline_mode": "Pin"
+      },
+      {
+        "id": "M08",
+        "cluster": "C2: Neck, Clavicle, Shoulder & Axilla",
+        "name": "Axillary Mound & Lateral Chest-Wall Tail",
+        "origin": "morph-axilla (Wave 2; PMC8830835)",
+        "params": "Decoupled 2-lobe Gaussian (axillary mound + lateral chest tail) with shoulder-protraction pinch crease",
+        "baseline_mode": "Pin"
+      },
+      {
+        "id": "M09",
+        "cluster": "C3: Upper Torso, Chest & Rib Cage",
+        "name": "Breast Footprint, Projection & Conus Taper",
+        "origin": "morph-region-c (Bay 46 V3 #1,#3,#5)",
+        "params": "P=62-73.2 mm, gamma=1.96-2.12, RW=115 mm vs BW=138 mm, IMD=18 mm, splay 18 deg, high_set_anchor 0.72-0.78, imf_y=-221.7 mm",
+        "baseline_mode": "Override"
+      },
+      {
+        "id": "M10",
+        "cluster": "C3: Upper Torso, Chest & Rib Cage",
+        "name": "Breast Pole Convexity, Pitch & Ptosis",
+        "origin": "morph-region-c (Bay 46 V3 #2,#4,#6)",
+        "params": "Pitch 22-26 deg, Mallucci 2D 45:55 (3D 35:65-41:59), firmness 0.84, ptosis drop 4.0 mm, Regnault Grade 0-III",
+        "baseline_mode": "Pin"
+      },
+      {
+        "id": "M11",
+        "cluster": "C3: Upper Torso, Chest & Rib Cage",
+        "name": "Nipple-Areola Complex (NAC) & L/R Asymmetry",
+        "origin": "morph-region-c (Bay 46 V3 #7,#8,#9)",
+        "params": "nacAD=40 mm, nacND=13 mm, nacNP=9 mm, AD/BW=0.290, I-10 530cc / I-20 664cc / I-30 810cc, dV 5-15%",
+        "baseline_mode": "Pin"
+      },
+      {
+        "id": "M12",
+        "cluster": "C3: Upper Torso, Chest & Rib Cage",
+        "name": "Rib Cage & Costal Arch [NEW EXPLICIT BREAKOUT]",
+        "origin": "Split from morph-region-b + morph-scapula-dorsal",
+        "params": "75 deg Gothic subcostal arch angle, ribs 5-9 serratus/oblique digitations (0.5+0.5a at 165 deg), 10th-12th floating-rib flank sink",
+        "baseline_mode": "Pin",
+        "explicit_breakout": true
+      },
+      {
+        "id": "M13",
+        "cluster": "C3: Upper Torso, Chest & Rib Cage",
+        "name": "Scapular Spine, Medial Wing & C7 Prominence",
+        "origin": "morph-scapula-dorsal (Wave 2; Vol. 1 #16)",
+        "params": "C7 spinous mound, scapular spine 15-22 deg, plate slides 1:2 with theta_ST, winging 0 mm flush to 4-10 mm pop",
+        "baseline_mode": "Pin"
+      },
+      {
+        "id": "M14",
+        "cluster": "C4: Abdomen, Waist, Pelvis & Posterior Glutes",
+        "name": "Abdomen / Abdominal Wall [NEW EXPLICIT BREAKOUT]",
+        "origin": "Split from morph-region-b (Vol. 1 #07,#08,#10)",
+        "params": "Supra-umbilical linea alba furrow, linea semilunaris 11-line (zero_six_pack_abs), 1.6:1 vertical oval umbilical hood",
+        "baseline_mode": "Override",
+        "explicit_breakout": true
+      },
+      {
+        "id": "M15",
+        "cluster": "C4: Abdomen, Waist, Pelvis & Posterior Glutes",
+        "name": "External Oblique Waist Pinch & Region-B S-Curve",
+        "origin": "morph-region-b (B1-B6, default B4)",
+        "params": "Lateral waist cinch (10th rib to iliac crest), rib-to-iliac S-curve overlap blend, B1-B6 tier scalar",
+        "baseline_mode": "Override"
+      },
+      {
+        "id": "M16",
+        "cluster": "C4: Abdomen, Waist, Pelvis & Posterior Glutes",
+        "name": "Iliac Crest & ASIS Pearls",
+        "origin": "morph-region-a (A1-A6, default A4)",
+        "params": "Iliac crest rim ~3.55 HU, ASIS bony pearls & hip-flexor dip, A1-A6 overlap blend",
+        "baseline_mode": "Pin"
+      },
+      {
+        "id": "M17",
+        "cluster": "C4: Abdomen, Waist, Pelvis & Posterior Glutes",
+        "name": "Inguinal V & Pelvic Mound (Mons / Pubis) [NEW EXPLICIT BREAKOUT]",
+        "origin": "Split from morph-region-a (Vol. 1 #12 + new mons breakout)",
+        "params": "38 deg inguinal supra-pelvic V-angle; mons pubis anterior projection (mm), height/width ratio, softness, C1 midline guard (numeric defaults pending DQ-04)",
+        "baseline_mode": "Pin",
+        "explicit_breakout": true
+      },
+      {
+        "id": "M18",
+        "cluster": "C4: Abdomen, Waist, Pelvis & Posterior Glutes",
+        "name": "Bitrochanteric Hip Flare & Trochanteric Depression",
+        "origin": "morph-region-a (Vol. 1 #13) + morph-thigh-adductor",
+        "params": "Max hip flare locked at 4.00 HU greater trochanter; toggleable lateral violin-hip Gaussian dip between 3.55 HU and 4.00 HU",
+        "baseline_mode": "Override"
+      },
+      {
+        "id": "M19",
+        "cluster": "C4: Abdomen, Waist, Pelvis & Posterior Glutes",
+        "name": "Sacral Dimples, Rhomboid & Posterior Glutes",
+        "origin": "morph-dimples-spine + morph-posterior-glutes",
+        "params": "S2 PSIS Dimples of Venus, 10x12 cm Rhomboid of Michaelis, 4.0 HU subgluteal crease (+8 to +15 deg upsweep), Pass-1 higher-cleft apple glute shelf",
+        "baseline_mode": "Override"
+      },
+      {
+        "id": "M20",
+        "cluster": "C5: Upper Limbs & Hands",
+        "name": "Brachial Envelope, Triceps & Medial Bicipital Sulcus",
+        "origin": "morph-brachium-forearm (Wave 2)",
+        "params": "Ant/post skinfold 1.09 / 2.14 cm, 3 triceps head Gaussians, medial bicipital sulcus [0.15, 0.85] humerus",
+        "baseline_mode": "Pin"
+      },
+      {
+        "id": "M21",
+        "cluster": "C5: Upper Limbs & Hands",
+        "name": "Carrying Angle (Cubitus Valgus) & Elbow Fossa",
+        "origin": "morph-brachium-forearm (PMC12831827)",
+        "params": "Female carrying angle 13.0-13.99 deg, gamma_eff = gamma_0 * max(0, cos phi_flex), cubital crease, olecranon + epicondylar dimples",
+        "baseline_mode": "Pin"
+      },
+      {
+        "id": "M22",
+        "cluster": "C5: Upper Limbs & Hands",
+        "name": "Forearm Radiocarpal Taper, Ulnar Pearl & Snuffbox",
+        "origin": "morph-brachium-forearm (Vol. 1 #22 micro)",
+        "params": "38% radiocarpal wrist taper, ulnar styloid pearl, thumb-extension-gated foveola radialis hollow",
+        "baseline_mode": "Pin"
+      },
+      {
+        "id": "M23",
+        "cluster": "C5: Upper Limbs & Hands",
+        "name": "Hand Macro, Knuckle Valleys & Palm Eminences",
+        "origin": "morph-hands + morph-hand-ungual",
+        "params": "0.75 HU elongated hand, long tapered fingers, soft knuckles, MCP dorsal valleys, parabolic web arches",
+        "baseline_mode": "Override"
+      },
+      {
+        "id": "M24",
+        "cluster": "C5: Upper Limbs & Hands",
+        "name": "Fingernail Plates & Transverse C-Curve",
+        "origin": "morph-hand-ungual (Q4.5 mandatory; PMC4659990)",
+        "params": "W/L=0.91+/-0.06, R_T 9.6/7.4/7.3/6.8/5.2 mm, 0.4 mm proximal fold tuck, 6 tip presets",
+        "baseline_mode": "Pin"
+      },
+      {
+        "id": "M25",
+        "cluster": "C6: Thigh, Knee & Lower Leg",
+        "name": "Upper Thigh Root & Adductor/Gracilis Aperture [NEW EXPLICIT BREAKOUT]",
+        "origin": "Split from morph-thigh-adductor (Vol. 1 #18)",
+        "params": "Proximal medial gracilis/adductor lobe, 28-33% medial thigh taper, upper-inner-thigh diamond aperture, subgluteal transition seam",
+        "baseline_mode": "Pin",
+        "explicit_breakout": true
+      },
+      {
+        "id": "M26",
+        "cluster": "C6: Thigh, Knee & Lower Leg",
+        "name": "Mid/Lateral Thigh IT Tract & Sartorius Ribbon",
+        "origin": "morph-thigh-adductor (Wave 2)",
+        "params": "Lateral IT-band longitudinal furrow, oblique ASIS-to-pes-anserinus sartorius ridge",
+        "baseline_mode": "Pin"
+      },
+      {
+        "id": "M27",
+        "cluster": "C6: Thigh, Knee & Lower Leg",
+        "name": "Quadriceps Staggered Peaks (VL vs VMO)",
+        "origin": "morph-thigh-adductor (Vol. 1 #19; PMC6301851)",
+        "params": "High lateral VL (~5.1 HU) vs low anteromedial VMO teardrop (~5.75 HU, 2.5-4.0 cm lower), sagittal femoral bow",
+        "baseline_mode": "Pin"
+      },
+      {
+        "id": "M28",
+        "cluster": "C6: Thigh, Knee & Lower Leg",
+        "name": "Patellar Shield, Q-Angle & Hoffa Dimples",
+        "origin": "morph-knee-popliteal (NBK459195)",
+        "params": "Female Q-angle 15-17 deg, heart-shaped patella (6.0-6.2 HU), suprapatellar hollow, twin Hoffa dimples (flatten >60 deg)",
+        "baseline_mode": "Pin"
+      },
+      {
+        "id": "M29",
+        "cluster": "C6: Thigh, Knee & Lower Leg",
+        "name": "Popliteal Fossa & Hamstring Tendon Cords",
+        "origin": "morph-knee-popliteal (Vol. 1 #20)",
+        "params": "Diamond posterior basin, medial & lateral hamstring tendon cords emerging 15-75 deg flexion",
+        "baseline_mode": "Pin"
+      },
+      {
+        "id": "M30",
+        "cluster": "C6: Thigh, Knee & Lower Leg",
+        "name": "Crural Shin Blade & Asymmetric Gastrocnemius Calf",
+        "origin": "morph-crural-ankle (PMC12179483)",
+        "params": "Crural Index 84-88%, peak girth upper 32-38% tibia, medial head 1.5-2.5 cm lower than lateral, calf-to-ankle 1.65-1.72",
+        "baseline_mode": "Pin"
+      },
+      {
+        "id": "M31",
+        "cluster": "C7: Ankle, Foot, Arch & Pedal Digits",
+        "name": "Bimalleolar Ankle Mortise & Achilles / Kager's Grooves",
+        "origin": "morph-crural-ankle (Vol. 1 #21; PMC12665644)",
+        "params": "16 deg oblique axis, lateral malleolus 1.0-1.4 cm lower & posterior (-12 mm Y, -9 mm Z), 12-15 mm Achilles cord, Kager's hollows",
+        "baseline_mode": "Pin"
+      },
+      {
+        "id": "M32",
+        "cluster": "C7: Ankle, Foot, Arch & Pedal Digits",
+        "name": "Foot Proportions, Medial Arch Vault & Heel Cup",
+        "origin": "morph-foot-toes-ungual (Wave 2)",
+        "params": "Foot-to-stature 14.5-15.0%, W/L ~38.8%, medial longitudinal arch vault, calcaneal heel taper, dorsal extensor tendons",
+        "baseline_mode": "Pin"
+      },
+      {
+        "id": "M33",
+        "cluster": "C7: Ankle, Foot, Arch & Pedal Digits",
+        "name": "High-Heel Plantarflexion / MTP Pose Coupling",
+        "origin": "morph-foot-toes-ungual (Wave 2)",
+        "params": "Coupled ankle +theta_heel & MTP -theta_heel: 0 deg Plantigrade -> 35 deg Demi-Pointe -> 55 deg Couture Heel Pitch",
+        "baseline_mode": "Override"
+      },
+      {
+        "id": "M34",
+        "cluster": "C7: Ankle, Foot, Arch & Pedal Digits",
+        "name": "Toe Digital Formula, Splay & Socketed Toenails",
+        "origin": "morph-foot-toes-ungual (Wave 2)",
+        "params": "Axial length vector (Egyptian / Greek / Roman), interdigital splay, 10 socketed toenail sub-meshes on hm08",
+        "baseline_mode": "Pin"
+      }
+    ]
+  },
+  "pinned_repos_summary": {
+    "total_repos": 12,
+    "wave1_count": 5,
+    "wave2_count": 7,
+    "github_mirror_repo": "https://github.com/jameswilsonotr-ship-it/hyper-barbie-studio",
+    "gaps_flagged": [
+      "No cloth/G2/G3 simulation repo is pinned in 03_pinned_repos yet.",
+      "Neither makehumancommunity/mpfb2 nor naver/anny (CC0 / Apache-2.0 neutral hm08 base mesh) is pinned in 03_pinned_repos yet.",
+      "M17 Pelvic Mound (mons/pubis) clinical numeric defaults (projection mm, width/height ratio) need explicit sign-off in DQ-04."
+    ]
+  }
+}

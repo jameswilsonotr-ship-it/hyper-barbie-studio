@@ -1,0 +1,175 @@
+[
+  {
+    "upstream": "alysachan830/aniface",
+    "url": "https://github.com/alysachan830/aniface",
+    "license": "MIT",
+    "head_commit_sha": "25b6f500f8e5f2f40547ac797471143c42087525",
+    "trimmed_media": false,
+    "zip_filename": "aniface@25b6f500f8e5.zip",
+    "bytes": 1644574,
+    "sha256": "e417b8d14eabcb281c0cebb821372a14780ff3962494188ab419e1e403a05906",
+    "zip_entries": 29,
+    "shard_count": 1,
+    "shards": [
+      {
+        "filename": "aniface@25b6f500f8e5.zip",
+        "bytes": 1644574,
+        "sha256": "e417b8d14eabcb281c0cebb821372a14780ff3962494188ab419e1e403a05906"
+      }
+    ]
+  },
+  {
+    "upstream": "spite/ccapture.js",
+    "url": "https://github.com/spite/ccapture.js",
+    "license": "MIT",
+    "head_commit_sha": "f4e25a7fca6216740f57c58907d8eda8c882a0ba",
+    "trimmed_media": false,
+    "zip_filename": "ccapture.js@f4e25a7fca62.zip",
+    "bytes": 201287,
+    "sha256": "7d996e02f9d80e04cd47d95a0beb249474128f4b3f74ca3ec6b345da11898814",
+    "zip_entries": 78,
+    "shard_count": 1,
+    "shards": [
+      {
+        "filename": "ccapture.js@f4e25a7fca62.zip",
+        "bytes": 201287,
+        "sha256": "7d996e02f9d80e04cd47d95a0beb249474128f4b3f74ca3ec6b345da11898814"
+      }
+    ]
+  },
+  {
+    "upstream": "arturwyroslak/face-to-blendshape-3d",
+    "url": "https://github.com/arturwyroslak/face-to-blendshape-3d",
+    "license": "MIT",
+    "head_commit_sha": "48cc0ea8de6a375e7bd1c574def325fa80fb748a",
+    "trimmed_media": false,
+    "zip_filename": "face-to-blendshape-3d@48cc0ea8de6a.zip",
+    "bytes": 579607,
+    "sha256": "e36491649b623c6199ee3d745cd3d2e9ad315b5014996cf4319778881dae0cb3",
+    "zip_entries": 14,
+    "shard_count": 1,
+    "shards": [
+      {
+        "filename": "face-to-blendshape-3d@48cc0ea8de6a.zip",
+        "bytes": 579607,
+        "sha256": "e36491649b623c6199ee3d745cd3d2e9ad315b5014996cf4319778881dae0cb3"
+      }
+    ]
+  },
+  {
+    "upstream": "myned-ai/gsplat-flame-avatar-renderer",
+    "url": "https://github.com/myned-ai/gsplat-flame-avatar-renderer",
+    "license": "MIT",
+    "head_commit_sha": "949ebac1b0df10b4eaa2e7569078584cbfb5522b",
+    "trimmed_media": false,
+    "zip_filename": "gsplat-flame-avatar-renderer@949ebac1b0df.zip",
+    "bytes": 1623660,
+    "sha256": "4a1c52f861fd02532e072d38096bbf491a3aaf51212e650a888c5539f101593f",
+    "zip_entries": 71,
+    "shard_count": 1,
+    "shards": [
+      {
+        "filename": "gsplat-flame-avatar-renderer@949ebac1b0df.zip",
+        "bytes": 1623660,
+        "sha256": "4a1c52f861fd02532e072d38096bbf491a3aaf51212e650a888c5539f101593f"
+      }
+    ]
+  },
+  {
+    "upstream": "smorchj/metahuman-to-glb",
+    "url": "https://github.com/smorchj/metahuman-to-glb",
+    "license": "MIT",
+    "head_commit_sha": "b08e91a9412ca5640ac02125e5d45050e0fe7559",
+    "trimmed_media": true,
+    "zip_filename": "metahuman-to-glb@b08e91a9412c-code-only.zip",
+    "bytes": 59878649,
+    "sha256": "7bd603ace3ba0de6dfbda957ded2fafec1eeb8a34d25a9cf65db3b95d41cc0eb",
+    "zip_entries": 203,
+    "shard_count": 9,
+    "shards": [
+      {
+        "filename": "metahuman-to-glb@b08e91a9412c-code-only.zip.part001",
+        "bytes": 7340032,
+        "sha256": "50c5e62ed59e21af0fe7603a2650d9ecb939a673bda1360bdc91324dddc5a6e4"
+      },
+      {
+        "filename": "metahuman-to-glb@b08e91a9412c-code-only.zip.part002",
+        "bytes": 7340032,
+        "sha256": "3d9d5c5ff9ec038716b2b60bdd0bdfed5967f63fa909482273ae66f523b9e131"
+      },
+      {
+        "filename": "metahuman-to-glb@b08e91a9412c-code-only.zip.part003",
+        "bytes": 7340032,
+        "sha256": "f59b3df4012d1d8b67efcc9718c6280aceb4b6210945598c473aa7e516cf5adf"
+      },
+      {
+        "filename": "metahuman-to-glb@b08e91a9412c-code-only.zip.part004",
+        "bytes": 7340032,
+        "sha256": "6c25caea76df5c85c102fb0259cc30beac3e95d91628ff8e9b5be23436280c7c"
+      },
+      {
+        "filename": "metahuman-to-glb@b08e91a9412c-code-only.zip.part005",
+        "bytes": 7340032,
+        "sha256": "da3db2ce811594356532e022d3b27d1190fca275ae4b5375637acef9200468e7"
+      },
+      {
+        "filename": "metahuman-to-glb@b08e91a9412c-code-only.zip.part006",
+        "bytes": 7340032,
+        "sha256": "5cd9f6f9f428d5d3393136cf16364438f8c5b4d99de28530b0bcc1eb5961ca5f"
+      },
+      {
+        "filename": "metahuman-to-glb@b08e91a9412c-code-only.zip.part007",
+        "bytes": 7340032,
+        "sha256": "20a5bc978f79adf5981ce8dfe3af3a804393699366cb92026277160e74e0b8d8"
+      },
+      {
+        "filename": "metahuman-to-glb@b08e91a9412c-code-only.zip.part008",
+        "bytes": 7340032,
+        "sha256": "c056762f2ba40683ea7035a1daf1d4fe236f7eb6be1b733a97dea62a9c42ee7c"
+      },
+      {
+        "filename": "metahuman-to-glb@b08e91a9412c-code-only.zip.part009",
+        "bytes": 1158393,
+        "sha256": "dac00ef68b80eecb1fda6142419d7be22118da5d188af92c9c6ad3adbaa51c42"
+      }
+    ]
+  },
+  {
+    "upstream": "sketchpunklabs/ossos",
+    "url": "https://github.com/sketchpunklabs/ossos",
+    "license": "MIT",
+    "head_commit_sha": "d1325d878f4875d0eafe42f8861a853263d57081",
+    "trimmed_media": false,
+    "zip_filename": "ossos@d1325d878f48.zip",
+    "bytes": 319674,
+    "sha256": "e39c8fb5e8a9170e8d7a0128f601da157f7a303558df2e5b5ccff2ff8a59715c",
+    "zip_entries": 176,
+    "shard_count": 1,
+    "shards": [
+      {
+        "filename": "ossos@d1325d878f48.zip",
+        "bytes": 319674,
+        "sha256": "e39c8fb5e8a9170e8d7a0128f601da157f7a303558df2e5b5ccff2ff8a59715c"
+      }
+    ]
+  },
+  {
+    "upstream": "wolfgangjblack/poseforge",
+    "url": "https://github.com/wolfgangjblack/poseforge",
+    "license": "MIT",
+    "head_commit_sha": "4e6606d559f7d191cc8e47101135961de84aa58e",
+    "trimmed_media": true,
+    "zip_filename": "poseforge@4e6606d559f7-code-only.zip",
+    "bytes": 3949157,
+    "sha256": "44edfc2d096e0cd36acbbbbc214fd66ae71013bf5284e65f72253d6c6f504e96",
+    "zip_entries": 88,
+    "shard_count": 1,
+    "shards": [
+      {
+        "filename": "poseforge@4e6606d559f7-code-only.zip",
+        "bytes": 3949157,
+        "sha256": "44edfc2d096e0cd36acbbbbc214fd66ae71013bf5284e65f72253d6c6f504e96"
+      }
+    ]
+  }
+]

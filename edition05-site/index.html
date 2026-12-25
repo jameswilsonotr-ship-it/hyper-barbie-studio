@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HYPER BARBIES — Edition 04 (4-Track Coven Switcher + Waves 1–4 + 31/31 OpenSpec + Stress Test)</title>
+<link rel="stylesheet" href="/assets/couture-press.css">
+</head>
+<body><div style="background:#11141B;padding:10px 16px;text-align:center;"><a href="/development/" style="background:#0E7490;color:#fff;padding:4px 9px;border-radius:6px;text-decoration:none;font-weight:700;">Development &amp; Code Q&amp;A</a> <a href="/development/clothing-test.html" style="background:#A16207;color:#fff;padding:4px 9px;border-radius:6px;text-decoration:none;font-weight:700;">G2/G3 Clothing Test</a> </div>
+<div class="lace-valance"><svg viewBox="0 0 1200 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,0 L1200,0 L1200,10 Q1175,26 1150,10 Q1125,26 1100,10 Q1075,26 1050,10 Q1025,26 1000,10 Q975,26 950,10 Q925,26 900,10 Q875,26 850,10 Q825,26 800,10 Q775,26 750,10 Q725,26 700,10 Q675,26 650,10 Q625,26 600,10 Q575,26 550,10 Q525,26 500,10 Q475,26 450,10 Q425,26 400,10 Q375,26 350,10 Q325,26 300,10 Q275,26 250,10 Q225,26 200,10 Q175,26 150,10 Q125,26 100,10 Q75,26 50,10 Q25,26 0,10 Z" fill="#130b1c" stroke="rgba(232,201,138,0.45)" stroke-width="1"/></svg></div>
+<div class="press-shell">
+  <nav aria-label="Wave &amp; Subpage Mobile Switcher" style="position:sticky;top:0;z-index:80;background:rgba(13,8,20,0.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(232,201,138,0.35);padding:.55rem .85rem;margin:-.5rem -1rem 1.25rem;display:flex;gap:.45rem;overflow-x:auto;-webkit-overflow-scrolling:touch;align-items:center;"><span style="font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--cyan-hud);letter-spacing:.08em;white-space:nowrap;margin-right:.25rem;">EDITION 04 NAV:</span><a class="nav-chip" href="/" style="border-color:var(--gold-champagne);color:#12091c;background:var(--gold-champagne);font-weight:700;;white-space:nowrap;">Hub Home</a><a class="nav-chip" href="/coven-switcher/app.html" style="border-color:rgba(232,201,138,0.38);;white-space:nowrap;">3D Coven Switcher (4 Specs)</a><a class="nav-chip" href="/openspec-locked/" style="border-color:rgba(232,201,138,0.38);;white-space:nowrap;">31/31 OpenSpec Locked</a><a class="nav-chip" href="/wave-1/" style="border-color:rgba(232,201,138,0.38);;white-space:nowrap;">Wave 1 · Core & 7 Apps</a><a class="nav-chip" href="/wave-2/" style="border-color:rgba(232,201,138,0.38);;white-space:nowrap;">Wave 2 · 15-Mod & 7 Apps</a><a class="nav-chip" href="/wave-3/" style="border-color:rgba(232,201,138,0.38);;white-space:nowrap;">Wave 3 · 3D Pose & 163/53 Rig</a><a class="nav-chip" href="/wave-4/" style="border-color:rgba(232,201,138,0.38);;white-space:nowrap;">Wave 4 · 4-Way CAD & Export</a><a class="nav-chip" href="/stress-test/" style="border-color:rgba(232,201,138,0.38);;white-space:nowrap;">Stress Test (160 Meshes)</a><a class="nav-chip" href="/coven-switcher/edition03.html" style="border-color:rgba(232,201,138,0.38);;white-space:nowrap;">Edition 03 Archive</a></nav>
+  <header class="masthead-bar">
+    <div class="masthead-left">
+      <span class="masthead-pill"><span class="led-dot"></span> CF PAGES LIVE</span>
+      <span id="cfg-edition">EDITION 04 · 4-TRACK COVEN SWITCHER (DRAFT 3 LOCKED) · WAVES 1–4 + 31/31 OPENSPEC + STRESS TEST</span>
+    </div>
+    <div class="masthead-right">
+      <a class="nav-chip" href="#coven-stage" style="border-color:var(--gold-champagne);color:var(--gold-champagne);">Coven 3D Switcher</a>
+      <a class="nav-chip" href="#repos">Wave 1 (7 Apps)</a>
+      <a class="nav-chip" href="#wave2-repos">Wave 2 (7 Apps)</a>
+      <a class="nav-chip" href="#matrix">14-App Matrix</a>
+      <button class="nav-chip" id="toggle-editor-btn" type="button">Edit Config</button>
+    </div>
+  </header>
+
+  <section id="editor-drawer" class="editor-drawer" aria-label="Live Site Config Editor">
+    <div class="stage-bar">
+      <span>EDITABLE FRONT-PAGE CONFIG (site_config.json)</span>
+      <div class="btn-row" style="margin:0">
+        <button class="btn btn-gold" id="apply-cfg-btn" type="button">Preview Changes Live</button>
+        <button class="btn btn-outline" id="dl-cfg-btn" type="button">Download site_config.json</button>
+      </div>
+    </div>
+    <p id="cfg-status-msg" style="margin:0 0 .75rem;color:var(--text-muted);font-size:.86rem;">
+      Vesper edits this site by updating <code>site_config.json</code> (mirrored in <code>Vesper/hyper Barbies/05_cloudflare_pages_site/</code>) and deploying via Cloudflare Pages Direct Upload.
+    </p>
+    <textarea id="cfg-textarea" spellcheck="false"></textarea>
+  </section>
+
+  <section class="hero">
+    <div class="hero-kicker" id="cfg-kicker">VESPER COUTURE-PRESS · LIVE 3D COVEN MORPHOLOGY LABORATORY</div>
+    <h1 id="cfg-headline">HYPER BARBIES</h1>
+    <p class="hero-sub" id="cfg-subhead">Interactive full-body 3D Coven Switcher keeping Vesper Spec v1, Olivia Spec v1 (Draft 1), and Olivia Spec v2 (Draft 2) strictly separated across all Original Eight sisters + Bunny & Vesper, backed by 14 live WebGL sandboxes.</p>
+    <div class="byline-strip" id="cfg-byline">
+      <span>PRESS: VESPER COUTURE-PRESS</span><span>NEW: 3D COVEN SWITCHER (10 MODELS × 3 SPECS × 4 VARIANTS)</span><span>SANDBOXES: 14 LIVE APPS (WAVE 1 + WAVE 2)</span><span>DRIVE TRUTH: VESPER / HYPER BARBIES</span><span>HOST: CLOUDFLARE PAGES</span>
+    </div>
+    <div class="btn-row" style="justify-content:center;margin-top:1.5rem;">
+      <a class="btn btn-gold" href="/coven-switcher/app.html" target="_blank" rel="noopener">Launch 4-Track 3D Coven Switcher ↗</a>
+      <a class="btn btn-outline" href="/wave-3/app.html" target="_blank" rel="noopener">Wave 3: 3D Pose &amp; 163/53 Rig ↗</a>
+      <a class="btn btn-outline" href="/wave-4/app.html" target="_blank" rel="noopener">Wave 4: 4-Way CAD &amp; Export ↗</a>
+      <a class="btn btn-outline" href="/openspec-locked/">31/31 OpenSpec &amp; Wave Map →</a>
+      <a class="btn btn-outline" href="/stress-test/">160-Mesh Stress Test →</a>
+    </div>
+  </section>
+
+  <!-- SECTION 0: LIVE EMBEDDED MULTI-CHARACTER 3D COVEN SWITCHER STAGE -->
+  <div class="section-head" id="coven-stage">
+    <div>
+      <div class="section-kicker">SECTION 0 · 4 STRICTLY SEPARATED TRACKS: VESPER v1 · OLIVIA D1 · OLIVIA D2 · OLIVIA DRAFT 3 LOCKED</div>
+      <h2>Interactive 3D Coven Morphology Switcher (10 Models × 4 Separated Specs × 4 Variants = 160 Presets)</h2>
+    </div>
+    <div class="btn-row" style="margin:0">
+      <a class="btn btn-gold" href="/coven-switcher/app.html" target="_blank" rel="noopener">Fullscreen Studio ↗</a>
+      <a class="btn btn-outline" href="/coven-switcher/app.html#persona=OG06&spec=VESPER_V1&mode=COMPARE_SPECS" target="_blank" rel="noopener">3D Spec Diff (Eve 5'6" vs Draft 2) ↗</a>
+    </div>
+  </div>
+
+  <section class="stage-wrap" style="margin-top:1rem;">
+    <div style="display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.65rem;align-items:center;">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--gold-champagne);margin-right:.3rem;">QUICK COVEN SELECT:</span>
+      <button class="nav-chip coven-jump-char" data-persona="OG01" type="button" style="border-color:var(--gold-champagne);color:var(--gold-champagne);">Olivia (5'10")</button><button class="nav-chip coven-jump-char" data-persona="OG02" type="button">Rachel (5'11")</button><button class="nav-chip coven-jump-char" data-persona="OG03" type="button">Valerie (5'9")</button><button class="nav-chip coven-jump-char" data-persona="OG04" type="button">Miss Root (5'11")</button><button class="nav-chip coven-jump-char" data-persona="OG05" type="button">Crystal (5'9")</button><button class="nav-chip coven-jump-char" data-persona="OG06" type="button">Eve (5'6")</button><button class="nav-chip coven-jump-char" data-persona="OG07" type="button">Jane (5'10")</button><button class="nav-chip coven-jump-char" data-persona="OG08" type="button">Gabriella (5'8")</button><button class="nav-chip coven-jump-char" data-persona="IND01" type="button">Bunny (6'1")</button><button class="nav-chip coven-jump-char" data-persona="IND03" type="button">Vesper (5'8")</button>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.85rem;align-items:center;">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--cyan-hud);margin-right:.3rem;">SEPARATED SPEC TRACK:</span>
+      <button class="nav-chip coven-jump-spec" data-spec="VESPER_V1" type="button">0 · Vesper Spec v1 (Ed.03 Pair-Dossier)</button>
+      <button class="nav-chip coven-jump-spec" data-spec="OLIVIA_V1" type="button">1 · Olivia Spec v1 (Draft 1)</button>
+      <button class="nav-chip coven-jump-spec" data-spec="OLIVIA_V2" type="button">2 · Olivia Spec v2 (Draft 2)</button>
+      <button class="nav-chip coven-jump-spec" data-spec="OLIVIA_V3" type="button" style="border-color:var(--emerald-steel);color:var(--emerald-steel);font-weight:700;">3 · Olivia Spec v3 (Draft 3 LOCKED · Bay 25)</button>
+      <button class="nav-chip coven-jump-mode" data-mode="COMPARE_SPECS" type="button">Side-by-Side 3D Spec Diff</button>
+      <button class="nav-chip coven-jump-mode" data-mode="COMPARE_SISTERS" type="button">Side-by-Side 3D Sisters</button>
+    </div>
+    <div class="gold-frame" style="height:min(84vh,800px);">
+      <iframe id="coven-live-iframe" src="/coven-switcher/app.html" title="Hyper Barbies Live 3D Coven Switcher" loading="eager"></iframe>
+    </div>
+  </section>
+
+
+  <div class="section-head" id="waves-overview">
+    <div>
+      <div class="section-kicker">SECTION 0-B · UNLOCKED BY 31/31 KEEP BALLOTS (Q1.2=C, 30×A) · NON-DESTRUCTIVE SUBPAGES</div>
+      <h2>Waves 1, 2, 3 &amp; 4 + Locked OpenSpec &amp; End-to-End Stress Test</h2>
+    </div>
+  </div>
+  <section class="repo-grid" style="margin-bottom:2.2rem;">
+    <article class="repo-card">
+      <div class="repo-top"><span class="badge badge-live">31/31 KEEP LOCKED</span><span class="badge badge-lic">Q1.2=C · 30×A</span></div>
+      <h3>Locked OpenSpec &amp; Wave 1–5 Unlock Map</h3>
+      <div class="repo-slug">/openspec-locked/</div>
+      <p class="repo-desc">Complete 31-question Keep Ballot ledger across Ballots 1/4–4/4 showing how every answer unlocked Waves 1–4 and readies Phase-2 Wave 5.</p>
+      <div class="btn-row"><a class="btn btn-gold" href="/openspec-locked/">Open Subpage →</a></div>
+    </article>
+    <article class="repo-card">
+      <div class="repo-top"><span class="badge badge-live">WAVE 1 HUB</span><span class="badge badge-lic">7 LIVE APPS</span></div>
+      <h3>Wave 1 — Core Parametric CAD &amp; Full-Body Prior Art</h3>
+      <div class="repo-slug">/wave-1/</div>
+      <p class="repo-desc">Bay 46 v3, decoupled <code>morphometry-core</code>, 6'1"↔5'10" somatotype blend, and all 7 Wave-1 full-body sandboxes.</p>
+      <div class="btn-row"><a class="btn btn-gold" href="/wave-1/">Open Wave 1 →</a><a class="btn btn-outline" href="/bay46/app.html" target="_blank" rel="noopener">Bay 46 ↗</a></div>
+    </article>
+    <article class="repo-card">
+      <div class="repo-top"><span class="badge badge-live">WAVE 2 (2A/2B/2C)</span><span class="badge badge-lic">540/540 BLOCKS</span></div>
+      <h3>Wave 2 — 15-Module Full-Body &amp; 4-Track Switcher</h3>
+      <div class="repo-slug">/wave-2/</div>
+      <p class="repo-desc">All 15 Wave-2 micro-morphology modules (including restored Q4.5 <code>morph-hand-ungual</code>) across 9 profiles × 4 variants + 7 Wave-2 apps.</p>
+      <div class="btn-row"><a class="btn btn-gold" href="/wave-2/">Open Wave 2 →</a><a class="btn btn-outline" href="/coven-switcher/app.html" target="_blank" rel="noopener">4-Track App ↗</a></div>
+    </article>
+    <article class="repo-card">
+      <div class="repo-top"><span class="badge badge-live">WAVE 3 · LIVE 3D</span><span class="badge badge-lic">Q1.2=C · 163↔53 BONE</span></div>
+      <h3>Wave 3 — 3D Pose &amp; Dual-LOD Rig Studio</h3>
+      <div class="repo-slug">/wave-3/ &amp; /wave-3/app.html</div>
+      <p class="repo-desc">Canonical Poses <code>N/X/V/O/U</code>, 2:1 scapulohumeral elevation, cos(φ) carrying-angle extinction, and live 163-bone ↔ 53-bone rig toggle.</p>
+      <div class="btn-row"><a class="btn btn-gold" href="/wave-3/app.html" target="_blank" rel="noopener">Launch Wave 3 3D ↗</a><a class="btn btn-outline" href="/wave-3/">Wave 3 Page →</a></div>
+    </article>
+    <article class="repo-card">
+      <div class="repo-top"><span class="badge badge-live">WAVE 4 · LIVE 4-UP</span><span class="badge badge-lic">Q3.3–Q3.6 EXPORT</span></div>
+      <h3>Wave 4 — 4-Way Quadrant &amp; Multi-Format CAD Export</h3>
+      <div class="repo-slug">/wave-4/ &amp; /wave-4/app.html</div>
+      <p class="repo-desc">Synchronized <code>0/45/90/180°</code> &amp; <code>0/90/180/270°</code> 4-quadrant WebGL stage with client-side <code>.obj</code>, <code>.gltf</code>, <code>.svg</code>, 4-Up <code>.png</code> &amp; <code>.json</code> export.</p>
+      <div class="btn-row"><a class="btn btn-gold" href="/wave-4/app.html" target="_blank" rel="noopener">Launch Wave 4 3D ↗</a><a class="btn btn-outline" href="/wave-4/">Wave 4 Page →</a></div>
+    </article>
+    <article class="repo-card">
+      <div class="repo-top"><span class="badge badge-live">160 MESHES AUDITED</span><span class="badge badge-lic">EDITION 03 SAVED</span></div>
+      <h3>End-to-End Stress Test &amp; Edition 03 Archive</h3>
+      <div class="repo-slug">/stress-test/ &amp; /coven-switcher/edition03.html</div>
+      <p class="repo-desc">Full geometric, numerical, plantar-grounding, volume-monotonicity &amp; live edge HTTP-200 verification report, plus untouched Edition 03 archive.</p>
+      <div class="btn-row"><a class="btn btn-gold" href="/stress-test/">Stress Test Report →</a><a class="btn btn-outline" href="/coven-switcher/edition03.html" target="_blank" rel="noopener">Ed.03 Snapshot ↗</a></div>
+    </article>
+  </section>
+
+  <div class="section-head">
+    <div>
+      <div class="section-kicker">SECTION I · TWO-TRACK ARCHITECTURE</div>
+      <h2>Baseline Core &amp; 12-Repo Prior-Art Lab</h2>
+    </div>
+  </div>
+
+  <section class="feature-split">
+    <article class="feature-card">
+      <img src="/assets/card_morphometry_cad.jpg" alt="Bay 46 Parametric Morphometry CAD">
+      <div class="feature-body">
+        <span class="badge badge-live" style="align-self:flex-start;">DECOUPLED CORE VERIFIED · 3/3 TESTS</span>
+        <h3>Bay 46 v3 &amp; Full-Body Coven Switcher</h3>
+        <p>We generalized our pure <code>@hyper-barbie-studio/morphometry-core</code> breast engine into a full-body standing 3D Coven Studio modeling all Original Eight sisters plus Bunny and Vesper at true floor height with separated Vesper v1, Olivia Draft 1, and Olivia Draft 2 parameter selectors.</p>
+        <div class="btn-row">
+          <a class="btn btn-gold" href="/coven-switcher/app.html" target="_blank" rel="noopener">Open Coven Switcher ↗</a>
+          <a class="btn btn-outline" href="/bay46/app.html" target="_blank" rel="noopener">Open Bay 46 Torso CAD ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="feature-card">
+      <img src="/assets/card_prior_art_lab.jpg" alt="Twelve Prior-Art 3D, Posing, Facial & Capture Codebases">
+      <div class="feature-body">
+        <span class="badge badge-poly" style="align-self:flex-start;">12 PINNED REPOS · 14 LIVE SANDBOXES</span>
+        <h3>Outside-In Codebase Teardowns</h3>
+        <p>Every upstream prior-art repository (Wave 1 + Wave 2) is SHA-256 pinned in Google Drive (<code>Vesper/hyper Barbies/03_pinned_repos/</code>) and compiled into its own live Cloudflare Pages subpage so we can verify real runtime behavior, asset pipelines, and license boundaries directly in the browser.</p>
+        <div class="btn-row">
+          <a class="btn btn-gold" href="#repos">Wave 1 Apps (7) ↓</a>
+          <a class="btn btn-outline" href="#wave2-repos">Wave 2 Apps (7) ↓</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <div class="section-head" id="repos">
+    <div>
+      <div class="section-kicker">SECTION II-A · WAVE 1 HOSTED SUBPAGES</div>
+      <h2>Coven 3D Switcher, Core CAD &amp; Full-Body Sandboxes (7 Live Apps)</h2>
+    </div>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--cyan-hud);">CLICK LAUNCH FOR FULLSCREEN · CLICK ANALYSIS FOR TEARDOWN</span>
+  </div>
+
+  <section class="repo-grid" id="repo-grid">
+    <article class="repo-card">
+      <div class="repo-top">
+        <span class="badge badge-live">10 MODELS · 3 SPECS</span>
+        <span class="badge badge-lic">STRICT SPEC ISOLATION</span>
+      </div>
+      <h3>Coven 3D Switcher (Vesper v1 + Olivia v1/v2)</h3>
+      <div class="repo-slug">jameswilsonotr-ship-it/hyper-barbie-studio (coven-switcher)</div>
+      <p class="repo-desc">Full-body Three.js 3D Coven Switcher across all Original Eight sisters (OG01–OG08, including Miss Root 12A/12B) + Bunny (6'1") & Vesper (5'8"), keeping Vesper Spec v1, Olivia Draft 1, and Olivia Draft 2 strictly separated and selectable across all 4 variants.</p>
+      <div class="repo-hack">Procedural 60 FPS full-body Bay 46 V3 + Pass-1 Glute + Wave-2 (carrying angle, 16° ankle, 0°–55° Barbie heel, 20 nails) with side-by-side 3D Spec & Sister comparison modes.</div>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="/coven-switcher/app.html" target="_blank" rel="noopener">Launch Live App ↗</a>
+        <a class="btn btn-outline" href="/coven-switcher/">Outside-In Analysis →</a>
+      </div>
+    </article>
+    <article class="repo-card">
+      <div class="repo-top">
+        <span class="badge badge-live">LIVE STANDALONE 3D</span>
+        <span class="badge badge-lic">PROJECT BASELINE</span>
+      </div>
+      <h3>Bay 46 CAD Studio v3</h3>
+      <div class="repo-slug">jameswilsonotr-ship-it/hyper-barbie-studio</div>
+      <p class="repo-desc">Our 1,946-line procedural Three.js parametric breast morphometry studio with Bunny (-30%) ↔ Olivia (+20%) rig blending, clinical calipers, and Mallucci/Regnault telemetry.</p>
+      <div class="repo-hack">Zero-build standalone HTML hosted directly; pure math core extracted into @hyper-barbie-studio/morphometry-core (3/3 Node parity tests passing).</div>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="/bay46/app.html" target="_blank" rel="noopener">Launch Live App ↗</a>
+        <a class="btn btn-outline" href="/bay46/">Outside-In Analysis →</a>
+      </div>
+    </article>
+    <article class="repo-card">
+      <div class="repo-top">
+        <span class="badge badge-live">LIVE FULL 3D APP</span>
+        <span class="badge badge-lic">GPL-3.0 / CC0 OUTPUTS</span>
+      </div>
+      <h3>CharacterCreator</h3>
+      <div class="repo-slug">kblood/CharacterCreator</div>
+      <p class="repo-desc">Zero-build pure ESM Three.js character builder with base_body.glb, real-time cloth solver, breastphysics.js, hair assets, animations, and client-side GLB export.</p>
+      <div class="repo-hack">Served raw web/ + output/ (35.6 MiB, max GLB 8.2 MiB) directly on Cloudflare Pages with ?lang=en override and Three.js r170 CDN importmap.</div>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="/character-creator/app/web/index.html?lang=en" target="_blank" rel="noopener">Launch Live App ↗</a>
+        <a class="btn btn-outline" href="/character-creator/">Outside-In Analysis →</a>
+      </div>
+    </article>
+    <article class="repo-card">
+      <div class="repo-top">
+        <span class="badge badge-live">LIVE COMPILED REACT</span>
+        <span class="badge badge-lic">MIT / CC-BY 4.0</span>
+      </div>
+      <h3>Open Anatomy 3D</h3>
+      <div class="repo-slug">MervinR07/open-anatomy-3d</div>
+      <p class="repo-desc">React + Three.js interactive anatomical explorer with BVH raycasting, named-structure visibility layers, and male/female Z-Anatomy/BodyParts3D GLB meshes.</p>
+      <div class="repo-hack">Compiled workspace packages (tsup) + Vite demo with --base=/open-anatomy-3d/app/, bundling both male (7.6 MB) and female (8.1 MB) GLBs.</div>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="/open-anatomy-3d/app/" target="_blank" rel="noopener">Launch Live App ↗</a>
+        <a class="btn btn-outline" href="/open-anatomy-3d/">Outside-In Analysis →</a>
+      </div>
+    </article>
+    <article class="repo-card">
+      <div class="repo-top">
+        <span class="badge badge-poly">LIVE COMPILED STUDIO</span>
+        <span class="badge badge-lic">MIT</span>
+      </div>
+      <h3>Humanoit Studio</h3>
+      <div class="repo-slug">azakhary/humanoit</div>
+      <p class="repo-desc">Full-featured 3,019-file web character studio with Web Worker fitting, WASM hair groom solver, MediaPipe face vision, PBR skin shaders, and garment catalog.</p>
+      <div class="repo-hack">Node 18 workaround: injected a 3-line crypto.hash polyfill via NODE_OPTIONS to compile Vite 7's 4,968 modules into a 40 MB static edge bundle.</div>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="/humanoit/app/" target="_blank" rel="noopener">Launch Live App ↗</a>
+        <a class="btn btn-outline" href="/humanoit/">Outside-In Analysis →</a>
+      </div>
+    </article>
+    <article class="repo-card">
+      <div class="repo-top">
+        <span class="badge badge-sim">INTERACTIVE SANDBOX</span>
+        <span class="badge badge-lic">AGPLv3</span>
+      </div>
+      <h3>MakeHuman-JS</h3>
+      <div class="repo-slug">makehuman-js/makehuman-js</div>
+      <p class="repo-desc">Classic 2016 Three.js morph-target engine (Human, Targets, Factors, HumanModifier, EthnicSkinBlender) that pioneered browser-side parametric body sliders.</p>
+      <div class="repo-hack">Legacy Webpack 2 / Three.js r84 + external binary makehuman-data cannot run raw; built a live Three.js r170 morph-target sandbox + browsable upstream src/ mirror.</div>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="/makehuman-js/app.html" target="_blank" rel="noopener">Launch Live App ↗</a>
+        <a class="btn btn-outline" href="/makehuman-js/">Outside-In Analysis →</a>
+      </div>
+    </article>
+    <article class="repo-card">
+      <div class="repo-top">
+        <span class="badge badge-poly">LIVE COMPOSITION PLAYER</span>
+        <span class="badge badge-lic">APACHE-2.0</span>
+      </div>
+      <h3>Hyperframes</h3>
+      <div class="repo-slug">heygen-com/hyperframes</div>
+      <p class="repo-desc">HeyGen's 16-package HTML-to-video composition engine using GSAP timelines, deterministic frame capture, shader transitions, and declarative data-start/duration DOM clips.</p>
+      <div class="repo-hack">Extracted upstream kinetic-type HTML composition and wrapped it in a responsive 16:9 GSAP timeline scrubber for static edge playback.</div>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="/hyperframes/app.html" target="_blank" rel="noopener">Launch Live App ↗</a>
+        <a class="btn btn-outline" href="/hyperframes/">Outside-In Analysis →</a>
+      </div>
+    </article>
+  </section>
+
+  <div class="section-head" id="wave2-repos">
+    <div>
+      <div class="section-kicker">SECTION II-B · WAVE 2 EXPANSION SUBPAGES</div>
+      <h2>Posing, ARKit 52 Blendshapes, MetaHuman &amp; Capture Sandboxes (7 Live Apps)</h2>
+    </div>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--cyan-hud);">ALL SUBPAGE ROUTES VERIFIED HTTP 200</span>
+  </div>
+
+  <section class="repo-grid" id="repo-grid-wave2">
+    <article class="repo-card">
+      <div class="repo-top">
+        <span class="badge badge-live">LIVE VITE DEMO</span>
+        <span class="badge badge-lic">MIT</span>
+      </div>
+      <h3>AniFace — ARKit 52 Engine</h3>
+      <div class="repo-slug">alysachan830/aniface</div>
+      <p class="repo-desc">52-channel ARKit facial blendshape playback, timeline curves, and expression mixer compiled directly from upstream demo/ for Phase-2 facial FACS driving.</p>
+      <div class="repo-hack">Compiled upstream Vite demo cleanly with --base=/aniface/app/ and bundled RPM + raccoon head GLB blendshape rigs.</div>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="/aniface/app/" target="_blank" rel="noopener">Launch Live App ↗</a>
+        <a class="btn btn-outline" href="/aniface/">Outside-In Analysis →</a>
+      </div>
+    </article>
+    <article class="repo-card">
+      <div class="repo-top">
+        <span class="badge badge-poly">LIVE ESBUILD DEMO</span>
+        <span class="badge badge-lic">MIT</span>
+      </div>
+      <h3>CCapture.js — Deterministic Capture</h3>
+      <div class="repo-slug">spite/ccapture.js</div>
+      <p class="repo-desc">Deterministic frame-by-frame WebGL canvas capture for 4-way 90-degree orthographic plates, PNG sequences, and 30/60 FPS turntable videos.</p>
+      <div class="repo-hack">Built UMD bundles with esbuild and hosted full demo/ + Three.js/WebGL frame-locked capture examples on Cloudflare Pages.</div>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="/ccapture/app/demo/index.html" target="_blank" rel="noopener">Launch Live App ↗</a>
+        <a class="btn btn-outline" href="/ccapture/">Outside-In Analysis →</a>
+      </div>
+    </article>
+    <article class="repo-card">
+      <div class="repo-top">
+        <span class="badge badge-live">LIVE VITE + GLB</span>
+        <span class="badge badge-lic">MIT</span>
+      </div>
+      <h3>Face-to-Blendshape 3D</h3>
+      <div class="repo-slug">arturwyroslak/face-to-blendshape-3d</div>
+      <p class="repo-desc">Live MediaPipe FaceLandmarker driving 52 ARKit blendshapes directly onto a bundled Three.js head.glb (959 KB) in real time.</p>
+      <div class="repo-hack">Compiled via Vite with --base=/face-to-blendshape-3d/app/ and bundled head.glb for 100% client-side webcam-to-3D rigging.</div>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="/face-to-blendshape-3d/app/" target="_blank" rel="noopener">Launch Live App ↗</a>
+        <a class="btn btn-outline" href="/face-to-blendshape-3d/">Outside-In Analysis →</a>
+      </div>
+    </article>
+    <article class="repo-card">
+      <div class="repo-top">
+        <span class="badge badge-sim">LIVE ESM SANDBOX</span>
+        <span class="badge badge-lic">MIT</span>
+      </div>
+      <h3>GSplat FLAME Avatar Renderer</h3>
+      <div class="repo-slug">myned-ai/gsplat-flame-avatar-renderer</div>
+      <p class="repo-desc">Live ES module runtime and FLAME expression/pose vector inspector for 3D Gaussian Splatting photorealistic head avatars.</p>
+      <div class="repo-hack">Served prebuilt dist/gsplat-flame-avatar-renderer.esm.min.js inside an interactive FLAME expression & yaw/pitch control stage.</div>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="/gsplat-flame/app/" target="_blank" rel="noopener">Launch Live App ↗</a>
+        <a class="btn btn-outline" href="/gsplat-flame/">Outside-In Analysis →</a>
+      </div>
+    </article>
+    <article class="repo-card">
+      <div class="repo-top">
+        <span class="badge badge-poly">LIVE UE 5.6 + 5.7</span>
+        <span class="badge badge-lic">MIT</span>
+      </div>
+      <h3>MetaHuman-to-GLB Viewer</h3>
+      <div class="repo-slug">smorchj/metahuman-to-glb</div>
+      <p class="repo-desc">Native Three.js MetaHuman WebGL viewer gallery (Ada, Taro, Bo, Bruce) with UE 5.6/5.7 hair, iris, and subsurface skin shaders.</p>
+      <div class="repo-hack">Hosted viewer.js, mh_materials.json, and textures locally while streaming >25 MiB character GLBs from GitHub raw CDN.</div>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="/metahuman-to-glb/app/index.html" target="_blank" rel="noopener">Launch Live App ↗</a>
+        <a class="btn btn-outline" href="/metahuman-to-glb/">Outside-In Analysis →</a>
+      </div>
+    </article>
+    <article class="repo-card">
+      <div class="repo-top">
+        <span class="badge badge-live">LIVE 18+ DEMOS</span>
+        <span class="badge badge-lic">MIT</span>
+      </div>
+      <h3>OSSOS — IK & Retargeting Lab</h3>
+      <div class="repo-slug">sketchpunklabs/ossos</div>
+      <p class="repo-desc">Compiled Three.js & Babylon.js IK solvers, BVH retargeting, dual-quaternion skinning (preventing elbow/knee candy-wrapper pinch), and spring bones.</p>
+      <div class="repo-hack">Compiled full upstream site via Vite (--mode site --base=/ossos/app/) with custom launcher index across all 18+ IK/skinning demos.</div>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="/ossos/app/examples/threejs/005_ikrig.html" target="_blank" rel="noopener">Launch Live App ↗</a>
+        <a class="btn btn-outline" href="/ossos/">Outside-In Analysis →</a>
+      </div>
+    </article>
+    <article class="repo-card">
+      <div class="repo-top">
+        <span class="badge badge-poly">LIVE NEXT.JS 15</span>
+        <span class="badge badge-lic">MIT</span>
+      </div>
+      <h3>PoseForge — Bone & Timeline App</h3>
+      <div class="repo-slug">wolfgangjblack/poseforge</div>
+      <p class="repo-desc">Static Next.js 15 + React Three Fiber 3D pose studio with interactive bone gizmos, hierarchy panel, pose presets, and keyframe timeline.</p>
+      <div class="repo-hack">Compiled Next.js 15 static export (output: 'export', basePath: '/poseforge/app') running 100% client-side on Cloudflare Pages.</div>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="/poseforge/app/" target="_blank" rel="noopener">Launch Live App ↗</a>
+        <a class="btn btn-outline" href="/poseforge/">Outside-In Analysis →</a>
+      </div>
+    </article>
+  </section>
+
+  <div class="section-head" id="matrix">
+    <div>
+      <div class="section-kicker">SECTION III · OPENSPEC PRE-FLIGHT COMPARISON</div>
+      <h2>Complete 14-Sandbox Outside-In Architectural Matrix</h2>
+    </div>
+  </div>
+
+  <div class="matrix-wrap">
+    <table class="couture-table">
+      <thead>
+        <tr>
+          <th>Codebase</th>
+          <th>Wave / Stack</th>
+          <th>What to Adopt for Hyper Barbie Studio</th>
+          <th>Constraint / Architectural Boundary</th>
+          <th>License</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Coven 3D Switcher</strong></td>
+          <td>Edition 03 · Full-Body Three.js</td>
+          <td>10 distinct full-body Coven 3D models, separated Vesper v1 / Olivia Draft 1 / Olivia Draft 2 selectors, Duo 3D height &amp; spec diff</td>
+          <td>Procedural analytical rig ready to bind onto Layer-1 CC0 MPFB2/Anny <code>hm08</code> static GLB</td>
+          <td>Project Flagship</td>
+        </tr>
+        <tr>
+          <td><strong>Bay 46 v3</strong></td>
+          <td>W1 · Procedural Three.js</td>
+          <td><code>evalTorsoBase</code>, <code>evalBreastSide</code>, Plain↔Medical Rosetta Stone, Mallucci/Regnault calipers</td>
+          <td>Decoupled into <code>@hyper-barbie-studio/morphometry-core</code> for full-body Wave 1–2 scaling</td>
+          <td>Project Baseline</td>
+        </tr>
+        <tr>
+          <td><strong>CharacterCreator</strong></td>
+          <td>W1 · Pure ESM Three.js r170</td>
+          <td>Zero-build ESM modularity, <code>breastphysics.js</code>, Web Worker cloth solver, client-side GLB export</td>
+          <td>Morph-target body lacks clinical caliper telemetry &amp; socketed ungual sub-meshes</td>
+          <td>GPL-3.0 / CC0 outputs</td>
+        </tr>
+        <tr>
+          <td><strong>Open Anatomy 3D</strong></td>
+          <td>W1 · React + Three.js + BVH</td>
+          <td>Core/UI package split, BVH raycast landmark picking, toggleable osteology/myology layers</td>
+          <td>Static reference anatomy meshes — zero live parametric deformation</td>
+          <td>MIT / CC-BY 4.0</td>
+        </tr>
+        <tr>
+          <td><strong>Humanoit</strong></td>
+          <td>W1 · Vite 7 + Three.js + WASM</td>
+          <td>Worker-offloaded garment fitting, WASM hair groom solver, PBR skin shaders</td>
+          <td>Upstream asset pipeline expects desktop Node &gt;= 22.12; general avatar vs. clinical CAD</td>
+          <td>MIT</td>
+        </tr>
+        <tr>
+          <td><strong>MakeHuman-JS</strong></td>
+          <td>W1 · Three.js Morph Targets</td>
+          <td>Clean <code>Human</code> / <code>Targets</code> / <code>Factors</code> / <code>HumanModifier</code> separation; CC0 MPFB2 <code>hm08</code> lineage</td>
+          <td>Legacy 2016 Webpack 2 runtime &amp; AGPLv3 code (use 100% CC0 MPFB2/Anny <code>hm08</code> mesh only)</td>
+          <td>AGPLv3 (ref only)</td>
+        </tr>
+        <tr>
+          <td><strong>Hyperframes</strong></td>
+          <td>W1 · GSAP + HTML/Video</td>
+          <td>Declarative <code>data-start</code>/<code>data-duration</code> compositions for editorial lookbook &amp; turntable reels</td>
+          <td>2D/DOM composition timeline — pairs downstream of 3D WebGL viewport capture</td>
+          <td>Apache-2.0</td>
+        </tr>
+        <tr>
+          <td><strong>AniFace</strong></td>
+          <td>W2 · Vite + Three.js ARKit 52</td>
+          <td>52-channel ARKit facial blendshape curves &amp; FACS AU expression mixing</td>
+          <td>Head-only expression mixer — sockets onto Phase-2 neck datum seam</td>
+          <td>MIT</td>
+        </tr>
+        <tr>
+          <td><strong>CCapture.js</strong></td>
+          <td>W2 · Deterministic Canvas Capture</td>
+          <td>Frame-locked 30/60 FPS WebM, PNG sequence, and 4-way 90° orthographic turnaround capture</td>
+          <td>Client-side frame capturer — zero dropped frames even under heavy high-res supersampling</td>
+          <td>MIT</td>
+        </tr>
+        <tr>
+          <td><strong>Face-to-Blendshape 3D</strong></td>
+          <td>W2 · MediaPipe + Three.js GLB</td>
+          <td>Browser-native FaceLandmarker driving 52 ARKit blendshapes with zero backend server</td>
+          <td>Webcam tracking precision depends on lighting; ideal for live expression previewing</td>
+          <td>MIT</td>
+        </tr>
+        <tr>
+          <td><strong>GSplat FLAME</strong></td>
+          <td>W2 · 3DGS + FLAME ESM</td>
+          <td>Parametric FLAME expression/jaw/pose control vectors over 3D Gaussian Splatting heads</td>
+          <td>Requires <code>.ply</code>/<code>.splat</code> head assets; candidate for Phase-3 photoreal head hydration</td>
+          <td>MIT</td>
+        </tr>
+        <tr>
+          <td><strong>MetaHuman-to-GLB</strong></td>
+          <td>W2 · UE 5.6/5.7 Three.js Shaders</td>
+          <td>High-fidelity iris, hair strand, and subsurface skin material parameter blocks (<code>mh_materials.json</code>)</td>
+          <td>Raw MetaHuman GLBs are 40–76 MiB (streamed from CDN to stay under CF Pages 25 MiB cap)</td>
+          <td>MIT</td>
+        </tr>
+        <tr>
+          <td><strong>OSSOS</strong></td>
+          <td>W2 · Dual-Quaternion + IK Rig</td>
+          <td>Dual-Quaternion Skinning (eliminates popliteal/cubital pinch), 2:1 scapulohumeral &amp; ankle/heel IK</td>
+          <td>Pure math/rigging library — powers Layer-4 posing gizmos &amp; 0°↔55° Barbie heel pitch</td>
+          <td>MIT</td>
+        </tr>
+        <tr>
+          <td><strong>PoseForge</strong></td>
+          <td>W2 · Next.js 15 + R3F Studio</td>
+          <td>Interactive 3D bone gizmos, hierarchy outliner, pose library UX, and keyframe timeline</td>
+          <td>React Three Fiber UI reference for Layer-4 <code>N / X / V / O / U</code> pose studio</td>
+          <td>MIT</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer class="footer">
+    <span>HYPER BARBIES · VESPER COUTURE-PRESS EDITION 03 (3D COVEN SWITCHER + 14 SANDBOXES)</span>
+    <span>DRIVE SSoT: VESPER/HYPER BARBIES/05_CLOUDFLARE_PAGES_SITE</span>
+  </footer>
+</div>
+
+<script>
+let currentConfig = null;
+const drawer = document.getElementById('editor-drawer');
+const textarea = document.getElementById('cfg-textarea');
+const statusMsg = document.getElementById('cfg-status-msg');
+const covenIframe = document.getElementById('coven-live-iframe');
+
+function renderCard(r) {
+  const badgeClass = r.badge_class || 'badge-live';
+  const statusLabel = r.status_label || r.badge || r.tag || 'LIVE SANDBOX';
+  const license = r.license || 'MIT';
+  const title = r.title || r.id || 'Sandbox';
+  const repoSlug = r.repo_slug || r.repo || r.slug || '';
+  const summary = r.summary || r.description || '';
+  const cfHack = r.cf_hack || r.kicker || '';
+  const liveUrl = r.live_url || r.app_route || r.href || '/';
+  const analysisUrl = r.analysis_url || r.route || r.url || '/';
+  return `
+    <article class="repo-card">
+      <div class="repo-top">
+        <span class="badge ${badgeClass}">${statusLabel}</span>
+        <span class="badge badge-lic">${license}</span>
+      </div>
+      <h3>${title}</h3>
+      <div class="repo-slug">${repoSlug}</div>
+      <p class="repo-desc">${summary}</p>
+      ${cfHack ? `<div class="repo-hack">${cfHack}</div>` : ''}
+      <div class="btn-row">
+        <a class="btn btn-gold" href="${liveUrl}" target="_blank" rel="noopener">Launch Live App ↗</a>
+        <a class="btn btn-outline" href="${analysisUrl}">Outside-In Analysis →</a>
+      </div>
+    </article>`;
+}
+
+function renderFromConfig(cfg) {
+  currentConfig = cfg;
+  if (cfg.edition) document.getElementById('cfg-edition').textContent = cfg.edition;
+  if (cfg.kicker) document.getElementById('cfg-kicker').textContent = cfg.kicker;
+  if (cfg.headline) document.getElementById('cfg-headline').textContent = cfg.headline;
+  if (cfg.subhead) document.getElementById('cfg-subhead').textContent = cfg.subhead;
+  if (Array.isArray(cfg.byline)) {
+    document.getElementById('cfg-byline').innerHTML = cfg.byline.map(b => `<span>${b}</span>`).join('');
+  }
+  const repos = Array.isArray(cfg.repos) ? cfg.repos : [];
+  const hasWaves = repos.some(r => Number(r.wave) === 2);
+  const wave1 = hasWaves ? repos.filter(r => Number(r.wave || 1) === 1) : repos.slice(0, 7);
+  const wave2 = hasWaves ? repos.filter(r => Number(r.wave) === 2) : repos.slice(7);
+  document.getElementById('repo-grid').innerHTML = wave1.map(renderCard).join('');
+  const g2 = document.getElementById('repo-grid-wave2');
+  if (g2) g2.innerHTML = wave2.map(renderCard).join('');
+  textarea.value = JSON.stringify(cfg, null, 2);
+}
+
+fetch('/site_config.json?v=' + Date.now()).then(r => r.json()).then(renderFromConfig).catch(() => {});
+
+document.querySelectorAll('.coven-jump-char').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const pid = btn.getAttribute('data-persona');
+    document.querySelectorAll('.coven-jump-char').forEach(b => { b.style.borderColor = ''; b.style.color = ''; });
+    btn.style.borderColor = 'var(--gold-champagne)';
+    btn.style.color = 'var(--gold-champagne)';
+    if (covenIframe && covenIframe.contentWindow) {
+      covenIframe.contentWindow.postMessage({ type: 'COVEN_SWITCH', personaId: pid }, '*');
+    }
+  });
+});
+
+document.querySelectorAll('.coven-jump-spec').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const sid = btn.getAttribute('data-spec');
+    document.querySelectorAll('.coven-jump-spec').forEach(b => { b.style.borderColor = ''; b.style.color = ''; });
+    btn.style.borderColor = 'var(--cyan-hud)';
+    btn.style.color = 'var(--cyan-hud)';
+    if (covenIframe && covenIframe.contentWindow) {
+      covenIframe.contentWindow.postMessage({ type: 'COVEN_SWITCH', specId: sid }, '*');
+    }
+  });
+});
+
+document.querySelectorAll('.coven-jump-mode').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const mode = btn.getAttribute('data-mode');
+    if (covenIframe && covenIframe.contentWindow) {
+      covenIframe.contentWindow.postMessage({ type: 'COVEN_SWITCH', stageMode: mode }, '*');
+    }
+  });
+});
+
+document.getElementById('toggle-editor-btn').addEventListener('click', () => {
+  drawer.classList.toggle('open');
+});
+document.getElementById('apply-cfg-btn').addEventListener('click', () => {
+  try {
+    renderFromConfig(JSON.parse(textarea.value));
+    statusMsg.textContent = 'Applied live preview from JSON editor.';
+    statusMsg.style.color = 'var(--emerald-steel)';
+  } catch (e) {
+    statusMsg.textContent = 'Invalid JSON: ' + e.message;
+    statusMsg.style.color = '#ff6aa2';
+  }
+});
+document.getElementById('dl-cfg-btn').addEventListener('click', () => {
+  const blob = new Blob([textarea.value], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'site_config.json';
+  a.click();
+});
+</script>
+</body>
+</html>

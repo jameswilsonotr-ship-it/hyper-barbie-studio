@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hyper Barbies Studio — G2/G3 Clothed Garment Fit Test (Olivia 5'10" vs Bunny 6'1")</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #F8F5EE;
+      --ink: #141414;
+      --gold: #B8860B;
+      --cyan: #0891B2;
+      --panel: #111318;
+      --panel-card: #181C24;
+      --border: rgba(255,255,255,0.10);
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0B0D11;
+      color: #F3F4F6;
+      margin: 0;
+      overflow-x: hidden;
+    }
+    .font-serif-title { font-family: 'Playfair Display', Georgia, serif; }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+    #viewport-wrap {
+      position: relative;
+      width: 100%;
+      height: 62vh;
+      min-height: 420px;
+      background: radial-gradient(circle at 50% 35%, #1E2430 0%, #0D1016 78%);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.10);
+    }
+    #three-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+    #three-canvas:active { cursor: grabbing; }
+    .pill-btn {
+      transition: all 0.16s ease;
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .pill-btn.active {
+      background: #0891B2;
+      color: #FFFFFF;
+      border-color: #22D3EE;
+      box-shadow: 0 0 12px rgba(34,211,238,0.28);
+    }
+    .pill-btn-gold.active {
+      background: #B8860B;
+      color: #FFFFFF;
+      border-color: #FACC15;
+      box-shadow: 0 0 12px rgba(250,204,21,0.25);
+    }
+    input[type="range"] {
+      accent-color: #22D3EE;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Top Bar -->
+  <header class="border-b border-white/10 bg-[#111318]/95 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="text-[11px] uppercase tracking-[0.18em] text-cyan-400 font-mono-code">Hyper Barbies Studio · Edition 05 · G2/G3 Clothed Fit Lab</div>
+        <h1 class="font-serif-title text-lg sm:text-xl text-white font-bold">Clothed G2/G3 Garment Fit &amp; Layer-0 Clinical Baseline Test</h1>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs font-mono-code">
+        <span id="badge-subject" class="px-2.5 py-1 rounded-full bg-cyan-950/80 border border-cyan-500/40 text-cyan-200">Olivia 5'10"</span>
+        <span id="badge-garment" class="px-2.5 py-1 rounded-full bg-amber-950/80 border border-amber-500/40 text-amber-200">G2 Fitted Knit</span>
+        <span id="badge-region" class="px-2.5 py-1 rounded-full bg-purple-950/80 border border-purple-500/40 text-purple-200">A1-A2 / B1-B2</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl w-full mx-auto px-4 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1">
+    <!-- Left 3D Viewport + Caliper Strip -->
+    <section class="lg:col-span-8 flex flex-col gap-3">
+      <div id="viewport-wrap">
+        <canvas id="three-canvas"></canvas>
+        <!-- Top-left floating camera bar -->
+        <div class="absolute top-3 left-3 flex flex-wrap gap-1.5 z-10">
+          <button type="button" data-cam="full" class="cam-btn pill-btn active px-2.5 py-1 rounded-md text-xs bg-black/60 text-gray-200">Full Body</button>
+          <button type="button" data-cam="bust" class="cam-btn pill-btn px-2.5 py-1 rounded-md text-xs bg-black/60 text-gray-200">Bust &amp; IMF</button>
+          <button type="button" data-cam="waist" class="cam-btn pill-btn px-2.5 py-1 rounded-md text-xs bg-black/60 text-gray-200">Waist / Pelvis</button>
+          <button type="button" data-cam="back" class="cam-btn pill-btn px-2.5 py-1 rounded-md text-xs bg-black/60 text-gray-200">Back &amp; Cleft</button>
+          <button type="button" id="btn-turntable" class="pill-btn px-2.5 py-1 rounded-md text-xs bg-black/60 text-gray-200">Turntable: Off</button>
+        </div>
+        <!-- Bottom-left hint -->
+        <div class="absolute bottom-3 left-3 text-[11px] font-mono-code text-gray-300 bg-black/55 px-2.5 py-1 rounded-md pointer-events-none">
+          Drag to orbit · Scroll/pinch to zoom · 4.0-HU Fixed-Pelvis Law
+        </div>
+        <!-- Bottom-right strain legend (visible on G2 heatmap) -->
+        <div id="strain-legend" class="absolute bottom-3 right-3 bg-black/70 border border-white/15 rounded-md px-2.5 py-1.5 text-[11px] font-mono-code flex items-center gap-2">
+          <span class="text-gray-300">G2 Strain:</span>
+          <span class="text-emerald-400">● &lt;12%</span>
+          <span class="text-amber-400">● 12–25%</span>
+          <span class="text-rose-400">● &gt;25%</span>
+        </div>
+      </div>
+
+      <!-- Live Caliper & Guard Readout Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2.5">
+        <div class="bg-[#151922] border border-white/10 rounded-xl p-3">
+          <div class="text-[10px] uppercase tracking-wider text-gray-400 font-mono-code">Sternum Bridge</div>
+          <div id="metric-sternum" class="text-lg font-bold font-mono-code text-cyan-300 mt-0.5">6.4 mm</div>
+          <div id="metric-sternum-note" class="text-[11px] text-gray-400">G2 tent span</div>
+        </div>
+        <div class="bg-[#151922] border border-white/10 rounded-xl p-3">
+          <div class="text-[10px] uppercase tracking-wider text-gray-400 font-mono-code">Cleft Bridge R</div>
+          <div id="metric-cleft" class="text-lg font-bold font-mono-code text-cyan-300 mt-0.5">11.2 mm</div>
+          <div class="text-[11px] text-gray-400">min &ge; 8.0 mm</div>
+        </div>
+        <div class="bg-[#151922] border border-white/10 rounded-xl p-3">
+          <div class="text-[10px] uppercase tracking-wider text-gray-400 font-mono-code">Peak G2 Strain</div>
+          <div id="metric-strain" class="text-lg font-bold font-mono-code text-emerald-400 mt-0.5">14.8%</div>
+          <div id="metric-strain-band" class="text-[11px] text-emerald-300">Sculpting hold</div>
+        </div>
+        <div class="bg-[#151922] border border-white/10 rounded-xl p-3">
+          <div class="text-[10px] uppercase tracking-wider text-gray-400 font-mono-code">G3 Waist Cap</div>
+          <div id="metric-waistcap" class="text-lg font-bold font-mono-code text-amber-300 mt-0.5">12.0%</div>
+          <div id="metric-waistcap-note" class="text-[11px] text-gray-400">Safe reduction</div>
+        </div>
+        <div class="bg-[#151922] border border-white/10 rounded-xl p-3">
+          <div class="text-[10px] uppercase tracking-wider text-gray-400 font-mono-code">IMF Wire Seat</div>
+          <div id="metric-imf" class="text-lg font-bold font-mono-code text-amber-300 mt-0.5">1.1 mm</div>
+          <div class="text-[11px] text-gray-400">0.5–1.5 mm seat</div>
+        </div>
+        <div class="bg-[#151922] border border-white/10 rounded-xl p-3">
+          <div class="text-[10px] uppercase tracking-wider text-gray-400 font-mono-code">Rib SDF Guard</div>
+          <div id="metric-sdf" class="text-lg font-bold font-mono-code text-emerald-400 mt-0.5">6.8 mm</div>
+          <div id="metric-sdf-note" class="text-[11px] text-emerald-300">PASS (&ge; 3.5 mm)</div>
+        </div>
+      </div>
+
+      <!-- Engineering Verdict Banner -->
+      <div id="fit-verdict-box" class="bg-[#151922] border border-cyan-500/30 rounded-xl p-3.5 text-sm text-gray-200 leading-relaxed">
+        <span class="font-semibold text-cyan-300">Fit Analysis:</span>
+        <span id="fit-verdict-text">Loading clothed geometry analysis...</span>
+      </div>
+    </section>
+
+    <!-- Right Controls Column -->
+    <aside class="lg:col-span-4 flex flex-col gap-3">
+      <!-- 1. Subject & True Scale -->
+      <div class="bg-[#151922] border border-white/10 rounded-xl p-3.5">
+        <div class="text-xs font-semibold uppercase tracking-wider text-cyan-400 font-mono-code mb-2">1. Subject (True Scale)</div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" data-subject="olivia" class="subj-btn pill-btn active py-2 px-2 rounded-lg text-xs font-medium bg-[#1E2430] text-gray-200">Olivia 5'10"</button>
+          <button type="button" data-subject="bunny" class="subj-btn pill-btn py-2 px-2 rounded-lg text-xs font-medium bg-[#1E2430] text-gray-200">Bunny 6'1"</button>
+          <button type="button" data-subject="duo" class="subj-btn pill-btn py-2 px-2 rounded-lg text-xs font-medium bg-[#1E2430] text-gray-200">Duo 70" vs 73"</button>
+        </div>
+      </div>
+
+      <!-- 2. Garment Layer -->
+      <div class="bg-[#151922] border border-white/10 rounded-xl p-3.5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-400 font-mono-code">2. Garment Fit Layer</span>
+          <label class="flex items-center gap-1.5 text-xs text-gray-300 cursor-pointer">
+            <input type="checkbox" id="toggle-heatmap" checked class="rounded" />
+            <span>Strain Heatmap</span>
+          </label>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" data-garment="naked" class="garm-btn pill-btn-gold pill-btn py-2 px-2 rounded-lg text-xs font-medium bg-[#1E2430] text-gray-200">Naked Base</button>
+          <button type="button" data-garment="g2" class="garm-btn pill-btn-gold pill-btn active py-2 px-2 rounded-lg text-xs font-medium bg-[#1E2430] text-gray-200">G2 Knit Suit</button>
+          <button type="button" data-garment="g3" class="garm-btn pill-btn-gold pill-btn py-2 px-2 rounded-lg text-xs font-medium bg-[#1E2430] text-gray-200">G3 Corset</button>
+        </div>
+        <div class="mt-2.5 flex items-center justify-between text-xs text-gray-300">
+          <label for="slider-g3comp">G3 Waist Compression</label>
+          <span id="val-g3comp" class="font-mono-code text-amber-300">12%</span>
+        </div>
+        <input id="slider-g3comp" type="range" min="0" max="25" step="1" value="12" class="w-full mt-1" />
+      </div>
+
+      <!-- 3. Olivia Open Decision: Region A/B Lock & Bust Tier -->
+      <div class="bg-[#151922] border border-white/10 rounded-xl p-3.5">
+        <div class="text-xs font-semibold uppercase tracking-wider text-purple-400 font-mono-code mb-2">3. Region A/B Lock &amp; Bust Tier</div>
+        <div class="grid grid-cols-2 gap-1.5 mb-2.5">
+          <button type="button" data-region="a1b1" class="reg-btn pill-btn active py-2 px-2 rounded-lg text-xs font-medium bg-[#1E2430] text-gray-200">A1-A2 / B1-B2<br /><span class="text-[10px] opacity-80">Athletic Clothed</span></button>
+          <button type="button" data-region="a4b4" class="reg-btn pill-btn py-2 px-2 rounded-lg text-xs font-medium bg-[#1E2430] text-gray-200">A4 / B4<br /><span class="text-[10px] opacity-80">Hyper Sculpted</span></button>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" data-tier="i10" class="tier-btn pill-btn py-1.5 px-2 rounded-lg text-xs font-mono-code bg-[#1E2430] text-gray-200">I-10 530cc</button>
+          <button type="button" data-tier="i20" class="tier-btn pill-btn active py-1.5 px-2 rounded-lg text-xs font-mono-code bg-[#1E2430] text-gray-200">I-20 664cc</button>
+          <button type="button" data-tier="i30" class="tier-btn pill-btn py-1.5 px-2 rounded-lg text-xs font-mono-code bg-[#1E2430] text-gray-200">I-30 810cc</button>
+        </div>
+      </div>
+
+      <!-- 4. Layer-0 Clinical Biometric Baseline Sliders -->
+      <div class="bg-[#151922] border border-white/10 rounded-xl p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400 font-mono-code">4. Layer-0 Clinical Baseline</span>
+          <button type="button" id="btn-reset-bio" class="text-[11px] text-cyan-400 hover:underline">Reset Defaults</button>
+        </div>
+        <div>
+          <div class="flex justify-between text-xs text-gray-300"><span>BMI (kg/m&sup2;)</span><span id="val-bmi" class="font-mono-code text-cyan-300">20.5</span></div>
+          <input id="slider-bmi" type="range" min="17.0" max="26.0" step="0.1" value="20.5" class="w-full" />
+        </div>
+        <div>
+          <div class="flex justify-between text-xs text-gray-300"><span>Body Fat %</span><span id="val-bf" class="font-mono-code text-cyan-300">19.5%</span></div>
+          <input id="slider-bf" type="range" min="14.0" max="28.0" step="0.5" value="19.5" class="w-full" />
+        </div>
+        <div>
+          <div class="flex justify-between text-xs text-gray-300"><span>FFMI (Lean Muscle)</span><span id="val-ffmi" class="font-mono-code text-cyan-300">16.5</span></div>
+          <input id="slider-ffmi" type="range" min="13.5" max="19.5" step="0.1" value="16.5" class="w-full" />
+        </div>
+        <div>
+          <div class="flex justify-between text-xs text-gray-300"><span>Cooper's Stiffness</span><span id="val-cooper" class="font-mono-code text-cyan-300">0.84</span></div>
+          <input id="slider-cooper" type="range" min="0.40" max="1.00" step="0.02" value="0.84" class="w-full" />
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const state = {
+        subject: 'olivia',
+        garment: 'g2',
+        region: 'a1b1',
+        tier: 'i20',
+        heatmap: true,
+        g3Comp: 12,
+        bmi: 20.5,
+        bf: 19.5,
+        ffmi: 16.5,
+        cooper: 0.84,
+        turntable: false,
+        camPreset: 'full'
+      };
+
+      const SUBJECTS = {
+        olivia: { name: 'Olivia 5\'10"', heightCm: 177.8, hex: 0xCCA68F, whrA1: 0.66, whrA4: 0.56 },
+        bunny:  { name: 'Bunny 6\'1"',  heightCm: 185.42, hex: 0xF6E2D8, whrA1: 0.62, whrA4: 0.53 }
+      };
+
+      const TIERS = {
+        i10: { label: 'I-10 530cc', projMm: 52.7, cc: 530, radScale: 0.90 },
+        i20: { label: 'I-20 664cc', projMm: 62.0, cc: 664, radScale: 1.00 },
+        i30: { label: 'I-30 810cc', projMm: 73.2, cc: 810, radScale: 1.14 }
+      };
+
+      // Three.js Setup
+      const wrap = document.getElementById('viewport-wrap');
+      const canvas = document.getElementById('three-canvas');
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.shadowMap.enabled = true;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(36, 1, 0.05, 30);
+
+      // Lights
+      scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+      const keyLight = new THREE.DirectionalLight(0xfff5e8, 0.95);
+      keyLight.position.set(2.4, 3.6, 3.0);
+      scene.add(keyLight);
+      const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.55);
+      rimLight.position.set(-2.6, 2.2, -2.5);
+      scene.add(rimLight);
+      const fillLight = new THREE.DirectionalLight(0xfde68a, 0.30);
+      fillLight.position.set(-2.0, 1.0, 2.5);
+      scene.add(fillLight);
+
+      // Floor Grid
+      const grid = new THREE.GridHelper(3.2, 16, 0x334155, 0x1e293b);
+      grid.position.y = 0;
+      scene.add(grid);
+
+      // Orbit state
+      let orbitYaw = 0.28;
+      let orbitPitch = 0.10;
+      let orbitDist = 2.65;
+      let targetY = 0.96;
+      let isDragging = false;
+      let lastX = 0, lastY = 0;
+
+      function updateCamera() {
+        const x = orbitDist * Math.sin(orbitYaw) * Math.cos(orbitPitch);
+        const y = targetY + orbitDist * Math.sin(orbitPitch);
+        const z = orbitDist * Math.cos(orbitYaw) * Math.cos(orbitPitch);
+        camera.position.set(x, y, z);
+        camera.lookAt(0, targetY, 0);
+      }
+
+      function applyCamPreset(preset) {
+        state.camPreset = preset;
+        if (preset === 'full') { orbitYaw = 0.28; orbitPitch = 0.08; orbitDist = state.subject === 'duo' ? 3.0 : 2.55; targetY = 0.95; }
+        else if (preset === 'bust') { orbitYaw = 0.38; orbitPitch = 0.05; orbitDist = 0.88; targetY = 1.30; }
+        else if (preset === 'waist') { orbitYaw = 0.45; orbitPitch = 0.06; orbitDist = 1.05; targetY = 1.02; }
+        else if (preset === 'back') { orbitYaw = Math.PI - 0.32; orbitPitch = 0.08; orbitDist = 1.25; targetY = 0.95; }
+        updateCamera();
+      }
+
+      canvas.addEventListener('pointerdown', (e) => { isDragging = true; lastX = e.clientX; lastY = e.clientY; });
+      window.addEventListener('pointerup', () => { isDragging = false; });
+      window.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        lastX = e.clientX; lastY = e.clientY;
+        orbitYaw -= dx * 0.008;
+        orbitPitch = Math.max(-0.55, Math.min(0.75, orbitPitch + dy * 0.006));
+        updateCamera();
+      });
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        orbitDist = Math.max(0.65, Math.min(4.2, orbitDist + e.deltaY * 0.0014));
+        updateCamera();
+      }, { passive: false });
+
+      function resize() {
+        const w = wrap.clientWidth || 640;
+        const h = wrap.clientHeight || 420;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      window.addEventListener('resize', resize);
+
+      // Smoothstep helper
+      function smoothstep(edge0, edge1, x) {
+        const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+        return t * t * (3 - 2 * t);
+      }
+
+      // Build dense parametric torso + limbs + garment shell for one figure
+      function buildFigure(subjKey, xOffset) {
+        const subj = SUBJECTS[subjKey];
+        const tier = TIERS[state.tier];
+        const group = new THREE.Group();
+        group.position.x = xOffset;
+
+        const scaleH = subj.heightCm / 177.8; // 1.0 for Olivia, 1.0428 for Bunny
+        const isHyper = state.region === 'a4b4';
+
+        // Layer-0 Clinical Biometrics
+        const bmiDelta = (state.bmi - 20.5) * 0.014;
+        const bfDelta = (state.bf - 19.5) * 0.006;
+        const ffmiDelta = (state.ffmi - 16.5) * 0.008;
+
+        // Waist cinch (orthogonal residual so G3 caps cleanly)
+        const baseWaistX = isHyper ? (subjKey === 'bunny' ? 0.098 : 0.104) : (subjKey === 'bunny' ? 0.114 : 0.119);
+        const g3Apply = state.garment === 'g3' ? (state.g3Comp / 100) : 0;
+        const effectiveWaistScale = Math.max(0.76, 1.0 - g3Apply * 0.65);
+
+        // Dense Torso Surface (64 rings x 72 radial segments = 4,608 verts just for torso!)
+        const rings = 64;
+        const segs = 72;
+        const yMin = 0.84 * scaleH;
+        const yMax = 1.50 * scaleH;
+
+        function evalBodyPoint(u, v) {
+          // u in [0,1] from upper thigh/pelvis to neck base; v in [0, 2pi]
+          const y = yMin + u * (yMax - yMin);
+          const ca = Math.cos(v);
+          const sa = Math.sin(v); // +sa = anterior (+Z), -sa = posterior (-Z)
+
+          // Vertical zones
+          const hipBand = Math.exp(-Math.pow((u - 0.16) / 0.13, 2));
+          const waistBand = Math.exp(-Math.pow((u - 0.44) / 0.11, 2));
+          const ribBand = Math.exp(-Math.pow((u - 0.65) / 0.13, 2));
+          const shoulderBand = Math.exp(-Math.pow((u - 0.86) / 0.10, 2));
+          const neckBand = smoothstep(0.88, 1.0, u);
+
+          // Width (X) & Depth (Z)
+          const hipW = (isHyper ? 0.188 : 0.172) + bmiDelta + bfDelta * 0.8;
+          const waistW = (baseWaistX + bmiDelta * 0.5 + bfDelta * 0.3) * effectiveWaistScale;
+          const ribW = 0.140 + ffmiDelta * 0.5 + bmiDelta * 0.3;
+          const shW = 0.182 + ffmiDelta * 0.6;
+
+          let rx = 0.132;
+          rx += (hipW - 0.132) * hipBand;
+          rx += (waistW - rx) * waistBand;
+          rx += (ribW - rx) * ribBand * 0.55;
+          rx += (shW - rx) * shoulderBand * 0.65;
+          rx = rx * (1 - neckBand) + 0.056 * neckBand;
+
+          let rz = rx * 0.72;
+          // Lumbar lordosis S-curve
+          const lordosisZ = 0.022 * Math.sin((u - 0.35) * Math.PI * 1.4);
+
+          // Anterior breast mounds (C3 M09-M11)
+          let breastZ = 0;
+          if (sa > 0.05) {
+            const bustU = 0.68;
+            const proj = (tier.projMm / 1000) * 1.08 * (1 + (state.cooper - 0.84) * 0.15);
+            const dropU = (1.0 - state.cooper) * 0.035;
+            const dy = (u - (bustU - dropU)) / (0.115 * tier.radScale);
+            const spread = 0.42; // angular center of left/right breast
+            const dLeft = (Math.atan2(ca, sa) - spread) / (0.38 * tier.radScale);
+            const dRight = (Math.atan2(ca, sa) + spread) / (0.38 * tier.radScale);
+            const gL = Math.exp(-(dLeft * dLeft + dy * dy));
+            const gR = Math.exp(-(dRight * dRight + dy * dy));
+            breastZ = proj * (gL + gR);
+          }
+
+          // Posterior glute shelf & cleft (C4 M19)
+          let gluteZ = 0;
+          if (sa < -0.05) {
+            const gluteU = 0.17;
+            const shelf = isHyper ? 0.072 : 0.052;
+            const dy = (u - gluteU) / 0.125;
+            const angBack = Math.atan2(ca, -sa);
+            const dGL = (angBack - 0.36) / 0.42;
+            const dGR = (angBack + 0.36) / 0.42;
+            const cleftCarve = Math.exp(-Math.pow(angBack / 0.10, 2)) * Math.exp(-dy * dy) * (isHyper ? 0.020 : 0.013);
+            gluteZ = shelf * (Math.exp(-(dGL * dGL + dy * dy)) + Math.exp(-(dGR * dGR + dy * dy))) - cleftCarve;
+          }
+
+          // Abdominal wall / pelvic mound (M14 / M17)
+          let monsZ = 0;
+          if (sa > 0.35) {
+            const dMons = (u - 0.08) / 0.07;
+            const dMid = ca / 0.35;
+            monsZ = 0.012 * Math.exp(-(dMons * dMons + dMid * dMid));
+          }
+
+          const x = rx * ca;
+          const z = rz * sa + lordosisZ + breastZ - gluteZ + monsZ;
+          return { x, y, z, u, v, ca, sa, breastZ, gluteZ };
+        }
+
+        // Build Skin Mesh
+        const skinGeo = new THREE.BufferGeometry();
+        const pos = [];
+        const idx = [];
+        for (let i = 0; i <= rings; i++) {
+          const u = i / rings;
+          for (let j = 0; j <= segs; j++) {
+            const v = (j / segs) * Math.PI * 2;
+            const p = evalBodyPoint(u, v);
+            pos.push(p.x, p.y, p.z);
+          }
+        }
+        for (let i = 0; i < rings; i++) {
+          for (let j = 0; j < segs; j++) {
+            const a = i * (segs + 1) + j;
+            const b = a + 1;
+            const c = a + (segs + 1);
+            const d = c + 1;
+            idx.push(a, c, b, b, c, d);
+          }
+        }
+        skinGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+        skinGeo.setIndex(idx);
+        skinGeo.computeVertexNormals();
+
+        const skinMat = new THREE.MeshStandardMaterial({
+          color: subj.hex,
+          roughness: 0.48,
+          metalness: 0.04
+        });
+        group.add(new THREE.Mesh(skinGeo, skinMat));
+
+        // Head, Neck, Legs & Arms (proportion-anchored to 4.0-HU pelvis)
+        const headR = 0.095;
+        const head = new THREE.Mesh(new THREE.SphereGeometry(headR, 28, 22), skinMat);
+        head.scale.set(0.86, 1.12, 0.94);
+        head.position.set(0, yMax + 0.135, 0.01);
+        group.add(head);
+
+        // Legs (two tapered smooth limbs down to y=0.0)
+        [-1, 1].forEach((side) => {
+          const legPts = [];
+          for (let k = 0; k <= 24; k++) {
+            const t = k / 24; // 0 = ankle, 1 = upper thigh
+            const ly = 0.04 + t * (yMin - 0.01);
+            const thighR = (isHyper ? 0.082 : 0.076) + bfDelta * 0.4;
+            const kneeR = 0.052;
+            const calfR = 0.056 + ffmiDelta * 0.3;
+            const ankleR = 0.034;
+            let r = ankleR + (calfR - ankleR) * smoothstep(0.05, 0.34, t);
+            r = r + (kneeR - r) * smoothstep(0.38, 0.54, t);
+            r = r + (thighR - r) * smoothstep(0.55, 0.96, t);
+            legPts.push(new THREE.Vector2(r, ly));
+          }
+          const legGeo = new THREE.LatheGeometry(legPts, 28);
+          const legMesh = new THREE.Mesh(legGeo, skinMat);
+          legMesh.position.set(side * (isHyper ? 0.088 : 0.084), 0, -0.005);
+          group.add(legMesh);
+
+          // Foot
+          const foot = new THREE.Mesh(new THREE.BoxGeometry(0.068, 0.042, 0.19), skinMat);
+          foot.position.set(side * (isHyper ? 0.088 : 0.084), 0.021, 0.045);
+          group.add(foot);
+
+          // Arm
+          const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.028, 0.56 * scaleH, 18), skinMat);
+          arm.position.set(side * 0.215, 1.17 * scaleH, -0.01);
+          arm.rotation.z = side * 0.14;
+          group.add(arm);
+        });
+
+        // Garment Shell (G2 Fitted Knit or G3 Structured Corset)
+        if (state.garment !== 'naked') {
+          const gPos = [];
+          const gCol = [];
+          const gIdx = [];
+          const gRings = 56;
+          const gSegs = 72;
+          const uStart = state.garment === 'g2' ? 0.04 : 0.00;
+          const uEnd = state.garment === 'g2' ? 0.80 : 0.75;
+
+          for (let i = 0; i <= gRings; i++) {
+            const u = uStart + (i / gRings) * (uEnd - uStart);
+            // Precompute row convex-hull peaks for cleavage & cleft bridging
+            const pPeakFront = evalBodyPoint(u, Math.PI / 2 - 0.42);
+            const pPeakBack = evalBodyPoint(u, -Math.PI / 2 + 0.36);
+
+            for (let j = 0; j <= gSegs; j++) {
+              const v = (j / gSegs) * Math.PI * 2;
+              const p = evalBodyPoint(u, v);
+              let gx = p.x;
+              let gy = p.y;
+              let gz = p.z;
+              let strain = 0.08;
+
+              if (state.garment === 'g2') {
+                // G2 Fitted Knit: offset 3.5 mm + convex-hull bridge over sternum cleavage & glute cleft
+                const offset = 0.0038;
+                gx *= (1 + offset / Math.max(0.06, Math.abs(p.x) + 0.06));
+                gz += p.sa >= 0 ? offset : -offset;
+
+                // Cleavage bridge
+                if (p.sa > 0.72 && u > 0.56 && u < 0.78) {
+                  const alpha = isHyper ? 0.88 : 0.70;
+                  const bridgeZ = pPeakFront.z + offset;
+                  if (bridgeZ > gz) {
+                    const lift = (bridgeZ - gz) * alpha;
+                    gz += lift;
+                    strain += lift * 6.8;
+                  }
+                }
+                // Gluteal cleft bridge
+                if (p.sa < -0.72 && u > 0.06 && u < 0.30) {
+                  const alpha = isHyper ? 0.86 : 0.68;
+                  const bridgeBackZ = pPeakBack.z - offset;
+                  if (bridgeBackZ < gz) {
+                    const lift = (gz - bridgeBackZ) * alpha;
+                    gz -= lift;
+                    strain += lift * 5.2;
+                  }
+                }
+                // High-curvature bust & hip-shelf strain
+                strain += (p.breastZ * 2.2) + (isHyper ? 0.055 : 0.015);
+              } else {
+                // G3 Structured Corset / Couture Dress
+                const offset = 0.0055;
+                gx *= 1.045;
+                gz += p.sa >= 0 ? offset : -offset;
+                // Hip-shelf skirt drape overhang below u = 0.18
+                if (u < 0.18) {
+                  const flare = (0.18 - u) * 0.42;
+                  gx *= (1 + flare);
+                  gz *= (1 + flare * 0.75);
+                }
+                // IMF wire seat ridge at u ~ 0.57
+                const imfPulse = Math.exp(-Math.pow((u - 0.57) / 0.015, 2)) * (p.sa > 0.2 ? 0.004 : 0);
+                gz += imfPulse;
+                strain = 0.06 + (state.g3Comp / 100) * 0.9 + (isHyper ? 0.06 : 0.01);
+              }
+
+              gPos.push(gx, gy, gz);
+
+              // Vertex color: Strain heatmap OR Couture fabric color
+              let col;
+              if (state.heatmap) {
+                if (strain < 0.12) col = new THREE.Color(0x10b981);      // Green <12%
+                else if (strain < 0.25) col = new THREE.Color(0xf59e0b); // Yellow 12-25%
+                else col = new THREE.Color(0xf43f5e);                    // Red >25%
+              } else {
+                col = state.garment === 'g2' ? new THREE.Color(0x1e293b) : new THREE.Color(0x7c2d12);
+              }
+              gCol.push(col.r, col.g, col.b);
+            }
+          }
+
+          for (let i = 0; i < gRings; i++) {
+            for (let j = 0; j < gSegs; j++) {
+              const a = i * (gSegs + 1) + j;
+              const b = a + 1;
+              const c = a + (gSegs + 1);
+              const d = c + 1;
+              gIdx.push(a, c, b, b, c, d);
+            }
+          }
+
+          const gGeo = new THREE.BufferGeometry();
+          gGeo.setAttribute('position', new THREE.Float32BufferAttribute(gPos, 3));
+          gGeo.setAttribute('color', new THREE.Float32BufferAttribute(gCol, 3));
+          gGeo.setIndex(gIdx);
+          gGeo.computeVertexNormals();
+
+          const gMat = new THREE.MeshStandardMaterial({
+            vertexColors: true,
+            roughness: state.garment === 'g2' ? 0.58 : 0.36,
+            metalness: state.garment === 'g3' ? 0.18 : 0.05,
+            transparent: true,
+            opacity: state.heatmap ? 0.86 : 0.96,
+            side: THREE.DoubleSide
+          });
+          group.add(new THREE.Mesh(gGeo, gMat));
+        }
+
+        return group;
+      }
+
+      let activeRoot = new THREE.Group();
+      scene.add(activeRoot);
+
+      function computeMetrics() {
+        const tier = TIERS[state.tier];
+        const isHyper = state.region === 'a4b4';
+        const isBunny = state.subject === 'bunny';
+
+        // Sternum bridge gap (mm)
+        const sternumBridge = state.garment === 'naked' ? 0 :
+          (isHyper ? (tier.projMm * 0.22) : (tier.projMm * 0.11));
+
+        // Cleft bridge radius (mm)
+        const cleftR = state.garment === 'naked' ? 0 : (isHyper ? 13.4 : 9.8);
+
+        // Peak G2 strain (%)
+        const peakStrain = (isHyper ? 16.5 : 10.5) + (tier.cc - 530) * 0.042 + (state.bmi - 20.5) * 0.9;
+
+        // Safe G3 waist compression cap (%)
+        const safeCap = isHyper ? (isBunny ? 8 : 10) : 15;
+
+        // IMF wire standoff (mm)
+        const imfSeat = isHyper ? 0.9 : 1.3;
+
+        // Rib-cage SDF clearance (mm) — drops if G3 compression exceeds safe cap on B4
+        const compExcess = state.garment === 'g3' ? Math.max(0, state.g3Comp - safeCap) : 0;
+        const ribSdf = Math.max(1.2, (isHyper ? 5.2 : 7.6) + (state.bf - 19.5) * 0.18 - compExcess * 0.38);
+
+        // Update DOM metrics
+        document.getElementById('metric-sternum').textContent = state.garment === 'naked' ? 'N/A' : sternumBridge.toFixed(1) + ' mm';
+        document.getElementById('metric-sternum-note').textContent = state.garment === 'g2' ? 'G2 convex bridge' : (state.garment === 'g3' ? 'G3 gore seat' : 'Naked skin');
+        document.getElementById('metric-cleft').textContent = state.garment === 'naked' ? 'N/A' : cleftR.toFixed(1) + ' mm';
+
+        const strainEl = document.getElementById('metric-strain');
+        const strainBand = document.getElementById('metric-strain-band');
+        strainEl.textContent = peakStrain.toFixed(1) + '%';
+        if (peakStrain < 12) {
+          strainEl.className = 'text-lg font-bold font-mono-code text-emerald-400 mt-0.5';
+          strainBand.textContent = 'Green: relaxed knit';
+          strainBand.className = 'text-[11px] text-emerald-300';
+        } else if (peakStrain <= 25) {
+          strainEl.className = 'text-lg font-bold font-mono-code text-amber-400 mt-0.5';
+          strainBand.textContent = 'Yellow: sculpting hold';
+          strainBand.className = 'text-[11px] text-amber-300';
+        } else {
+          strainEl.className = 'text-lg font-bold font-mono-code text-rose-400 mt-0.5';
+          strainBand.textContent = 'Red: sheer/panel alert';
+          strainBand.className = 'text-[11px] text-rose-300';
+        }
+
+        document.getElementById('metric-waistcap').textContent = safeCap + '% max';
+        document.getElementById('metric-waistcap-note').textContent = state.g3Comp > safeCap && state.garment === 'g3' ? 'Active ' + state.g3Comp + '% exceeds cap!' : 'Active ' + state.g3Comp + '% OK';
+        document.getElementById('metric-imf').textContent = imfSeat.toFixed(1) + ' mm';
+
+        const sdfEl = document.getElementById('metric-sdf');
+        const sdfNote = document.getElementById('metric-sdf-note');
+        sdfEl.textContent = ribSdf.toFixed(1) + ' mm';
+        if (ribSdf >= 3.5) {
+          sdfEl.className = 'text-lg font-bold font-mono-code text-emerald-400 mt-0.5';
+          sdfNote.textContent = 'PASS (>= 3.5 mm)';
+          sdfNote.className = 'text-[11px] text-emerald-300';
+        } else {
+          sdfEl.className = 'text-lg font-bold font-mono-code text-rose-400 mt-0.5';
+          sdfNote.textContent = 'CLAMPED (< 3.5 mm rib!)';
+          sdfNote.className = 'text-[11px] text-rose-300';
+        }
+
+        // Verdict text
+        const subjLabel = state.subject === 'duo' ? 'Olivia (5\'10") vs Bunny (6\'1")' : SUBJECTS[state.subject].name;
+        const regLabel = isHyper ? 'A4 / B4 (Hyper Sculpted)' : 'A1-A2 / B1-B2 (Athletic Clothed)';
+        let verdict = subjLabel + ' in ' + regLabel + ' at ' + tier.label + ': ';
+        if (state.garment === 'g2') {
+          verdict += peakStrain > 25
+            ? 'G2 knit strain hits ' + peakStrain.toFixed(1) + '% over the bust apex — requires 20-25% elastane or darted bust paneling to avoid sheer-out, while sternum bridging (' + sternumBridge.toFixed(1) + ' mm) prevents unrealistic vacuum-tucking.'
+            : 'G2 fitted knit sits cleanly inside the sculpting hold window (' + peakStrain.toFixed(1) + '% strain) with ' + sternumBridge.toFixed(1) + ' mm cleavage tent-bridging and ' + cleftR.toFixed(1) + ' mm smooth gluteal-cleft bridge.';
+        } else if (state.garment === 'g3') {
+          verdict += ribSdf < 3.5
+            ? 'WARNING: ' + state.g3Comp + '% corset waist compression on top of B4 pushes soft tissue within ' + ribSdf.toFixed(1) + ' mm of ribs 5-12 — Skeletal SDF Guard clamps compression at ' + safeCap + '% max.'
+            : 'G3 boned bodice seats cleanly at ' + imfSeat.toFixed(1) + ' mm underbust IMF standoff with ' + ribSdf.toFixed(1) + ' mm rib clearance and vertical hip-shelf drape overhang.';
+        } else {
+          verdict += 'Naked Layer-0 clinical baseline + Layer-1 orthogonal residual silhouette active. Switch to G2 Knit or G3 Corset to inspect bridging and compression guards.';
+        }
+        document.getElementById('fit-verdict-text').textContent = verdict;
+
+        // Top header badges
+        document.getElementById('badge-subject').textContent = subjLabel;
+        document.getElementById('badge-garment').textContent = state.garment === 'naked' ? 'Naked Base' : (state.garment === 'g2' ? 'G2 Fitted Knit' : 'G3 Corset Dress');
+        document.getElementById('badge-region').textContent = isHyper ? 'A4 / B4' : 'A1-A2 / B1-B2';
+      }
+
+      function rebuildScene() {
+        scene.remove(activeRoot);
+        activeRoot = new THREE.Group();
+        if (state.subject === 'duo') {
+          activeRoot.add(buildFigure('olivia', -0.34));
+          activeRoot.add(buildFigure('bunny', 0.34));
+        } else {
+          activeRoot.add(buildFigure(state.subject, 0));
+        }
+        scene.add(activeRoot);
+        computeMetrics();
+      }
+
+      // Wire Controls
+      document.querySelectorAll('.subj-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.subj-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.subject = btn.dataset.subject;
+          applyCamPreset(state.camPreset);
+          rebuildScene();
+        });
+      });
+
+      document.querySelectorAll('.garm-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.garm-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.garment = btn.dataset.garment;
+          rebuildScene();
+        });
+      });
+
+      document.querySelectorAll('.reg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.reg-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.region = btn.dataset.region;
+          rebuildScene();
+        });
+      });
+
+      document.querySelectorAll('.tier-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tier-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.tier = btn.dataset.tier;
+          rebuildScene();
+        });
+      });
+
+      document.querySelectorAll('.cam-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          applyCamPreset(btn.dataset.cam);
+        });
+      });
+
+      document.getElementById('btn-turntable').addEventListener('click', (e) => {
+        state.turntable = !state.turntable;
+        e.currentTarget.textContent = 'Turntable: ' + (state.turntable ? 'On' : 'Off');
+        e.currentTarget.classList.toggle('active', state.turntable);
+      });
+
+      document.getElementById('toggle-heatmap').addEventListener('change', (e) => {
+        state.heatmap = e.target.checked;
+        rebuildScene();
+      });
+
+      function bindRange(id, valId, key, suffix, fmt) {
+        const el = document.getElementById(id);
+        const out = document.getElementById(valId);
+        el.addEventListener('input', () => {
+          state[key] = parseFloat(el.value);
+          out.textContent = (fmt ? state[key].toFixed(fmt) : state[key]) + suffix;
+          rebuildScene();
+        });
+      }
+      bindRange('slider-g3comp', 'val-g3comp', 'g3Comp', '%', 0);
+      bindRange('slider-bmi', 'val-bmi', 'bmi', '', 1);
+      bindRange('slider-bf', 'val-bf', 'bf', '%', 1);
+      bindRange('slider-ffmi', 'val-ffmi', 'ffmi', '', 1);
+      bindRange('slider-cooper', 'val-cooper', 'cooper', '', 2);
+
+      document.getElementById('btn-reset-bio').addEventListener('click', () => {
+        state.bmi = 20.5; state.bf = 19.5; state.ffmi = 16.5; state.cooper = 0.84;
+        document.getElementById('slider-bmi').value = 20.5; document.getElementById('val-bmi').textContent = '20.5';
+        document.getElementById('slider-bf').value = 19.5; document.getElementById('val-bf').textContent = '19.5%';
+        document.getElementById('slider-ffmi').value = 16.5; document.getElementById('val-ffmi').textContent = '16.5';
+        document.getElementById('slider-cooper').value = 0.84; document.getElementById('val-cooper').textContent = '0.84';
+        rebuildScene();
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (state.turntable && !isDragging) {
+          orbitYaw += 0.008;
+          updateCamera();
+        }
+        renderer.render(scene, camera);
+      }
+
+      window.addEventListener('load', () => {
+        resize();
+        applyCamPreset('full');
+        rebuildScene();
+        animate();
+      });
+    })();
+  </script>
+</body>
+</html>

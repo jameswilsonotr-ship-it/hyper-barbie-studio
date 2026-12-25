@@ -1,0 +1,139 @@
+[
+  {
+    "upstream": "makehumancommunity/mpfb2",
+    "url": "https://github.com/makehumancommunity/mpfb2",
+    "license": "AGPL-3.0 / CC0 assets",
+    "trimmed_media": true,
+    "zip_filename": "mpfb2@30c159e4632c-code-only.zip",
+    "bytes": 46049676,
+    "sha256": "daf9f1e9fe281d4af69535d73b6dceeac6d075ad0a6971d141b420098f39988a",
+    "zip_entries": 3156,
+    "shard_count": 7,
+    "shards": [
+      {
+        "filename": "mpfb2@30c159e4632c-code-only.zip.part001",
+        "bytes": 7340032,
+        "sha256": "042e63061778cb37e16124f59dbc61d8b229b9a0fcb937b40541c1285535a9e2"
+      },
+      {
+        "filename": "mpfb2@30c159e4632c-code-only.zip.part002",
+        "bytes": 7340032,
+        "sha256": "c74495d124583d1acf633e9f43178004c134b975bdcf9c8338c6f9803194265d"
+      },
+      {
+        "filename": "mpfb2@30c159e4632c-code-only.zip.part003",
+        "bytes": 7340032,
+        "sha256": "944acd8f1663ef1cd75ab091b927f44a83edad78a46a9881d1fd2ccd94440fde"
+      },
+      {
+        "filename": "mpfb2@30c159e4632c-code-only.zip.part004",
+        "bytes": 7340032,
+        "sha256": "8e0dadcc43085048ad992ee16e035ca8dbcdd66ce926d1e47aa21e1a818401cc"
+      },
+      {
+        "filename": "mpfb2@30c159e4632c-code-only.zip.part005",
+        "bytes": 7340032,
+        "sha256": "d8007cb82f17d80aa191ed1e1a6875f3bc66c44222d52f260503e9bb82c61c25"
+      },
+      {
+        "filename": "mpfb2@30c159e4632c-code-only.zip.part006",
+        "bytes": 7340032,
+        "sha256": "30c827ca8d1206ecf22b3a7a35f6d1305dcad510683a37607bba2d7746abff9b"
+      },
+      {
+        "filename": "mpfb2@30c159e4632c-code-only.zip.part007",
+        "bytes": 2009484,
+        "sha256": "855180d4e36ce446df02493f02eeacf79765f00c265542888db4c7f0266014c2"
+      }
+    ],
+    "head_commit_sha": "30c159e4632ce72a6c0c6ec9650987cf432608cc"
+  },
+  {
+    "upstream": "naver/anny",
+    "url": "https://github.com/naver/anny",
+    "license": "Apache-2.0",
+    "trimmed_media": true,
+    "zip_filename": "anny@8f35dc2df1c4-code-only.zip",
+    "bytes": 45465656,
+    "sha256": "cbe61fb1c3d86a0f0cd81c7d16fb8c9f57b62cbb07bd43195e5f81c6a0d16029",
+    "zip_entries": 1726,
+    "shard_count": 7,
+    "shards": [
+      {
+        "filename": "anny@8f35dc2df1c4-code-only.zip.part001",
+        "bytes": 7340032,
+        "sha256": "0ee761e98146009c8924b103f72acba3fd1df4763f71fd69567ca3fc4cd7af30"
+      },
+      {
+        "filename": "anny@8f35dc2df1c4-code-only.zip.part002",
+        "bytes": 7340032,
+        "sha256": "1a782b3ff6d2e07cc11ddb798d5b1ac0768ffa9e7e62e980d1435c2aaa61f224"
+      },
+      {
+        "filename": "anny@8f35dc2df1c4-code-only.zip.part003",
+        "bytes": 7340032,
+        "sha256": "971bbda2bdb78d40c51aa8e67065e7f63da7de547ff4cbfdd2e24b25e7808d1c"
+      },
+      {
+        "filename": "anny@8f35dc2df1c4-code-only.zip.part004",
+        "bytes": 7340032,
+        "sha256": "b94dad3cfb66b57b17647afb1e583b9205cdf5c499c5fa5aa4593e5d6c90a69a"
+      },
+      {
+        "filename": "anny@8f35dc2df1c4-code-only.zip.part005",
+        "bytes": 7340032,
+        "sha256": "a7488c90844bfa43b696c04da42f40ab66a2152b7e18152cddd43e08b6b69d71"
+      },
+      {
+        "filename": "anny@8f35dc2df1c4-code-only.zip.part006",
+        "bytes": 7340032,
+        "sha256": "30f04a833ea3d3b0dd55e9505700463e814b76475eacec5185f786b4fb249a5f"
+      },
+      {
+        "filename": "anny@8f35dc2df1c4-code-only.zip.part007",
+        "bytes": 1425464,
+        "sha256": "3d01f1c1888880cf98a6f7d58bdf3539f7042352a42fffc33477786970f18209"
+      }
+    ],
+    "head_commit_sha": "8f35dc2df1c4062fd2fae86734f9705de50c0c2b"
+  },
+  {
+    "upstream": "markeasting/THREE-XPBD",
+    "url": "https://github.com/markeasting/THREE-XPBD",
+    "license": "MIT",
+    "trimmed_media": true,
+    "zip_filename": "THREE-XPBD@63e757b994cb-code-only.zip",
+    "bytes": 34910404,
+    "sha256": "efc98b1ace5d5455bcc019b9d4a8332cc5ffccc6cc4cf8d96f1f433319bef80f",
+    "zip_entries": 94,
+    "shard_count": 5,
+    "shards": [
+      {
+        "filename": "THREE-XPBD@63e757b994cb-code-only.zip.part001",
+        "bytes": 7340032,
+        "sha256": "3c9a3a3c6871e2a428ebb788ab6f68699e857345ce76243e4d94e68d554de424"
+      },
+      {
+        "filename": "THREE-XPBD@63e757b994cb-code-only.zip.part002",
+        "bytes": 7340032,
+        "sha256": "82ffeb7b9ebc3bc54c40a678ec7170e863c1515626d9e494f09691f30eb3ccac"
+      },
+      {
+        "filename": "THREE-XPBD@63e757b994cb-code-only.zip.part003",
+        "bytes": 7340032,
+        "sha256": "fb68b654b0e5ee1e10d04f9885133938249b3816c4442b7b53186e64bc811164"
+      },
+      {
+        "filename": "THREE-XPBD@63e757b994cb-code-only.zip.part004",
+        "bytes": 7340032,
+        "sha256": "38ae83892e2b470680e19e47547ca10a9d071e092d99f134d46a80e4c1499dd8"
+      },
+      {
+        "filename": "THREE-XPBD@63e757b994cb-code-only.zip.part005",
+        "bytes": 5550276,
+        "sha256": "c2048d8559d3d5c57d332e1a9b5a5c77908651ecefb73fea60c52ec43721dbdd"
+      }
+    ],
+    "head_commit_sha": "63e757b994cb217d4d41986b0f1ad1b470b9e003"
+  }
+]

@@ -1,0 +1,152 @@
+[
+  {
+    "upstream": "azakhary/humanoit",
+    "url": "https://github.com/azakhary/humanoit",
+    "license": "MIT",
+    "default_branch": "main",
+    "head_commit_sha": "933db0b9be735772aaec8ba076e97b060e168213",
+    "trimmed_media": false,
+    "zip_filename": "humanoit@933db0b9be73.zip",
+    "bytes": 20615042,
+    "sha256": "0ae65ba0c079eb6372a7457ae55018e3d261414f997b52819e59f8b03791bd83",
+    "zip_entries": 3019,
+    "shard_count": 3,
+    "shards": [
+      {
+        "filename": "humanoit@933db0b9be73.zip.part001",
+        "bytes": 7340032,
+        "sha256": "6890ef8ff4a4fdf6b172e81f547e9413be154a2d95c18b5505ead5796d2e7cca"
+      },
+      {
+        "filename": "humanoit@933db0b9be73.zip.part002",
+        "bytes": 7340032,
+        "sha256": "8f598ed9ff333b4dbed4ffa50741f72f9c2f534452684b468f8fc4490c86acd7"
+      },
+      {
+        "filename": "humanoit@933db0b9be73.zip.part003",
+        "bytes": 5934978,
+        "sha256": "6f132446282ca86cffcbdd01ef1be4e554139961692d16aeb0f05596d4f7e1e5"
+      }
+    ]
+  },
+  {
+    "upstream": "kblood/CharacterCreator",
+    "url": "https://github.com/kblood/CharacterCreator",
+    "license": "GPL-3.0 / CC0 outputs",
+    "default_branch": "master",
+    "head_commit_sha": "e41b9b4368fe923ea2d83e4e635b898ce233d815",
+    "trimmed_media": false,
+    "zip_filename": "CharacterCreator@e41b9b4368fe.zip",
+    "bytes": 23367808,
+    "sha256": "8833c79c1c4d36bd1a53a576bac02d3ce9b3567cf34e17f5e9991366c1d90177",
+    "zip_entries": 215,
+    "shard_count": 4,
+    "shards": [
+      {
+        "filename": "CharacterCreator@e41b9b4368fe.zip.part001",
+        "bytes": 7340032,
+        "sha256": "b8c0f933216d050cdbe54ad6e15619e4000e102139fa1933c8607043c401840d"
+      },
+      {
+        "filename": "CharacterCreator@e41b9b4368fe.zip.part002",
+        "bytes": 7340032,
+        "sha256": "09dde3e93970496da1f3e19f9a9e71aca0ef9366b039702127f4addc13654fe5"
+      },
+      {
+        "filename": "CharacterCreator@e41b9b4368fe.zip.part003",
+        "bytes": 7340032,
+        "sha256": "970be6e19a6f35ae4244f7207946b7affef15266982443578e15b87101d07e1b"
+      },
+      {
+        "filename": "CharacterCreator@e41b9b4368fe.zip.part004",
+        "bytes": 1347712,
+        "sha256": "ddb3b44b6ae3e5d6ec87d47ec11478f1710c1d57a4c5bf493e52cf2ac96872f4"
+      }
+    ]
+  },
+  {
+    "upstream": "MervinR07/open-anatomy-3d",
+    "url": "https://github.com/MervinR07/open-anatomy-3d",
+    "license": "MIT / CC-BY 4.0",
+    "default_branch": "main",
+    "head_commit_sha": "c050aa7b1bc56ceed668199b01ea017341928d7b",
+    "trimmed_media": false,
+    "zip_filename": "open-anatomy-3d@c050aa7b1bc5.zip",
+    "bytes": 12986290,
+    "sha256": "a69b8a1d31a6c02a2713a1ca75316a727f9901aff75314379a20040e4c3f7407",
+    "zip_entries": 69,
+    "shard_count": 2,
+    "shards": [
+      {
+        "filename": "open-anatomy-3d@c050aa7b1bc5.zip.part001",
+        "bytes": 7340032,
+        "sha256": "930ca39d6fcaf1546afb0a26899950659b020c7bdb165b1c7df85a6815057057"
+      },
+      {
+        "filename": "open-anatomy-3d@c050aa7b1bc5.zip.part002",
+        "bytes": 5646258,
+        "sha256": "452a820343ce268bbdf0e4a71dd2da2b8f9ef4d1eb6085cfe5180498c4f808f2"
+      }
+    ]
+  },
+  {
+    "upstream": "makehuman-js/makehuman-js",
+    "url": "https://github.com/makehuman-js/makehuman-js",
+    "license": "AGPLv3",
+    "default_branch": "master",
+    "head_commit_sha": "26e99dceb402e97fe75242d0383d4c26d63d76b4",
+    "trimmed_media": false,
+    "zip_filename": "makehuman-js@26e99dceb402.zip",
+    "bytes": 563990,
+    "sha256": "2f56b967765c32948bb8123c86e09902cee54a13b2e134936011e682942800dd",
+    "zip_entries": 37,
+    "shard_count": 1,
+    "shards": [
+      {
+        "filename": "makehuman-js@26e99dceb402.zip",
+        "bytes": 563990,
+        "sha256": "2f56b967765c32948bb8123c86e09902cee54a13b2e134936011e682942800dd"
+      }
+    ]
+  },
+  {
+    "upstream": "heygen-com/hyperframes",
+    "url": "https://github.com/heygen-com/hyperframes",
+    "license": "Apache-2.0",
+    "default_branch": "main",
+    "head_commit_sha": "3d1ae5b11451c209e8911d5693a745a4f71a93e0",
+    "trimmed_media": true,
+    "zip_filename": "hyperframes@3d1ae5b11451-code-only.zip",
+    "bytes": 31133708,
+    "sha256": "0241c9b1d3a506b5b178b425c5a0d92e805e1ce79c4a35100022dc28581186b0",
+    "zip_entries": 10575,
+    "shard_count": 5,
+    "shards": [
+      {
+        "filename": "hyperframes@3d1ae5b11451-code-only.zip.part001",
+        "bytes": 7340032,
+        "sha256": "99d75eaf314707b61ce145051e359bc35d9bfa7f26921e2499c34967768a39a0"
+      },
+      {
+        "filename": "hyperframes@3d1ae5b11451-code-only.zip.part002",
+        "bytes": 7340032,
+        "sha256": "75ffed8c8c3f58fd76b699c654c826499b3d2b29f3d6cc8af7586ae71c8fff3f"
+      },
+      {
+        "filename": "hyperframes@3d1ae5b11451-code-only.zip.part003",
+        "bytes": 7340032,
+        "sha256": "cb6f138de071f377ab76049574d6264fbe320cab78379f321b9fe76f11279679"
+      },
+      {
+        "filename": "hyperframes@3d1ae5b11451-code-only.zip.part004",
+        "bytes": 7340032,
+        "sha256": "13e1641062fd7a3e056ae9d54eb9c1d5cf8e515db66fbda10d48983362489627"
+      },
+      {
+        "filename": "hyperframes@3d1ae5b11451-code-only.zip.part005",
+        "bytes": 1773580,
+        "sha256": "819af19ddfe8c1d63adfe70c32caa33b5ad1ef8686c519706c1ae3821c0fa3d2"
+      }
+    ]
+  }
+]

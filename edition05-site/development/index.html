@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Development &amp; Code-to-Questions Guide — Hyper Barbies Studio (Edition 05)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #F8F5EE;
+      --paper: #FFFFFF;
+      --ink: #161616;
+      --muted: #52525B;
+      --gold: #A16207;
+      --cyan: #0E7490;
+      --border: #E4DFD3;
+      --code-bg: #11141B;
+      --code-fg: #E5E7EB;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.62;
+    }
+    .serif { font-family: 'Playfair Display', Georgia, serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    nav.topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(248, 245, 238, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    }
+    nav.topbar a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+    nav.topbar a:hover { border-color: var(--border); background: #EFECE3; }
+    nav.topbar a.active { background: #161616; color: #FFF; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 18px 64px; }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--cyan); font-weight: 600;
+    }
+    h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(28px, 4vw, 42px); line-height: 1.15; margin: 8px 0 12px; }
+    h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; margin: 40px 0 12px; border-bottom: 2px solid #161616; padding-bottom: 6px; }
+    h3 { font-size: 17px; margin: 18px 0 8px; color: #111827; }
+    .lead { font-size: 16px; color: #334155; max-width: 820px; }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin: 16px 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    }
+    .qa-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 900px) {
+      .qa-split { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; align-items: start; }
+    }
+    pre.code-block {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      margin: 0;
+      border: 1px solid #262C3A;
+    }
+    .q-badge {
+      display: inline-block;
+      background: #FEF3C7; color: #92400E;
+      border: 1px solid #F59E0B;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; font-weight: 700;
+      padding: 2px 8px; border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .tag-new {
+      display: inline-block; background: #FEF3C7; color: #92400E;
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+      padding: 1px 6px; border-radius: 4px; margin-left: 4px;
+    }
+    .tag-pin {
+      display: inline-block; background: #E0F2FE; color: #075985;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 2px 7px; border-radius: 999px;
+    }
+    .tag-ovr {
+      display: inline-block; background: #F3E8FF; color: #6B21A8;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 2px 7px; border-radius: 999px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .btn-primary {
+      display: inline-block; background: #0E7490; color: #FFF; text-decoration: none;
+      padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 14px;
+    }
+    .btn-dark {
+      display: inline-block; background: #161616; color: #FFF; text-decoration: none;
+      padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 14px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; background: #FFF; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #F3EFE6; font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+    iframe.lab-embed {
+      width: 100%; height: 760px; border: 1px solid var(--border); border-radius: 12px; background: #0B0D11;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="mono" style="font-size:12px;font-weight:700;">HYPER BARBIES · EDITION 05</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;">
+      <a href="/">Hub Home</a>
+      <a href="/development/" class="active">Development &amp; Code Q&amp;A</a>
+      <a href="/development/clothing-test.html">G2/G3 Clothing Test</a>
+      <a href="/coven-switcher/">4-Track Switcher</a>
+      <a href="/bay46/app.html">Original Bay 46</a>
+      <a href="/wave-3/app.html">Wave 3 Rig</a>
+      <a href="/wave-4/app.html">Wave 4 4-Up</a>
+      <a href="/openspec-locked/">OpenSpec 31/31</a>
+      <a href="/stress-test/">Stress Test</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <div class="kicker">Hyper Barbies Studio · Edition 05 · Transparent Engineering &amp; Decision Workbench</div>
+    <h1>Development Hub: Real Code Mapped Directly to Your Next Decisions</h1>
+    <p class="lead">
+      Every Edition 02–04 page stays intact and linkable. This page opens the hood on our actual engine code, explains why the full-body Coven Switcher looked lower-detail than the original Bay 46 breast instance, breaks down the <strong>163 &rarr; 53 bone weights</strong> and <strong>Wave 5 analytical baking</strong> in plain English, embeds the live <strong>G2/G3 Clothed Garment Fit Test</strong>, and maps each real code block directly to the 6 questions we need your call on before building Wave 5.
+    </p>
+    <div class="cta-row">
+      <a href="/development/clothing-test.html" class="btn-primary">Launch Full-Screen G2/G3 Clothing Test &rarr;</a>
+      <a href="https://github.com/jameswilsonotr-ship-it/hyper-barbie-studio" target="_blank" rel="noopener" class="btn-dark">View GitHub Repo (hyper-barbie-studio) &nearr;</a>
+    </div>
+
+    <h2>1. Why Coven Switcher Looked Lower-Detail Than Original Bay 46</h2>
+    <div class="card">
+      <p style="margin-top:0;">
+        Your eye caught a real architectural difference: the original <a href="/bay46/app.html" style="color:var(--cyan);font-weight:600;">Bay 46 breast instance</a> puts 100% of its vertex density onto a single cropped torso/bust patch, so curves around the IMF crease, cleavage gap, and sternum look ultra-smooth. In Edition 04, the full-body <a href="/coven-switcher/" style="color:var(--cyan);font-weight:600;">Coven Switcher</a> stretched procedural lathe/tube segments across the entire 6'1" body to keep mobile WebGL fast while testing all 9 sisters &times; 4 tracks.
+      </p>
+      <p style="margin-bottom:0;">
+        <strong>The Fix (Two-Tier Clinical Stack + Wave 5 Baking):</strong> Instead of building the body out of low-poly procedural tubes, we start from a single dense, game-ready neutral human mesh (<strong>MPFB2 / NAVER Anny <code>hm08</code></strong>: <code>19,158</code> vertices total / <code>13,380</code> body vertices with 10 real separated toes &amp; fingernails), drive <strong>Layer 0</strong> with real clinical biometrics (Height, BMI, Body Fat %, Lean Muscle FFMI, Frame, Tissue Elasticity), and then bake our <strong>15 analytical fields</strong> (expanding into <strong>34 granular regional morphologies</strong>) onto that dense mesh as GPU morph targets. That gives full-body renders the same (or higher) fidelity as Bay 46.
+      </p>
+    </div>
+
+    <h2>2. Live Clothed G2/G3 Garment Fit Test (Olivia 5'10" vs Bunny 6'1")</h2>
+    <p>
+      Use this interactive 3D lab right here (or <a href="/development/clothing-test.html" style="color:var(--cyan);font-weight:600;">open full-screen</a>) to compare <strong>Olivia (5'10")</strong> and <strong>Bunny (6'1")</strong> in <strong>G2 Fitted Knit / Bodysuit</strong> and <strong>G3 Structured Corset</strong> across <code>A1-A2 / B1-B2</code> vs <code>A4 / B4</code>. Watch how the G2 knit bridges across the cleavage and gluteal cleft instead of vacuum-tucking, and watch the <strong>Rib SDF Guard</strong> clamp G3 corset compression if you push too far on top of a <code>B4</code> waist.
+    </p>
+    <iframe class="lab-embed" src="/development/clothing-test.html" title="G2/G3 Clothed Garment Fit Test"></iframe>
+
+    <h2>3. Real Engine Code Mapped 1-to-1 to Open Questions (DQ-01 to DQ-06)</h2>
+    <p>Each card below shows the exact code driving our current or proposed solver on the left, paired directly with the decision question we need your call on before Wave 5 on the right.</p>
+
+    <div class="qa-grid">
+      <!-- DQ-01 -->
+      <div class="card qa-split">
+        <div>
+          <h3>Code Excerpt A: Layer-0 Clinical Neutral Baseline + Orthogonal Residual</h3>
+          <pre class="code-block">// Layer 0 (Clinical Neutral) + Layer 1 (34 Regional Morphs)
+// Strips collinear overlap so BMI/BF% never double-counts A4/B4
+function evaluateVertex(vNeutral, bio, morphDeltas, weights) {
+  const d0 = evalClinicalLayer0(vNeutral, {
+    heightCm: bio.height,   // 4.0-HU fixed-pelvis sub-trochanter scale
+    bmi: bio.bmi,           // decomposed into FFMI + FMI
+    bodyFatPct: bio.bfPct,  // subcutaneous adipose envelope
+    ffmi: bio.ffmi,         // skeletal muscle cross-section
+    frameIdx: bio.frame,    // biacromial/biiliac + wrist bone lock
+    cooperE: bio.cooper     // tissue compliance / gravity sag
+  });
+  const d0NormSq = dot(d0, d0) + 1e-8;
+  let total = add(vNeutral, d0);
+  for (let k = 0; k &lt; morphDeltas.length; k++) {
+    const dk = morphDeltas[k];
+    const proj = dot(dk, d0) / d0NormSq;
+    const dkOrth = sub(dk, scale(d0, proj)); // zero double-counting
+    const w = weights[k] * smoothstep(0, 1, seamDist[k]);
+    total = add(total, scale(dkOrth, w));
+  }
+  return clampSkeletalSDF(total, 3.5); // >= 3.5 mm over ribs 5-12
+}</pre>
+        </div>
+        <div>
+          <span class="q-badge">QUESTION DQ-01 · BASE MESH &amp; LAYER-0</span>
+          <h3>Approve MPFB2 / Anny <code>hm08</code> as our Layer-0 Neutral Base?</h3>
+          <p style="font-size:14px;">
+            Right now <code>03_pinned_repos</code> has 12 repos, but neither <code>makehumancommunity/mpfb2</code> (CC0) nor <code>naver/anny</code> (Apache-2.0) is pinned yet. Both share the exact <code>19,158</code>-vertex <code>hm08</code> topology (with 10 separate toes and nails).
+          </p>
+          <p style="font-size:14px;margin-bottom:0;">
+            <strong>Your call:</strong> Should Wave 5 pin <code>MPFB2/Anny hm08</code> as the single neutral Layer-0 clinical base mesh for all 9 Coven sisters?
+          </p>
+        </div>
+      </div>
+
+      <!-- DQ-02 -->
+      <div class="card qa-split">
+        <div>
+          <h3>Code Excerpt B: G2 Convex-Hull Bridging &amp; G3 Waist Compression Cap</h3>
+          <pre class="code-block">// G2 Fitted Knit (15-25% elastane): bridge across cleavage &amp; cleft
+if (garment === 'g2' &amp;&amp; isAnteriorCleavage(u, v)) {
+  const alpha = isHyper ? 0.88 : 0.70; // fabric tension factor
+  const bridgeZ = breastApexZ(u) + 0.0038;
+  if (bridgeZ &gt; gz) {
+    const lift = (bridgeZ - gz) * alpha;
+    gz += lift;                        // prevents fake vacuum-tuck
+    strain += lift * 6.8;              // Green &lt;12%, Yellow 12-25%, Red &gt;25%
+  }
+}
+// G3 Structured Corset: cap waist compression on B4 so ribs never clip
+const safeCap = isHyper ? (isBunny ? 8 : 10) : 15; // % max reduction
+const ribClearanceMm = evalRibCageSDF(vertex, g3CompPct, safeCap);</pre>
+        </div>
+        <div>
+          <span class="q-badge">QUESTION DQ-02 · OLIVIA CLOTHED LOCK</span>
+          <h3>Lock Olivia's Region A/B to <code>A1-A2 / B1-B2</code> or <code>A4 / B4</code>?</h3>
+          <p style="font-size:14px;">
+            Olivia's Draft 3 left Region A/B open pending this exact clothed G2/G3 test. Toggle Olivia in the 3D lab above between <strong>A1-A2/B1-B2</strong> (relaxed 12–15% G2 strain, full 15% G3 corset headroom) and <strong>A4/B4</strong> (hyper sculpted waist where G3 compression must cap at &le;10% to protect ribs).
+          </p>
+          <p style="font-size:14px;margin-bottom:0;">
+            <strong>Your call:</strong> For Olivia's canonical default, do you want <code>A1-A2 / B1-B2</code> (clothed athletic) or <code>A4 / B4</code> (hyper baseline)?
+          </p>
+        </div>
+      </div>
+
+      <!-- DQ-03 -->
+      <div class="card qa-split">
+        <div>
+          <h3>Code Excerpt C: 163-Bone Authoring Rig &rarr; 53-Bone Game-Bake Collapse</h3>
+          <pre class="code-block">// Collapse 163 authoring bones (jiggle/correctives/helpers) -> 53 game bones
+function bakeWeights163to53(vertexWeights, parentMap53) {
+  const collapsed = new Map();
+  for (const [boneId, w] of Object.entries(vertexWeights)) {
+    // Walk up hierarchy until we hit a surviving 53-bone structural parent
+    const targetBone = parentMap53.has(boneId)
+      ? boneId
+      : nearestStructuralAncestor(boneId, parentMap53);
+    collapsed.set(targetBone, (collapsed.get(targetBone) || 0) + w);
+  }
+  // Keep top 4 GPU influences and renormalize strictly to 1.000
+  const top4 = [...collapsed.entries()].sort((a,b) =&gt; b[1]-a[1]).slice(0, 4);
+  const sum = top4.reduce((acc, [,w]) =&gt; acc + w, 0) || 1;
+  return top4.map(([bone, w]) =&gt; [bone, +(w / sum).toFixed(4)]);
+}</pre>
+        </div>
+        <div>
+          <span class="q-badge">QUESTION DQ-03 · 163 vs 53 BONE WEIGHTS</span>
+          <h3>How <code>163 &rarr; 53</code> Bone Weights Work (Plain English)</h3>
+          <p style="font-size:14px;">
+            Think of the <strong>163-bone rig</strong> as the sculptor's master puppet: it has extra helper bones for breast jiggle, glute shelf bounce, shoulder twist correctives, and fine finger/toe micro-joints. Game engines and mobile <code>.glb</code> viewers only want the <strong>53 core structural bones</strong> (hips, spine, chest, limbs, hands, feet).
+          </p>
+          <p style="font-size:14px;margin-bottom:0;">
+            On 1-click export, we don't delete those helper weights—we <strong>add them directly into their nearest structural parent</strong> (for example, <code>pectoral_jiggle_L: 0.45</code> + <code>chest: 0.40</code> becomes <code>chest: 0.85</code>) and renormalize so every vertex still sums to exactly <code>1.000</code> with zero mesh tearing. <strong>Your call:</strong> Keep <code>Q1.2 = C</code> (author in 163, bake to 53 on export)?
+          </p>
+        </div>
+      </div>
+
+      <!-- DQ-04 -->
+      <div class="card qa-split">
+        <div>
+          <h3>Code Excerpt D: Wave 5 Baking 15 Analytical Fields to GPU Morph Targets</h3>
+          <pre class="code-block">// Wave 5 Baker: evaluate each analytical math field ONCE on dense hm08
+// and save as native glTF/GLB morph target (blendshape) delta buffer
+function bakeAnalyticalFieldToMorphTarget(hm08BaseVerts, fieldFn, name) {
+  const deltaArray = new Float32Array(hm08BaseVerts.length);
+  for (let i = 0; i &lt; hm08BaseVerts.length; i += 3) {
+    const x = hm08BaseVerts[i], y = hm08BaseVerts[i+1], z = hm08BaseVerts[i+2];
+    const [dx, dy, dz] = fieldFn(x, y, z); // e.g. Bay46 V3 breast, rib arch, mons
+    deltaArray[i] = dx; deltaArray[i+1] = dy; deltaArray[i+2] = dz;
+  }
+  return { name, POSITION: deltaArray }; // loads natively in Blender/Unity/WebGL
+}</pre>
+        </div>
+        <div>
+          <span class="q-badge">QUESTION DQ-04 · WAVE 5 BAKING &amp; MONS (M17)</span>
+          <h3>What "Wave 5 Baking 15 Analytical Fields" Actually Means</h3>
+          <p style="font-size:14px;">
+            Right now our 15 Wave-2 anatomical equations run live in JavaScript on a coarse tube body. <strong>Wave 5 Baking</strong> runs each equation <em>once</em> across all <code>13,380</code> vertices of the dense <code>hm08</code> base mesh and saves the resulting <code>(dx, dy, dz)</code> offsets as standard <strong>GPU blendshapes inside a <code>.glb</code> file</strong>. That gives instant 60 FPS sliders on your phone AND native compatibility with Blender/Unreal/Unity.
+          </p>
+          <p style="font-size:14px;margin-bottom:0;">
+            <strong>Your call:</strong> (1) Should Wave 5 bake the 15 current fields first and then expand to all 34 clusters in Wave 6, or bake all 34 directly? (2) For our new <strong>M17 Pelvic Mound (Mons / Pubis)</strong> breakout, do you want a conservative clinical default (soft low-profile 8–12 mm anterior contour) or a per-sister slider?
+          </p>
+        </div>
+      </div>
+
+      <!-- DQ-05 -->
+      <div class="card qa-split">
+        <div>
+          <h3>Code Excerpt E: GitHub Mirror &amp; Pinned Repos Checkout</h3>
+          <pre class="code-block"># Deterministic checkout script packaged for jameswilsonotr-ship-it/hyper-barbie-studio
+# 12 pinned repos (5 Wave 1 + 7 Wave 2) — all commit SHAs locked
+git clone https://github.com/azakhary/humanoit.git vendor/humanoit
+(cd vendor/humanoit &amp;&amp; git checkout --detach 933db0b9be735772aaec8ba076e97b060e168213)
+git clone https://github.com/sketchpunklabs/ossos.git vendor/ossos
+(cd vendor/ossos &amp;&amp; git checkout --detach d1325d878f4875d0eafe42f8861a853263d57081)
+# ... + 10 more pinned repos in pinned-repos/fetch_pinned_repos.sh</pre>
+        </div>
+        <div>
+          <span class="q-badge">QUESTION DQ-05 · GITHUB PAT SCOPE</span>
+          <h3>Unlock Fine-Grained Write Access on <code>hyper-barbie-studio</code></h3>
+          <p style="font-size:14px;">
+            We verified <code>jameswilsonotr-ship-it/hyper-barbie-studio</code> is live on GitHub (containing <code>README.md</code> and <code>baseline/</code>) and built the full <code>pinned-repos/</code> + <code>specs/</code> commit bundle. When our GitHub MCP bridge attempted to push to <code>main</code>, GitHub returned <code>403 Resource not accessible by personal access token</code> because the fine-grained PAT does not yet list <code>hyper-barbie-studio</code> under its allowed repositories.
+          </p>
+          <p style="font-size:14px;margin-bottom:0;">
+            <strong>Your call:</strong> Add <code>hyper-barbie-studio</code> to your fine-grained PAT's repository list in GitHub Settings, and say "push now" — we'll push the entire bundle in one shot.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <h2>4. Advanced Spec: Complete 34-Morphology / 7-Regional-Cluster Table</h2>
+    <p>Saved in Drive <code>04_openspec/</code> as <code>HYPER_BARBIES_ADVANCED_SPEC_34_MORPHOLOGIES_AND_BASELINE_BIOMETRICS_v1.md</code> &amp; <code>.json</code>. Highlighted rows mark the 4 newly broken-out regions you requested (<strong>M12 Rib Cage</strong>, <strong>M14 Abdominal Wall</strong>, <strong>M17 Pelvic Mound / Mons</strong>, <strong>M25 Upper Thigh Root</strong>).</p>
+    <div class="table-wrap card" style="padding:0;">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Cluster</th><th>Morphology</th><th>Prior Origin</th><th>Key Parameters</th><th>Layer-0</th></tr>
+        </thead>
+        <tbody>
+          
+      <tr class="">
+        <td class="mono font-semibold">M01</td>
+        <td>C1: Global Proportions &amp; Posture Frame</td>
+        <td><strong>Full-Body Allometric Proportions &amp; Elongation</strong> </td>
+        <td class="mono text-xs">morph-proportions (Wave 1, Fixed-Pelvis 4.0-HU)</td>
+        <td class="text-xs">8.40-8.45 HU (Bunny 6&#x27;1&quot;), leg share 52.5-53.9%, Cormic &lt;=48%, WHR 0.53 stylized / 0.67-0.72 natural</td>
+        <td><span class="tag-ovr">Override</span></td>
+      </tr>
+      <tr class="">
+        <td class="mono font-semibold">M02</td>
+        <td>C1: Global Proportions &amp; Posture Frame</td>
+        <td><strong>Lumbar Lordosis &amp; Sagittal Posture Coupling</strong> </td>
+        <td class="mono text-xs">morph-dimples-spine + Bay 46 posture vector</td>
+        <td class="text-xs">Lumbar lordosis 45.5 deg S-curve, spinal furrow 6-14 mm, upright / forward45 / supine</td>
+        <td><span class="tag-pin">Pin</span></td>
+      </tr>
+      <tr class="">
+        <td class="mono font-semibold">M03</td>
+        <td>C2: Neck, Clavicle, Shoulder &amp; Axilla</td>
+        <td><strong>Clavicular Ridge &amp; Acromioclavicular (AC) Step</strong> </td>
+        <td class="mono text-xs">morph-clavicle-neck (Vol. 1 #01)</td>
+        <td class="text-xs">2-finger clavicular depth, AC step offset, ridge salience</td>
+        <td><span class="tag-pin">Pin</span></td>
+      </tr>
+      <tr class="">
+        <td class="mono font-semibold">M04</td>
+        <td>C2: Neck, Clavicle, Shoulder &amp; Axilla</td>
+        <td><strong>Suprasternal Notch &amp; SCM V-Fossa</strong> </td>
+        <td class="mono text-xs">morph-clavicle-neck (Vol. 1 #02)</td>
+        <td class="text-xs">42 deg sternocleidomastoid V-fossa angle, jugular notch depth</td>
+        <td><span class="tag-pin">Pin</span></td>
+      </tr>
+      <tr class="">
+        <td class="mono font-semibold">M05</td>
+        <td>C2: Neck, Clavicle, Shoulder &amp; Axilla</td>
+        <td><strong>Infraclavicular Fossa (Mohrenheim&#x27;s)</strong> </td>
+        <td class="mono text-xs">morph-clavicle-neck (Vol. 1 #03)</td>
+        <td class="text-xs">Deltopectoral hollow depth inferior to lateral clavicle</td>
+        <td><span class="tag-pin">Pin</span></td>
+      </tr>
+      <tr class="">
+        <td class="mono font-semibold">M06</td>
+        <td>C2: Neck, Clavicle, Shoulder &amp; Axilla</td>
+        <td><strong>Rolled Deltoid Cap</strong> </td>
+        <td class="mono text-xs">morph-clavicle-neck (Vol. 1 #04)</td>
+        <td class="text-xs">Anterior/lateral swimmer deltoid radius &amp; roll contour</td>
+        <td><span class="tag-ovr">Override</span></td>
+      </tr>
+      <tr class="">
+        <td class="mono font-semibold">M07</td>
+        <td>C2: Neck, Clavicle, Shoulder &amp; Axilla</td>
+        <td><strong>Axillary Fossa &amp; Anterior/Posterior Folds</strong> </td>
+        <td class="mono text-xs">morph-axilla (Wave 2)</td>
+        <td class="text-xs">Pec major anterior fold (1+0.35a, 0-165 deg), lat/teres posterior fold (2:1 scapulohumeral rhythm), vault concavity smoothstep(0.05,0.90,a)</td>
+        <td><span class="tag-pin">Pin</span></td>
+      </tr>
+      <tr class="">
+        <td class="mono font-semibold">M08</td>
+        <td>C2: Neck, Clavicle, Shoulder &amp; Axilla</td>
+        <td><strong>Axillary Mound &amp; Lateral Chest-Wall Tail</strong> </td>
+        <td class="mono text-xs">morph-axilla (Wave 2; PMC8830835)</td>
+        <td class="text-xs">Decoupled 2-lobe Gaussian (axillary mound + lateral chest tail) with shoulder-protraction pinch crease</td>
+        <td><span class="tag-pin">Pin</span></td>
+      </tr>
+      <tr class="">
+        <td class="mono font-semibold">M09</td>
+        <td>C3: Upper Torso, Chest &amp; Rib Cage</td>
+        <td><strong>Breast Footprint, Projection &amp; Conus Taper</strong> </td>
+        <td class="mono text-xs">morph-region-c (Bay 46 V3 #1,#3,#5)</td>
+        <td class="text-xs">P=62-73.2 mm, gamma=1.96-2.12, RW=115 mm vs BW=138 mm, IMD=18 mm, splay 18 deg, high_set_anchor 0.72-0.78, imf_y=-221.7 mm</td>
+        <td><span class="tag-ovr">Override</span></td>
+      </tr>
+      <tr class="">
+        <td class="mono font-semibold">M10</td>
+        <td>C3: Upper Torso, Chest &amp; Rib Cage</td>
+        <td><strong>Breast Pole Convexity, Pitch &amp; Ptosis</strong> </td>
+        <td class="mono text-xs">morph-region-c (Bay 46 V3 #2,#4,#6)</td>
+        <td class="text-xs">Pitch 22-26 deg, Mallucci 2D 45:55 (3D 35:65-41:59), firmness 0.84, ptosis drop 4.0 mm, Regnault Grade 0-III</td>
+        <td><span class="tag-pin">Pin</span></td>
+      </tr>
+      <tr class="">
+        <td class="mono font-semibold">M11</td>
+        <td>C3: Upper Torso, Chest &amp; Rib Cage</td>
+        <td><strong>Nipple-Areola Complex (NAC) &amp; L/R Asymmetry</strong> </td>
+        <td class="mono text-xs">morph-region-c (Bay 46 V3 #7,#8,#9)</td>
+        <td class="text-xs">nacAD=40 mm, nacND=13 mm, nacNP=9 mm, AD/BW=0.290, I-10 530cc / I-20 664cc / I-30 810cc, dV 5-15%</td>
+        <td><span class="tag-pin">Pin</span></td>
+      </tr>
+      <tr class="bg-amber-50/70">
+        <td class="mono font-semibold">M12</td>
+        <td>C3: Upper Torso, Chest &amp; Rib Cage</td>
+        <td><strong>Rib Cage &amp; Costal Arch</strong> <span class="tag-new">NEW BREAKOUT</span></td>
+        <td class="mono text-xs">Split from morph-region-b + morph-scapula-dorsal</td>
+        <td class="text-xs">75 deg Gothic subcostal arch angle, ribs 5-9 serratus/oblique digitations (0.5+0.5a at 165 deg), 10th-12th floating-rib flank sink</td>
+        <td><span class="tag-pin">Pin</span></td>
+      </tr>
+      <tr class="">
+        <td class="mono font-semibold">M13</td>
+        <td>C3: Upper Torso, Chest &amp; Rib Cage</td>
+        <td><strong>Scapular Spine, Medial Wing &amp; C7 Prominence</strong> </td>
+        <td class="mono text-xs">morph-scapula-dorsal (Wave 2; Vol. 1 #16)</td>
+        <td class="text-xs">C7 spinous mound, scapular spine 15-22 deg, plate slides 1:2 with theta_ST, winging 0 mm flush to 4-10 mm pop</td>
+        <td><span class="tag-pin">Pin</span></td>
+      </tr>
+      <tr class="bg-amber-50/70">
+        <td class="mono font-semibold">M14</td>
+        <td>C4: Abdomen, Waist, Pelvis &amp; Posterior Glutes</td>
+        <td><strong>Abdomen / Abdominal Wall</strong> <span class="tag-new">NEW BREAKOUT</span></td>
+        <td class="mono text-xs">Split from morph-region-b (Vol. 1 #07,#08,#10)</td>
+        <td class="text-xs">Supra-umbilical linea alba furrow, linea semilunaris 11-line (zero_six_pack_abs), 1.6:1 vertical oval umbilical hood</td>
+        <td><span class="tag-ovr">Override</span></td>
+      </tr>
+      <tr class="">
+        <td class="mono font-semibold">M15</td>
+        <td>C4: Abdomen, Waist, Pelvis &amp; Posterior Glutes</td>
+        <td><strong>External Oblique Waist Pinch &amp; Region-B S-Curve</strong> </td>
+        <td class="mono text-xs">morph-region-b (B1-B6, default B4)</td>
+        <td class="text-xs">Lateral waist cinch (10th rib to iliac crest), rib-to-iliac S-curve overlap blend, B1-B6 tier scalar</td>
+        <td><span class="tag-ovr">Override</span></td>
+      </tr>
+      <tr class="">
+        <td class="mono font-semibold">M16</td>
+        <td>C4: Abdomen, Waist, Pelvis &amp; Posterior Glutes</td>
+        <td><strong>Iliac Crest &amp; ASIS Pearls</strong> </td>
+        <td class="mono text-xs">morph-region-a (A1-A6, default A4)</td>
+        <td class="text-xs">Iliac crest rim ~3.55 HU, ASIS bony pearls &amp; hip-flexor dip, A1-A6 overlap blend</td>
+        <td><span class="tag-pin">Pin</span></td>
+      </tr>
+      <tr class="bg-amber-50/70">
+        <td class="mono font-semibold">M17</td>
+        <td>C4: Abdomen, Waist, Pelvis &amp; Posterior Glutes</td>
+        <td><strong>Inguinal V &amp; Pelvic Mound (Mons / Pubis)</strong> <span class="tag-new">NEW BREAKOUT</span></td>
+        <td class="mono text-xs">Split from morph-region-a (Vol. 1 #12 + new mons breakout)</td>
+        <td class="text-xs">38 deg inguinal supra-pelvic V-angle; mons pubis anterior projection (mm), height/width ratio, softness, C1 midline guard (numeric defaults pending DQ-04)</td>
+        <td><span class="tag-pin">Pin</span></td>
+      </tr>
+      <tr class="">
+        <td class="mono font-semibold">M18</td>
+        <td>C4: Abdomen, Waist, Pelvis &amp; Posterior Glutes</td>
+        <td><strong>Bitrochanteric Hip Flare &amp; Trochanteric Depression</strong> </td>
+        <td class="mono text-xs">morph-region-a (Vol. 1 #13) + morph-thigh-adductor</td>
+        <td class="text-xs">Max hip flare locked at 4.00 HU greater trochanter; toggleable lateral violin-hip Gaussian dip between 3.55 HU and 4.00 HU</td>
+        <td><span class="tag-ovr">Override</span></td>
+      </tr>
+      <tr class="">
+        <td class="mono font-semibold">M19</td>
+        <td>C4: Abdomen, Waist, Pelvis &amp; Posterior Glutes</td>
+        <td><strong>Sacral Dimples, Rhomboid &amp; Posterior Glutes</strong> </td>
+        <td class="mono text-xs">morph-dimples-spine + morph-posterior-glutes</td>
+        <td class="text-xs">S2 PSIS Dimples of Venus, 10x12 cm Rhomboid of Michaelis, 4.0 HU subgluteal crease (+8 to +15 deg upsweep), Pass-1 higher-cleft apple glute shelf</td>
+        <td><span class="tag-ovr">Override</span></td>
+      </tr>
+      <tr class="">
+        <td class="mono font-semibold">M20</td>
+        <td>C5: Upper Limbs &amp; Hands</td>
+        <td><strong>Brachial Envelope, Triceps &amp; Medial Bicipital Sulcus</strong> </td>
+        <td class="mono text-xs">morph-brachium-forearm (Wave 2)</td>
+        <td class="text-xs">Ant/post skinfold 1.09 / 2.14 cm, 3 triceps head Gaussians, medial bicipital sulcus [0.15, 0.85] humerus</td>
+        <td><span class="tag-pin">Pin</span></td>
+      </tr>
+      <tr class="">
+        <td class="mono font-semibold">M21</td>
+        <td>C5: Upper Limbs &amp; Hands</td>
+        <td><strong>Carrying Angle (Cubitus Valgus) &amp; Elbow Fossa</strong> </td>
+        <td class="mono text-xs">morph-brachium-forearm (PMC12831827)</td>
+        <td class="text-xs">Female carrying angle 13.0-13.99 deg, gamma_eff = gamma_0 * max(0, cos phi_flex), cubital crease, olecranon + epicondylar dimples</td>
+        <td><span class="tag-pin">Pin</span></td>
+      </tr>
+      <tr class="">
+        <td class="mono font-semibold">M22</td>
+        <td>C5: Upper Limbs &amp; Hands</td>
+        <td><strong>Forearm Radiocarpal Taper, Ulnar Pearl &amp; Snuffbox</strong> </td>
+        <td class="mono text-xs">morph-brachium-forearm (Vol. 1 #22 micro)</td>
+        <td class="text-xs">38% radiocarpal wrist taper, ulnar styloid pearl, thumb-extension-gated foveola radialis hollow</td>
+        <td><span class="tag-pin">Pin</span></td>
+      </tr>
+      <tr class="">
+        <td class="mono font-semibold">M23</td>
+        <td>C5: Upper Limbs &amp; Hands</td>
+        <td><strong>Hand Macro, Knuckle Valleys &amp; Palm Eminences</strong> </td>
+        <td class="mono text-xs">morph-hands + morph-hand-ungual</td>
+        <td class="text-xs">0.75 HU elongated hand, long tapered fingers, soft knuckles, MCP dorsal valleys, parabolic web arches</td>
+        <td><span class="tag-ovr">Override</span></td>
+      </tr>
+      <tr class="">
+        <td class="mono font-semibold">M24</td>
+        <td>C5: Upper Limbs &amp; Hands</td>
+        <td><strong>Fingernail Plates &amp; Transverse C-Curve</strong> </td>
+        <td class="mono text-xs">morph-hand-ungual (Q4.5 mandatory; PMC4659990)</td>
+        <td class="text-xs">W/L=0.91+/-0.06, R_T 9.6/7.4/7.3/6.8/5.2 mm, 0.4 mm proximal fold tuck, 6 tip presets</td>
+        <td><span class="tag-pin">Pin</span></td>
+      </tr>
+      <tr class="bg-amber-50/70">
+        <td class="mono font-semibold">M25</td>
+        <td>C6: Thigh, Knee &amp; Lower Leg</td>
+        <td><strong>Upper Thigh Root &amp; Adductor/Gracilis Aperture</strong> <span class="tag-new">NEW BREAKOUT</span></td>
+        <td class="mono text-xs">Split from morph-thigh-adductor (Vol. 1 #18)</td>
+        <td class="text-xs">Proximal medial gracilis/adductor lobe, 28-33% medial thigh taper, upper-inner-thigh diamond aperture, subgluteal transition seam</td>
+        <td><span class="tag-pin">Pin</span></td>
+      </tr>
+      <tr class="">
+        <td class="mono font-semibold">M26</td>
+        <td>C6: Thigh, Knee &amp; Lower Leg</td>
+        <td><strong>Mid/Lateral Thigh IT Tract &amp; Sartorius Ribbon</strong> </td>
+        <td class="mono text-xs">morph-thigh-adductor (Wave 2)</td>
+        <td class="text-xs">Lateral IT-band longitudinal furrow, oblique ASIS-to-pes-anserinus sartorius ridge</td>
+        <td><span class="tag-pin">Pin</span></td>
+      </tr>
+      <tr class="">
+        <td class="mono font-semibold">M27</td>
+        <td>C6: Thigh, Knee &amp; Lower Leg</td>
+        <td><strong>Quadriceps Staggered Peaks (VL vs VMO)</strong> </td>
+        <td class="mono text-xs">morph-thigh-adductor (Vol. 1 #19; PMC6301851)</td>
+        <td class="text-xs">High lateral VL (~5.1 HU) vs low anteromedial VMO teardrop (~5.75 HU, 2.5-4.0 cm lower), sagittal femoral bow</td>
+        <td><span class="tag-pin">Pin</span></td>
+      </tr>
+      <tr class="">
+        <td class="mono font-semibold">M28</td>
+        <td>C6: Thigh, Knee &amp; Lower Leg</td>
+        <td><strong>Patellar Shield, Q-Angle &amp; Hoffa Dimples</strong> </td>
+        <td class="mono text-xs">morph-knee-popliteal (NBK459195)</td>
+        <td class="text-xs">Female Q-angle 15-17 deg, heart-shaped patella (6.0-6.2 HU), suprapatellar hollow, twin Hoffa dimples (flatten &gt;60 deg)</td>
+        <td><span class="tag-pin">Pin</span></td>
+      </tr>
+      <tr class="">
+        <td class="mono font-semibold">M29</td>
+        <td>C6: Thigh, Knee &amp; Lower Leg</td>
+        <td><strong>Popliteal Fossa &amp; Hamstring Tendon Cords</strong> </td>
+        <td class="mono text-xs">morph-knee-popliteal (Vol. 1 #20)</td>
+        <td class="text-xs">Diamond posterior basin, medial &amp; lateral hamstring tendon cords emerging 15-75 deg flexion</td>
+        <td><span class="tag-pin">Pin</span></td>
+      </tr>
+      <tr class="">
+        <td class="mono font-semibold">M30</td>
+        <td>C6: Thigh, Knee &amp; Lower Leg</td>
+        <td><strong>Crural Shin Blade &amp; Asymmetric Gastrocnemius Calf</strong> </td>
+        <td class="mono text-xs">morph-crural-ankle (PMC12179483)</td>
+        <td class="text-xs">Crural Index 84-88%, peak girth upper 32-38% tibia, medial head 1.5-2.5 cm lower than lateral, calf-to-ankle 1.65-1.72</td>
+        <td><span class="tag-pin">Pin</span></td>
+      </tr>
+      <tr class="">
+        <td class="mono font-semibold">M31</td>
+        <td>C7: Ankle, Foot, Arch &amp; Pedal Digits</td>
+        <td><strong>Bimalleolar Ankle Mortise &amp; Achilles / Kager&#x27;s Grooves</strong> </td>
+        <td class="mono text-xs">morph-crural-ankle (Vol. 1 #21; PMC12665644)</td>
+        <td class="text-xs">16 deg oblique axis, lateral malleolus 1.0-1.4 cm lower &amp; posterior (-12 mm Y, -9 mm Z), 12-15 mm Achilles cord, Kager&#x27;s hollows</td>
+        <td><span class="tag-pin">Pin</span></td>
+      </tr>
+      <tr class="">
+        <td class="mono font-semibold">M32</td>
+        <td>C7: Ankle, Foot, Arch &amp; Pedal Digits</td>
+        <td><strong>Foot Proportions, Medial Arch Vault &amp; Heel Cup</strong> </td>
+        <td class="mono text-xs">morph-foot-toes-ungual (Wave 2)</td>
+        <td class="text-xs">Foot-to-stature 14.5-15.0%, W/L ~38.8%, medial longitudinal arch vault, calcaneal heel taper, dorsal extensor tendons</td>
+        <td><span class="tag-pin">Pin</span></td>
+      </tr>
+      <tr class="">
+        <td class="mono font-semibold">M33</td>
+        <td>C7: Ankle, Foot, Arch &amp; Pedal Digits</td>
+        <td><strong>High-Heel Plantarflexion / MTP Pose Coupling</strong> </td>
+        <td class="mono text-xs">morph-foot-toes-ungual (Wave 2)</td>
+        <td class="text-xs">Coupled ankle +theta_heel &amp; MTP -theta_heel: 0 deg Plantigrade -&gt; 35 deg Demi-Pointe -&gt; 55 deg Couture Heel Pitch</td>
+        <td><span class="tag-ovr">Override</span></td>
+      </tr>
+      <tr class="">
+        <td class="mono font-semibold">M34</td>
+        <td>C7: Ankle, Foot, Arch &amp; Pedal Digits</td>
+        <td><strong>Toe Digital Formula, Splay &amp; Socketed Toenails</strong> </td>
+        <td class="mono text-xs">morph-foot-toes-ungual (Wave 2)</td>
+        <td class="text-xs">Axial length vector (Egyptian / Greek / Roman), interdigital splay, 10 socketed toenail sub-meshes on hm08</td>
+        <td><span class="tag-pin">Pin</span></td>
+      </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>5. Pinned Upstream Repositories Ledger (12 Repos from <code>03_pinned_repos</code>)</h2>
+    <div class="table-wrap card" style="padding:0;">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Upstream GitHub Repo</th><th>Pinned SHA</th><th>License</th><th>Drive Archive Size</th></tr>
+        </thead>
+        <tbody>
+          
+      <tr>
+        <td class="mono">01</td>
+        <td><a href="https://github.com/azakhary/humanoit" target="_blank" rel="noopener" class="text-cyan-800 underline font-semibold">azakhary/humanoit</a></td>
+        <td class="mono text-xs">933db0b9be73</td>
+        <td class="text-xs">MIT</td>
+        <td class="mono text-xs">19.66 MB (3 shards)</td>
+      </tr>
+      <tr>
+        <td class="mono">02</td>
+        <td><a href="https://github.com/kblood/CharacterCreator" target="_blank" rel="noopener" class="text-cyan-800 underline font-semibold">kblood/CharacterCreator</a></td>
+        <td class="mono text-xs">e41b9b4368fe</td>
+        <td class="text-xs">GPL-3.0 / CC0 outputs</td>
+        <td class="mono text-xs">22.29 MB (4 shards)</td>
+      </tr>
+      <tr>
+        <td class="mono">03</td>
+        <td><a href="https://github.com/MervinR07/open-anatomy-3d" target="_blank" rel="noopener" class="text-cyan-800 underline font-semibold">MervinR07/open-anatomy-3d</a></td>
+        <td class="mono text-xs">c050aa7b1bc5</td>
+        <td class="text-xs">MIT / CC-BY 4.0</td>
+        <td class="mono text-xs">12.38 MB (2 shards)</td>
+      </tr>
+      <tr>
+        <td class="mono">04</td>
+        <td><a href="https://github.com/makehuman-js/makehuman-js" target="_blank" rel="noopener" class="text-cyan-800 underline font-semibold">makehuman-js/makehuman-js</a></td>
+        <td class="mono text-xs">26e99dceb402</td>
+        <td class="text-xs">AGPLv3</td>
+        <td class="mono text-xs">0.54 MB (1 shard)</td>
+      </tr>
+      <tr>
+        <td class="mono">05</td>
+        <td><a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener" class="text-cyan-800 underline font-semibold">heygen-com/hyperframes</a></td>
+        <td class="mono text-xs">3d1ae5b11451</td>
+        <td class="text-xs">Apache-2.0</td>
+        <td class="mono text-xs">29.69 MB (5 shards)</td>
+      </tr>
+      <tr>
+        <td class="mono">06</td>
+        <td><a href="https://github.com/alysachan830/aniface" target="_blank" rel="noopener" class="text-cyan-800 underline font-semibold">alysachan830/aniface</a></td>
+        <td class="mono text-xs">25b6f500f8e5</td>
+        <td class="text-xs">MIT</td>
+        <td class="mono text-xs">1.57 MB (1 shard)</td>
+      </tr>
+      <tr>
+        <td class="mono">07</td>
+        <td><a href="https://github.com/spite/ccapture.js" target="_blank" rel="noopener" class="text-cyan-800 underline font-semibold">spite/ccapture.js</a></td>
+        <td class="mono text-xs">f4e25a7fca62</td>
+        <td class="text-xs">MIT</td>
+        <td class="mono text-xs">0.19 MB (1 shard)</td>
+      </tr>
+      <tr>
+        <td class="mono">08</td>
+        <td><a href="https://github.com/arturwyroslak/face-to-blendshape-3d" target="_blank" rel="noopener" class="text-cyan-800 underline font-semibold">arturwyroslak/face-to-blendshape-3d</a></td>
+        <td class="mono text-xs">48cc0ea8de6a</td>
+        <td class="text-xs">MIT</td>
+        <td class="mono text-xs">0.55 MB (1 shard)</td>
+      </tr>
+      <tr>
+        <td class="mono">09</td>
+        <td><a href="https://github.com/myned-ai/gsplat-flame-avatar-renderer" target="_blank" rel="noopener" class="text-cyan-800 underline font-semibold">myned-ai/gsplat-flame-avatar-renderer</a></td>
+        <td class="mono text-xs">949ebac1b0df</td>
+        <td class="text-xs">MIT</td>
+        <td class="mono text-xs">1.55 MB (1 shard)</td>
+      </tr>
+      <tr>
+        <td class="mono">10</td>
+        <td><a href="https://github.com/smorchj/metahuman-to-glb" target="_blank" rel="noopener" class="text-cyan-800 underline font-semibold">smorchj/metahuman-to-glb</a></td>
+        <td class="mono text-xs">b08e91a9412c</td>
+        <td class="text-xs">MIT</td>
+        <td class="mono text-xs">57.10 MB (9 shards)</td>
+      </tr>
+      <tr>
+        <td class="mono">11</td>
+        <td><a href="https://github.com/sketchpunklabs/ossos" target="_blank" rel="noopener" class="text-cyan-800 underline font-semibold">sketchpunklabs/ossos</a></td>
+        <td class="mono text-xs">d1325d878f48</td>
+        <td class="text-xs">MIT</td>
+        <td class="mono text-xs">0.30 MB (1 shard)</td>
+      </tr>
+      <tr>
+        <td class="mono">12</td>
+        <td><a href="https://github.com/wolfgangjblack/poseforge" target="_blank" rel="noopener" class="text-cyan-800 underline font-semibold">wolfgangjblack/poseforge</a></td>
+        <td class="mono text-xs">4e6606d559f7</td>
+        <td class="text-xs">MIT</td>
+        <td class="mono text-xs">3.77 MB (1 shard)</td>
+      </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>
