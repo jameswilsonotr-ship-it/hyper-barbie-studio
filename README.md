@@ -1,22 +1,15 @@
-# Hyper Barbie Studio — Edition 10 (Wave 6.5: 31 Bespoke Baselines, Locomotion Gaits, 5-Zone Adipose Jiggle, Zero-Redeploy Cloudflare SQLite-DO Vault & Waves 7–10 OpenSpec)
+# Hyper Barbie Studio — Edition 11 (Wave 8 Complete: IBL+SSS, Three.js r188 ESM Lab, WebCodecs+Mediabunny 360° MP4 & Multi-Lane Anny/Cycles/TRELLIS.2)
 
 Live Production Hub: **https://hyper-barbies.pages.dev/**  
-Unified N=50+ Studio (`01 Bunny` Running Gait + 5-Zone Jiggle): **https://hyper-barbies.pages.dev/studio/index.html?char=01-bunny&tab=overlay**  
-22nd Coven Human (`21 Cheng Shi` Red Flag Fleet Admiral): **https://hyper-barbies.pages.dev/studio/index.html?char=21-cheng-shi&tab=overlay**  
-Unlocked `14C Gellica` Dual Overlays: **https://hyper-barbies.pages.dev/studio/index.html?char=14c-gellica&tab=overlay**  
-Live Zero-Redeploy Cloudflare Edge SQLite Preset Vault API: **https://hb-preset-vault.james-wilson-otr.workers.dev/api/presets**  
-31-Profile Sisters & GP24 Directory: **https://hyper-barbies.pages.dev/sisters/index.html**
+Unified Studio (WebGL2 + RoomEnvironment IBL + Dermal SSS + Clay Guard): **https://hyper-barbies.pages.dev/studio/index.html?char=01-bunny**  
+Native Three.js `r188` ES Module Lab: **https://hyper-barbies.pages.dev/studio/r188.html**  
+Anny Side-by-Side Morph Lab (`+0.20m` widened clearance): **https://hyper-barbies.pages.dev/anny/app.html**  
+Preset Vault Worker: **https://hb-preset-vault.james-wilson-otr.workers.dev/api/presets**
 
-## Edition 10 (Wave 6.5) Shipped Capabilities
+## Wave 8 Highlights (`PRJ-HB-W8-A` .. `PRJ-HB-W8-E`)
 
-- **31 Individually Authored Human & Dual-Overlay Baselines (`site/data/characters_registry.json`)**:
-  - **22 Human Coven Characters**: All 20 Bay 23 human slots + unlocked `14C Gellica` clone + **`21 Cheng Shi (1801 Red Flag Fleet Admiral)`** (`SSOT_164B` Row 21, `1714.5 mm`, `#E3BF9E`); keeping `14A Angela` strictly `FROZEN` (`HTTP 423` protected) and non-human `17 Rook` excluded.
-  - **9 Real Verified Dec 24 GP24 Run 15 Characters (`#23..#31`)**: `23 Marisol Vega` through `31 Nadia Khoury` with unique millimeter body forms, unique Slot B breast/nipple/areola/pole morphologies (`I-10 / I-20 / I-30`, `bay46.morphometry.cad.v3`), and Slot A pelvic/piercing/tattoo baselines.
-- **Zero-Redeploy Cloudflare Edge SQLite Preset Vault (`hb-preset-vault` + `PresetVaultDO`)**:
-  - Strongly consistent (`0 ms` read-after-write) live edge loading/saving route (`https://hb-preset-vault.james-wilson-otr.workers.dev/api/presets`) pre-seeded with all 31 canonical baselines + 30-version SQLite history ring buffer so tweaked presets load, save, reset, export to Original Bay 46 Breast CAD v3 JSON (`{ } Bay46 JSON`), or share via `Email Preset` instantly **without redeploying Cloudflare Pages** and with **0 bytes written to R2**.
-- **Locomotion Gaits + 5-Zone Multi-Body Adipose Soft-Tissue Jiggle**:
-  - Live `Idle`, `Walk (1.2 Hz)`, `Run (2.5 Hz)`, `Toe-Touch Hinge`, and `Hip-Sway` gaits driving world-space joint acceleration into **5 adipose zones** (`Breasts L/R`, `Glutes L/R`, `Inner/Posterior Thighs L/R`, `Lower Belly`, `Triceps/Calves`), honoring `CLOTHING_GATED`, `INSPECT_ONLY` (auto-frozen to `0.000 mm` for `0.1 mm` tape & `D1-D8` plate exports), and `ALWAYS_ON`.
-- **10-Adapter Universal Cross-App Transfer Bar (`10/10` Automated Round-Trip `PASS`)**:
-  - Non-destructively bridges `UNIVERSAL_V1`, `MPFB2`, `ANNY`, `POSEFORGE`, `OPENPOSE`, `VRM_55BONE`, `XPBD_CLOTH`, `CINEMA_VEO`, `D1D8_BRIDGE`, and **`BAY46_V3` (`bay46.morphometry.cad.v3`)** while keeping all 8 upstream forks untouched.
-- **Extended Multi-Bay OpenSpec (`openspec/changes/wave7-to-10-...`)**:
-  - Strict-validated (`0` errors, `0` warnings) roadmap covering **Bay 7** (`three-procedural-locomotion` + `.vrma` + WebGPU tetrahedral soft-bodies + `ccapture.js v2.0.0` / `mediabunny` 60 FPS MP4 capture), **Bay 8** (`Q1.4` `neck_01` `FACS / ARKit-52 / 362v Oral` head weld), **Bay 9** (self-hosted MIT/Apache-2.0 `bonedry-3d` & `hullyeah-3d` Rust/WASM + `sculta` GPL-3.0 sidecar firewall), and **Bay 10** (`Sceneify/RQ_VIS` OpenUSD fabric/lighting/camera shaders + `13`-Ref `frustum_lod_culler.py` / `F-07 >= 1.85` `D8` photoreal hydration).
+- **W8-A (Lighting, Yardstick & Anny Spacing Polish):** Tuned studio lights (`key 0.95`, `fill 0.46`, `hemi 0.58`, exposure `0.92`), repositioned yardstick wall below top HUD, and widened `/anny/app.html` clearance (`-0.58/+0.58`).
+- **W8-B (Procedural IBL, Dermal SSS & `r188` ESM Lab):** Procedural 6-face `RoomEnvironment` IBL + clamped dermal SSS (`hb_wave8_graphics_and_video.js`) with strict `#808080` Clay isolation guard (`uSSSEnabled = 0`, `envMapIntensity = 0`), plus standalone `three@0.188.0` ESM lab (`/studio/r188.html`).
+- **W8-C (Smuggler's Cove Pinning):** 6 Wave 8 packages pinned into 11 `<= 6.8 MB` SHA-256 Merkle-verified `.zip` shards (`naver/anny` v0.6.2, `ahujasid/mcp-for-blender` v2.7.0, `microsoft/TRELLIS.2`, `Flux159/mcp-game-asset-gen`, `nirholas/three.ws` sparse spec, `three@0.188.0 + mediabunny@1.66.8 + ccapture.js`).
+- **W8-D (Off-Browser Python Bridges):** `tools/hb_blender_anny_cycles_bridge.py` (`naver/anny` `local_changes="all"`, `phenotypes="all"` + Cycles `RANDOM_WALK_SKIN` + `AgX`) and `tools/hb_trellis2_colab_a100_runner.py` (`o_voxel.postprocess.to_glb`, T4 blocker, A100/L4/RunPod).
+- **W8-E (Browser Deterministic 360° MP4):** Self-hosted `Vanilagy/mediabunny` v1.66.8 + WebCodecs H.264 wired into `hb_universal_dock.js` (`🎬 Export 360° MP4`) with zero COOP/COEP headers.

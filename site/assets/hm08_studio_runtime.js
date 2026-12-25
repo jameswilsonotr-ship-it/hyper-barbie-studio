@@ -5947,10 +5947,10 @@
 
     const skinMat = new THREE.MeshPhysicalMaterial({
       color: new THREE.Color(opts.hex || "#CCA68F"),
-      roughness: opts.roughness !== undefined ? opts.roughness : 0.42,
-      metalness: 0.02,
-      clearcoat: opts.clearcoat !== undefined ? opts.clearcoat : 0.22,
-      clearcoatRoughness: 0.38,
+      roughness: opts.roughness !== undefined ? opts.roughness : 0.56,
+      metalness: 0.0,
+      clearcoat: opts.clearcoat !== undefined ? opts.clearcoat : 0.06,
+      clearcoatRoughness: 0.72,
       side: THREE.FrontSide
     });
 
@@ -6159,8 +6159,8 @@
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(opts.bg || 0x0b0e14);
 
-    const camera = new THREE.PerspectiveCamera(36, w / h, 0.05, 50);
-    camera.position.set(0, 1.02, 2.85);
+    const camera = new THREE.PerspectiveCamera(38, w / h, 0.05, 50);
+    camera.position.set(0, 1.06, 3.35);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -6168,39 +6168,155 @@
     if ("outputColorSpace" in renderer && THREE.SRGBColorSpace) {
       renderer.outputColorSpace = THREE.SRGBColorSpace;
     }
+    if (THREE.ACESFilmicToneMapping !== undefined) {
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 0.92;
+    }
+    renderer.shadowMap.enabled = true;
+    if (THREE.PCFSoftShadowMap !== undefined) {
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    }
     container.appendChild(renderer.domElement);
 
     const controls = new THREE.OrbitControls(camera, renderer.domElement);
-    controls.target.set(0, 0.94, 0);
+    controls.target.set(0, 0.96, 0);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
     controls.minDistance = 0.45;
-    controls.maxDistance = 7.5;
+    controls.maxDistance = 8.0;
     controls.update();
 
-    scene.add(new THREE.HemisphereLight(0xf8fafc, 0x1e293b, 0.48));
-    const keyLight = new THREE.DirectionalLight(0xfff5eb, 0.80);
-    keyLight.position.set(1.8, 2.6, 2.4);
+    // Edition 11 Three-Point + Softbox Bounce Studio Lighting
+    scene.add(new THREE.HemisphereLight(0xfff7ed, 0x263144, 0.58));
+    const keyLight = new THREE.DirectionalLight(0xfff1e0, 0.95);
+    keyLight.position.set(1.4, 2.6, 2.9);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.width = 1024;
+    keyLight.shadow.mapSize.height = 1024;
+    keyLight.shadow.camera.near = 0.5;
+    keyLight.shadow.camera.far = 9.0;
+    keyLight.shadow.camera.left = -1.6;
+    keyLight.shadow.camera.right = 1.6;
+    keyLight.shadow.camera.top = 2.4;
+    keyLight.shadow.camera.bottom = -0.3;
+    keyLight.shadow.bias = -0.0008;
     scene.add(keyLight);
-    const fillLight = new THREE.DirectionalLight(0xc7d2fe, 0.30);
-    fillLight.position.set(-2.2, 1.4, 1.6);
+
+    const fillLight = new THREE.DirectionalLight(0xdbeafe, 0.46);
+    fillLight.position.set(-2.3, 1.5, 1.8);
     scene.add(fillLight);
-    const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.48);
-    rimLight.position.set(0.0, 2.1, -2.5);
+
+    const rimLight = new THREE.DirectionalLight(0x7dd3fc, 0.72);
+    rimLight.position.set(-0.3, 2.3, -2.6);
     scene.add(rimLight);
 
-    const grid = new THREE.GridHelper(3.2, 16, 0x334155, 0x1e293b);
+    const bounceLight = new THREE.DirectionalLight(0xffe4d6, 0.24);
+    bounceLight.position.set(0.0, 0.65, 2.2);
+    scene.add(bounceLight);
+
+    // Subtle matte shadow-receiving studio floor disc + soft grid
+    const floorMat = new THREE.MeshStandardMaterial({ color: 0x0f1520, roughness: 0.94, metalness: 0.02 });
+    const floorDisc = new THREE.Mesh(new THREE.CircleGeometry(2.6, 64), floorMat);
+    floorDisc.rotation.x = -Math.PI / 2;
+    floorDisc.position.y = -0.001;
+    floorDisc.receiveShadow = true;
+    scene.add(floorDisc);
+
+    // Grounded radial contact shadow disc directly under feet
+    const csCanvas = document.createElement("canvas");
+    csCanvas.width = 256;
+    csCanvas.height = 256;
+    const csCtx = csCanvas.getContext("2d");
+    const csGrad = csCtx.createRadialGradient(128, 128, 10, 128, 128, 118);
+    csGrad.addColorStop(0.0, "rgba(0,0,0,0.72)");
+    csGrad.addColorStop(0.45, "rgba(0,0,0,0.34)");
+    csGrad.addColorStop(0.80, "rgba(0,0,0,0.08)");
+    csGrad.addColorStop(1.0, "rgba(0,0,0,0.0)");
+    csCtx.fillStyle = csGrad;
+    csCtx.fillRect(0, 0, 256, 256);
+    const contactShadowTex = new THREE.CanvasTexture(csCanvas);
+    const contactShadowMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.95, 0.68),
+      new THREE.MeshBasicMaterial({ map: contactShadowTex, transparent: true, depthWrite: false })
+    );
+    contactShadowMesh.rotation.x = -Math.PI / 2;
+    contactShadowMesh.position.y = 0.002;
+    scene.add(contactShadowMesh);
+
+    const grid = new THREE.GridHelper(3.2, 16, 0x334155, 0x1a2232);
+    grid.position.y = 0.0005;
     scene.add(grid);
 
+    // Edition 11 Labeled 0'0"-6'6" / 0-200 cm Physical Yardstick Wall
     const rulerGroup = new THREE.Group();
-    const postMat = new THREE.LineBasicMaterial({ color: 0x475569 });
-    const tickMat = new THREE.LineBasicMaterial({ color: 0xe8c98a });
-    const postGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-0.62, 0, -0.15), new THREE.Vector3(-0.62, 2.0, -0.15)]);
-    rulerGroup.add(new THREE.Line(postGeo, postMat));
-    for (const hm of [1.6256, 1.6764, 1.7526, 1.778, 1.8034, 1.8542]) {
-      const tg = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-0.66, hm, -0.15), new THREE.Vector3(-0.54, hm, -0.15)]);
-      rulerGroup.add(new THREE.Line(tg, tickMat));
+    const ysCanvas = document.createElement("canvas");
+    ysCanvas.width = 512;
+    ysCanvas.height = 1024;
+    const yctx = ysCanvas.getContext("2d");
+    yctx.fillStyle = "rgba(15, 22, 34, 0.88)";
+    yctx.fillRect(0, 0, 512, 1024);
+    yctx.strokeStyle = "#334155";
+    yctx.lineWidth = 4;
+    yctx.strokeRect(2, 2, 508, 1020);
+
+    const maxH = 2.12; // meters (extra headroom so 6'1" sits cleanly below top toolbar)
+    const toY = (m) => Math.round(1004 - (m / maxH) * 964);
+
+    // Header
+    yctx.fillStyle = "#94a3b8";
+    yctx.font = "bold 20px monospace";
+    yctx.fillText("FIXED SCALE YARDSTICK", 24, 28);
+
+    // Minor cm ticks every 5 cm
+    for (let cm = 0; cm <= 200; cm += 5) {
+      const m = cm / 100;
+      const py = toY(m);
+      const isMajor = cm % 20 === 0;
+      yctx.strokeStyle = isMajor ? "#64748b" : "#273244";
+      yctx.lineWidth = isMajor ? 2.5 : 1.2;
+      yctx.beginPath();
+      yctx.moveTo(isMajor ? 18 : 34, py);
+      yctx.lineTo(500, py);
+      yctx.stroke();
+      if (isMajor) {
+        yctx.fillStyle = "#cbd5e1";
+        yctx.font = "bold 19px monospace";
+        yctx.fillText(cm + " cm", 22, py - 6);
+      }
     }
+
+    // Canonical Coven Height Datums (gold callouts)
+    const datums = [
+      { m: 1.6256, label: "5'4\"  (162.6) Gellica/Angela" },
+      { m: 1.7272, label: "5'8\"  (172.7) Vesper/Shauna" },
+      { m: 1.7526, label: "5'9\"  (175.3) Valerie/Olette" },
+      { m: 1.7780, label: "5'10\" (177.8) Olivia" },
+      { m: 1.8034, label: "5'11\" (180.3) Penelope/Rachel" },
+      { m: 1.8542, label: "6'1\"  (185.4) Bunny" }
+    ];
+    for (const d of datums) {
+      const py = toY(d.m);
+      yctx.strokeStyle = "#f5d08a";
+      yctx.lineWidth = 3;
+      yctx.beginPath();
+      yctx.moveTo(10, py);
+      yctx.lineTo(502, py);
+      yctx.stroke();
+      yctx.fillStyle = "#0b0e14";
+      yctx.fillRect(148, py - 21, 350, 20);
+      yctx.fillStyle = "#fde68a";
+      yctx.font = "bold 16px monospace";
+      yctx.fillText(d.label, 156, py - 5);
+    }
+
+    const ysTex = new THREE.CanvasTexture(ysCanvas);
+    if (THREE.SRGBColorSpace && "colorSpace" in ysTex) ysTex.colorSpace = THREE.SRGBColorSpace;
+    const ysPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.84, 1.96),
+      new THREE.MeshBasicMaterial({ map: ysTex, transparent: true, opacity: 0.92, side: THREE.DoubleSide })
+    );
+    ysPlane.position.set(-0.84, 0.98, -0.40);
+    rulerGroup.add(ysPlane);
     scene.add(rulerGroup);
 
     window.addEventListener("resize", () => {

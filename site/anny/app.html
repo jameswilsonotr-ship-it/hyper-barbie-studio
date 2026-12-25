@@ -174,12 +174,12 @@ const annyMat = new THREE.MeshPhysicalMaterial({
   color: 0x93c5fd, roughness: 0.36, metalness: 0.06, clearcoat: 0.25, side: THREE.DoubleSide
 });
 const annyMesh = new THREE.Mesh(annyGeom, annyMat);
-annyMesh.position.x = -0.48;
+annyMesh.position.x = -0.58;
 st.scene.add(annyMesh);
 
 // Right: Female Clinical Phenotype + Real 163/53 Bone Skeleton X-Ray
 const fem = HB06.createHumanInstance({ hex: "#CCA68F", statureM: 1.778 });
-fem.group.position.x = 0.48;
+fem.group.position.x = 0.58;
 fem.setRigMode("both");
 st.scene.add(fem.group);
 
@@ -250,7 +250,7 @@ document.getElementById("viewPills").addEventListener("click", (e) => {
   for (const b of document.querySelectorAll("#viewPills .pill")) b.classList.toggle("active", b === e.target);
   if (m === "dual") {
     annyMesh.visible = true; fem.group.visible = true;
-    annyMesh.position.x = -0.48; fem.group.position.x = 0.48;
+    annyMesh.position.x = -0.58; fem.group.position.x = 0.58;
   } else if (m === "soma") {
     annyMesh.visible = true; fem.group.visible = false;
     annyMesh.position.x = 0;

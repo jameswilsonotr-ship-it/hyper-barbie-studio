@@ -1,0 +1,36 @@
+{
+  "panels": [
+    {
+      "panel": "01_bunny_w8_sss_ibl",
+      "diag": {
+        "err": null,
+        "mp4Btn": true,
+        "sssBtn": true,
+        "mediabunny": true
+      }
+    },
+    {
+      "panel": "02_bunny_clay_808080_guard",
+      "diag": {
+        "sssVal": 0,
+        "envIntensity": 0
+      }
+    }
+  ],
+  "video_export_test": {
+    "engine": "WEBCODECS_MEDIABUNNY_MP4",
+    "bytes": 821237,
+    "width": 632,
+    "height": 782,
+    "fps": 30,
+    "totalFrames": 60,
+    "saved_mp4": "01_BUNNY_WAVE8_360_TURNTABLE_30FPS.mp4"
+  },
+  "r188_state": {
+    "ready": {
+      "revision": "188",
+      "meshes": 2
+    },
+    "hud": "THREE.REVISION: r188 (ESM ImportMap)\nEnvironment: RoomEnvironment + PMREMGenerator (256px GGX)\nLeft (-0.58m): MPFB2 hm08 36-Morph 55-Bone VRM | Right (+0.58m): Naver Anny SOMA\nMeshes Shaded: 2 \u2022 ToneMapping: ACESFilmic (0.94)"
+  }
+}

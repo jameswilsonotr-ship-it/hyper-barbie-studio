@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyper Barbies Wave 8 — Three.js r188 Native RoomEnvironment + PMREM + SSS Studio Lab</title>
+<style>
+  :root { --bg:#080c14; --panel:#101622; --border:#263246; --text:#f1f5f9; --muted:#94a3b8; --accent:#2dd4bf; --gold:#f5d08a; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; padding:0; width:100%; height:100%; background:var(--bg); color:var(--text); font-family:Inter,-apple-system,sans-serif; overflow:hidden; }
+  .shell { display:flex; flex-direction:column; width:100%; height:100vh; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; padding:8px 14px; background:#0c121d; border-bottom:1px solid var(--border); gap:10px; flex-wrap:wrap; }
+  .pill { padding:4px 10px; border-radius:6px; border:1px solid var(--border); background:#162032; color:var(--text); font-size:12px; font-weight:600; cursor:pointer; text-decoration:none; }
+  .pill.active { background:#0d9488; border-color:#2dd4bf; color:#fff; }
+  .stage-wrap { flex:1; position:relative; width:100%; min-height:0; }
+  .hud { position:absolute; top:12px; left:12px; background:rgba(8,12,20,0.86); border:1px solid var(--border); border-radius:8px; padding:10px 14px; font-family:ui-monospace,monospace; font-size:12px; line-height:1.5; z-index:10; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "../assets/vendor/three-r188/build/three.module.js",
+    "three/addons/": "../assets/vendor/three-r188/examples/jsm/"
+  }
+}
+</script>
+<script src="../assets/hm08_human_pack.js"></script>
+<script src="../assets/anny_soma_pack.js"></script>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <a class="pill" href="./index.html">&larr; Unified 31-Profile Studio</a>
+      <span style="font-weight:800;font-size:14px;">Three.js r188 ESM Lab &bull; RoomEnvironment + PMREMGenerator + Dermal SSS</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <button class="pill active" id="btn-mode-skin">Hydrated Skin (PMREM + SSS)</button>
+      <button class="pill" id="btn-mode-clay">#808080 Clay Guard (NoToneMapping)</button>
+    </div>
+  </header>
+  <div class="stage-wrap" id="r188-stage">
+    <div class="hud" id="r188-hud">Initializing Three.js r188 + RoomEnvironment PMREM...</div>
+  </div>
+</div>
+<script type="module">
+  import * as THREE from "three";
+  import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+  import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+  import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+  const container = document.getElementById("r188-stage");
+  const hud = document.getElementById("r188-hud");
+  const w = container.clientWidth || 1280;
+  const h = container.clientHeight || 760;
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(w, h);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.94;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  container.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x080c14);
+
+  // Official Three.js r188 RoomEnvironment + PMREMGenerator (zero external .hdr needed!)
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envScene = new RoomEnvironment();
+  const envRT = pmrem.fromScene(envScene, 0.04);
+  const studioEnvMap = envRT.texture;
+  scene.environment = studioEnvMap;
+  scene.environmentIntensity = 0.65;
+  envScene.dispose();
+  pmrem.dispose();
+
+  const camera = new THREE.PerspectiveCamera(38, w / h, 0.05, 50);
+  camera.position.set(0, 1.06, 3.25);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.target.set(0, 0.95, 0);
+  controls.enableDamping = true;
+  controls.update();
+
+  const keyLight = new THREE.DirectionalLight(0xfff1e0, 0.95);
+  keyLight.position.set(1.5, 2.6, 2.7);
+  keyLight.castShadow = true;
+  scene.add(keyLight);
+
+  const rimLight = new THREE.DirectionalLight(0x7dd3fc, 0.65);
+  rimLight.position.set(-0.4, 2.2, -2.5);
+  scene.add(rimLight);
+
+  const floor = new THREE.Mesh(
+    new THREE.CircleGeometry(2.6, 64),
+    new THREE.MeshStandardMaterial({ color: 0x0e1420, roughness: 0.92, metalness: 0.02 })
+  );
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  scene.add(floor);
+
+  // Shared r188 MeshPhysicalMaterial with dual-lobe sheen + dermal wrap SSS
+  const sssUniform = { value: 1.0 };
+  const skinMat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color("#F6E2D8"),
+    roughness: 0.48,
+    metalness: 0.0,
+    ior: 1.40,
+    specularIntensity: 0.5,
+    sheen: 0.28,
+    sheenRoughness: 0.60,
+    sheenColor: new THREE.Color("#f0a898"),
+    clearcoat: 0.08,
+    clearcoatRoughness: 0.45
+  });
+  skinMat.onBeforeCompile = (shader) => {
+    shader.uniforms.uSSSEnabled = sssUniform;
+    shader.fragmentShader = "uniform float uSSSEnabled;\n" + shader.fragmentShader.replace(
+      "#include <tonemapping_fragment>",
+      `
+      if (uSSSEnabled > 0.5) {
+        vec3 n = normalize(vNormal);
+        vec3 v = normalize(vViewPosition);
+        float rim = pow(1.0 - clamp(dot(n, v), 0.0, 1.0), 2.3);
+        float luma = dot(gl_FragColor.rgb, vec3(0.299, 0.587, 0.114));
+        float term = smoothstep(0.03, 0.36, luma) * (1.0 - smoothstep(0.42, 0.86, luma));
+        gl_FragColor.rgb += clamp(vec3(0.82, 0.22, 0.14) * (term * 0.5 + rim * 0.3) * 0.22, vec3(0.0), vec3(0.15));
+      }
+      #include <tonemapping_fragment>
+      `
+    );
+  };
+
+  const clayMat = new THREE.MeshBasicMaterial({ color: 0x808080 });
+  const loadedMeshes = [];
+  const loader = new GLTFLoader();
+
+  function b64ToArr(b64, Ctor) {
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new Ctor(bytes.buffer);
+  }
+  async function loadPair() {
+    try {
+      const [hmGltf, annyGltf] = await Promise.all([
+        loader.loadAsync("../assets/mpfb2_hm08_36morph_55bone_vrm.glb"),
+        loader.loadAsync("../assets/naver_anny_soma_baseline.glb")
+      ]);
+      hmGltf.scene.position.x = -0.58;
+      annyGltf.scene.position.x = 0.58;
+      for (const root of [hmGltf.scene, annyGltf.scene]) {
+        root.traverse((o) => {
+          if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.material = skinMat; loadedMeshes.push(o); }
+        });
+        scene.add(root);
+      }
+    } catch (_fileProtocolFallback) {
+      // Zero-CORS local BufferGeometry build from pre-packed typed arrays when opened via file://
+      if (window.HM08_HUMAN_PACK) {
+        const hp = window.HM08_HUMAN_PACK;
+        const pos = hp.basePos instanceof Float32Array ? new Float32Array(hp.basePos) : b64ToArr(hp.posB64, Float32Array);
+        const idx = hp.bodyIdx instanceof Uint16Array || hp.bodyIdx instanceof Uint32Array ? hp.bodyIdx : b64ToArr(hp.bodyIdxB64, Uint32Array);
+        let minY = 1e9;
+        for (let i = 1; i < pos.length; i += 3) if (pos[i] < minY) minY = pos[i];
+        for (let i = 1; i < pos.length; i += 3) pos[i] -= minY;
+        const g1 = new THREE.BufferGeometry();
+        g1.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+        g1.setIndex(new THREE.BufferAttribute(idx, 1));
+        g1.computeVertexNormals();
+        const m1 = new THREE.Mesh(g1, skinMat);
+        m1.position.x = -0.58;
+        m1.castShadow = true; m1.receiveShadow = true;
+        scene.add(m1); loadedMeshes.push(m1);
+      }
+      if (window.ANNY_SOMA_PACK) {
+        const ap = window.ANNY_SOMA_PACK;
+        const pos = ap.pos instanceof Float32Array ? new Float32Array(ap.pos) : b64ToArr(ap.posB64, Float32Array);
+        const idx = ap.idx instanceof Uint16Array || ap.idx instanceof Uint32Array ? ap.idx : b64ToArr(ap.idxB64, Uint32Array);
+        let minY = 1e9;
+        for (let i = 1; i < pos.length; i += 3) if (pos[i] < minY) minY = pos[i];
+        for (let i = 1; i < pos.length; i += 3) pos[i] -= minY;
+        const g2 = new THREE.BufferGeometry();
+        g2.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+        g2.setIndex(new THREE.BufferAttribute(idx, 1));
+        g2.computeVertexNormals();
+        const m2 = new THREE.Mesh(g2, skinMat);
+        m2.position.x = 0.58;
+        m2.castShadow = true; m2.receiveShadow = true;
+        scene.add(m2); loadedMeshes.push(m2);
+      }
+    }
+    hud.innerHTML = [
+      `THREE.REVISION: r${THREE.REVISION} (ESM ImportMap)`,
+      `Environment: RoomEnvironment + PMREMGenerator (256px GGX)`,
+      `Left (-0.58m): MPFB2 hm08 36-Morph 55-Bone VRM | Right (+0.58m): Naver Anny SOMA`,
+      `Meshes Shaded: ${loadedMeshes.length} • ToneMapping: ACESFilmic (0.94)`
+    ].join("<br>");
+    window.__R188_READY = { revision: THREE.REVISION, meshes: loadedMeshes.length };
+  }
+  loadPair().catch((e) => { hud.textContent = "Load error: " + e.message; });
+
+  document.getElementById("btn-mode-skin").addEventListener("click", (ev) => {
+    document.getElementById("btn-mode-clay").classList.remove("active");
+    ev.currentTarget.classList.add("active");
+    scene.environment = studioEnvMap;
+    scene.background.setHex(0x080c14);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    sssUniform.value = 1.0;
+    loadedMeshes.forEach((m) => { m.material = skinMat; });
+    floor.visible = true;
+  });
+
+  document.getElementById("btn-mode-clay").addEventListener("click", (ev) => {
+    document.getElementById("btn-mode-skin").classList.remove("active");
+    ev.currentTarget.classList.add("active");
+    scene.environment = null;
+    scene.background.setHex(0x0b0e14);
+    renderer.toneMapping = THREE.NoToneMapping;
+    sssUniform.value = 0.0;
+    loadedMeshes.forEach((m) => { m.material = clayMat; });
+    floor.visible = false;
+  });
+
+  function animate() {
+    requestAnimationFrame(animate);
+    controls.update();
+    renderer.render(scene, camera);
+  }
+  animate();
+</script>
+</body>
+</html>

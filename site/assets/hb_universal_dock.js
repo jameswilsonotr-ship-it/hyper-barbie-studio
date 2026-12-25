@@ -34,6 +34,7 @@
         Load File <input id="hb-dock-file" type="file" accept=".json" style="display:none;">
       </label>
       <button id="hb-dock-hash" style="background:#1e293b;color:#93c5fd;border:1px solid #334155;border-radius:4px;padding:3px 8px;cursor:pointer;font-size:11.5px;">#Hash Link</button>
+      <button id="hb-dock-mp4" style="background:#7c2d12;color:#fed7aa;border:1px solid #ea580c;border-radius:4px;padding:3px 9px;cursor:pointer;font-weight:700;font-size:11.5px;" title="Deterministic 360° Turntable Video Export (WebCodecs + Mediabunny MP4)">&#127916; Export 360&deg; MP4</button>
       <span style="margin-left:auto;display:flex;align-items:center;gap:6px;">
         <select id="hb-dock-jump-sel" style="background:#161e2e;color:#f8fafc;border:1px solid #0d9488;border-radius:4px;padding:3px 6px;font-size:11.5px;">${appOpts}</select>
         <button id="hb-dock-jump-btn" style="background:#0d9488;color:#ffffff;border:none;border-radius:4px;padding:4px 10px;cursor:pointer;font-weight:700;font-size:11.5px;">Jump to App -&gt;</button>
@@ -157,6 +158,36 @@
     if (window.location.search.includes("handoff=v1")) {
       const incoming = api.readLiveHandoff();
       if (incoming) setTimeout(() => applyImportedEnv(incoming), 120);
+    }
+
+    const mp4Btn = document.getElementById("hb-dock-mp4");
+    if (mp4Btn) {
+      mp4Btn.addEventListener("click", async () => {
+        if (!window.HB_WAVE8 || !window.HB_WAVE8.exportTurntableVideo) {
+          if (typeof setStatus === "function") setStatus("Video exporter loading...", "#fbbf24");
+          return;
+        }
+        mp4Btn.disabled = true;
+        const origTxt = mp4Btn.innerHTML;
+        try {
+          const res = await window.HB_WAVE8.exportTurntableVideo({
+            stage: opts.stage || (window.HB_STUDIO_APP && window.HB_STUDIO_APP.stage),
+            human: opts.human || (window.HB_STUDIO_APP && window.HB_STUDIO_APP.human),
+            onProgress: (pct, cur, tot, eng) => {
+              mp4Btn.textContent = "Encoding " + pct + "%";
+              if (typeof setStatus === "function") setStatus(eng + " (" + cur + "/" + tot + ")", "#38bdf8");
+            }
+          });
+          if (typeof setStatus === "function") {
+            setStatus("Saved " + res.filename + " (" + Math.round(res.bytes / 1024) + " KB)", "#34d399");
+          }
+        } catch (err) {
+          if (typeof setStatus === "function") setStatus("MP4 err: " + (err && err.message || err), "#f87171");
+        } finally {
+          mp4Btn.disabled = false;
+          mp4Btn.innerHTML = origTxt;
+        }
+      });
     }
   }
 
