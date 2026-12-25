@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCapture.js v2 — Deterministic 3D Turnaround &amp; 4-Angle Contact Sheet</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --panel: #121722;
+    --panel2: #182030;
+    --border: #283347;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --gold: #e8c98a;
+    --rose: #f43f5e;
+    --emerald: #10b981;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 13px; overflow: hidden;
+  }
+  .app-shell { display: flex; flex-direction: column; width: 100%; height: 100vh; }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 8px 14px; background: #0f141e;
+    border-bottom: 1px solid var(--border); flex-wrap: wrap; z-index: 20;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: rgba(16,185,129,0.14); color: #34d399; border: 1px solid rgba(16,185,129,0.4);
+  }
+  .title { font-weight: 800; font-size: 14px; color: #fff; letter-spacing: 0.01em; }
+  .navbtn {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600;
+    color: var(--text); background: var(--panel2); border: 1px solid var(--border);
+    text-decoration: none; cursor: pointer;
+  }
+  .navbtn:hover { border-color: var(--accent); color: #fff; }
+  .navbtn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .workspace {
+    flex: 1; display: grid; grid-template-columns: 1fr 340px; min-height: 0;
+  }
+  @media (max-width: 820px) {
+    .workspace { grid-template-columns: 1fr; grid-template-rows: 56% 44%; }
+  }
+  .viewport { position: relative; width: 100%; height: 100%; min-height: 260px; overflow: hidden; }
+  .hud {
+    position: absolute; top: 10px; left: 10px; z-index: 10;
+    background: rgba(11,14,20,0.84); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 12px; font-family: ui-monospace, Menlo, monospace;
+    font-size: 11px; line-height: 1.5; color: #cbd5e1; pointer-events: none;
+    max-width: calc(100% - 24px);
+  }
+  .hud strong { color: var(--gold); }
+  .sidebar {
+    background: var(--panel); border-left: 1px solid var(--border);
+    padding: 12px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+  }
+  .group {
+    background: var(--panel2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 12px;
+  }
+  .group h3 {
+    margin: 0 0 8px 0; font-size: 11.5px; text-transform: uppercase;
+    letter-spacing: 0.07em; color: var(--gold);
+  }
+  .ctrl { margin-bottom: 8px; }
+  .ctrl:last-child { margin-bottom: 0; }
+  .ctrl label {
+    display: flex; justify-content: space-between; font-size: 12px;
+    color: #cbd5e1; margin-bottom: 3px;
+  }
+  .ctrl label span.val { font-family: ui-monospace, monospace; color: var(--accent); font-weight: 700; }
+  input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  select {
+    width: 100%; padding: 6px 8px; border-radius: 6px; background: #0b0e14;
+    color: #fff; border: 1px solid var(--border); font-size: 12px;
+  }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    padding: 5px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 600;
+    background: #0b0e14; color: #cbd5e1; border: 1px solid var(--border); cursor: pointer;
+  }
+  .pill.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+</style>
+<script src="../assets/three_bundle.js"></script>
+<script src="../assets/hm08_human_pack.js"></script>
+<script src="../assets/hm08_studio_runtime.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="navbtn" href="../index.html">&larr; Studio Launcher</a>
+      <span class="badge">REPO #07 UPGRADED V2 &middot; 3D FRAME-LOCKED CAPTURE</span>
+      <span class="title">CCapture.js v2 — Deterministic 4-Angle Character Sheet &amp; Turntable</span>
+    </div>
+    <div class="topbar-right">
+      <a class="navbtn" href="./app/demo/index.html">Original v1 (2D Demo)</a>
+      <button class="navbtn primary" id="btnSheet">Render &amp; Download 4-Angle Contact Sheet</button>
+      <a class="navbtn" href="../tests/ccapture-v2.html">Test Report</a>
+    </div>
+  </header>
+  <div class="workspace">
+    <div class="viewport" id="stage">
+      <div class="hud" id="hud">Frame-locked 3D turntable stage ready...</div>
+    </div>
+    <aside class="sidebar">
+      <div class="group">
+        <h3>Character &amp; Turntable</h3>
+        <select id="selChar"></select>
+        <div class="ctrl" style="margin-top:10px;">
+          <label><span>Deterministic Frame Angle</span><span class="val" id="vAng">25&deg;</span></label>
+          <input id="sAng" type="range" min="0" max="360" step="1" value="25">
+        </div>
+        <div class="pill-row">
+          <button class="pill active" id="btnSpin">Auto-Turntable: ON</button>
+        </div>
+      </div>
+      <div class="group">
+        <h3>Last Captured 4-Angle Contact Sheet</h3>
+        <canvas id="sheetPreview" width="300" height="120" style="width:100%;border-radius:6px;border:1px solid var(--border);background:#07090e;"></canvas>
+      </div>
+    </aside>
+  </div>
+</div>
+<script>
+const st = HB06.setupStandardStage("stage");
+const human = HB06.createHumanInstance();
+st.scene.add(human.group);
+
+const sel = document.getElementById("selChar");
+for (const c of HB06.COVEN_ROSTER) {
+  const o = document.createElement("option");
+  o.value = c.id; o.textContent = `${c.name} (${c.heightLabel})`;
+  sel.appendChild(o);
+}
+function setChar(id) {
+  const c = HB06.COVEN_ROSTER.find(x => x.id === id) || HB06.COVEN_ROSTER[0];
+  human.skinMat.color.set(c.hex);
+  human.applyMorphs(c.weights, c.heightIn * 0.0254);
+}
+sel.onchange = (e) => { setChar(e.target.value); renderPreviewStrip(); };
+setChar("OG01");
+
+let autoSpin = true;
+let curDeg = 25;
+document.getElementById("btnSpin").onclick = (e) => {
+  autoSpin = !autoSpin;
+  e.target.classList.toggle("active", autoSpin);
+  e.target.textContent = "Auto-Turntable: " + (autoSpin ? "ON" : "OFF");
+};
+document.getElementById("sAng").oninput = (e) => {
+  autoSpin = false;
+  document.getElementById("btnSpin").classList.remove("active");
+  document.getElementById("btnSpin").textContent = "Auto-Turntable: OFF";
+  curDeg = parseFloat(e.target.value);
+  human.group.rotation.y = curDeg * Math.PI / 180;
+  document.getElementById("vAng").textContent = curDeg.toFixed(0) + "°";
+};
+
+function buildContactSheet(wEach, hEach) {
+  const off = document.createElement("canvas");
+  off.width = wEach * 4; off.height = hEach;
+  const ctx = off.getContext("2d");
+  const prevRot = human.group.rotation.y;
+  const angles = [0, 45, 90, 180];
+  const labels = ["0° FRONT", "45° THREE-QUARTER", "90° PROFILE", "180° BACK"];
+  for (let i = 0; i < 4; i++) {
+    human.group.rotation.y = angles[i] * Math.PI / 180;
+    st.renderer.render(st.scene, st.camera);
+    ctx.drawImage(st.renderer.domElement, i * wEach, 0, wEach, hEach);
+    ctx.fillStyle = "rgba(11,14,20,0.78)";
+    ctx.fillRect(i * wEach + 8, 8, 130, 22);
+    ctx.fillStyle = "#e8c98a";
+    ctx.font = "bold 11px monospace";
+    ctx.fillText(labels[i], i * wEach + 14, 23);
+  }
+  human.group.rotation.y = prevRot;
+  return off;
+}
+
+function renderPreviewStrip() {
+  const strip = buildContactSheet(160, 220);
+  const pv = document.getElementById("sheetPreview");
+  pv.width = strip.width; pv.height = strip.height;
+  pv.getContext("2d").drawImage(strip, 0, 0);
+}
+setTimeout(renderPreviewStrip, 120);
+
+document.getElementById("btnSheet").onclick = () => {
+  const hi = buildContactSheet(480, 720);
+  const a = document.createElement("a");
+  a.href = hi.toDataURL("image/png");
+  a.download = sel.value + "_4angle_ccapture_sheet.png";
+  a.click();
+};
+
+(function anim() {
+  requestAnimationFrame(anim);
+  if (autoSpin) {
+    curDeg = (curDeg + 0.45) % 360;
+    human.group.rotation.y = curDeg * Math.PI / 180;
+    document.getElementById("vAng").textContent = curDeg.toFixed(0) + "°";
+    document.getElementById("sAng").value = curDeg;
+  }
+  document.getElementById("hud").innerHTML =
+    `<strong>CCAPTURE.JS V2 (spite/ccapture.js@f4e25a7fca62)</strong> &middot; Frame-Locked 3D Stage<br>` +
+    `Turntable Yaw: <strong>${curDeg.toFixed(1)}&deg;</strong> &middot; 4-Angle Orthographic/Perspective Sheet Generator Ready`;
+  st.controls.update();
+  st.renderer.render(st.scene, st.camera);
+})();
+</script>
+</body>
+</html>

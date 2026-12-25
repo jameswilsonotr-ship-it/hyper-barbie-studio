@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyper Barbies Wave 5.5 (Edition 08) — 21-Sister 36-Morph, Millimeter Forms &amp; OpenPose Interop Studio</title>
+<style>
+  :root {
+    --bg: #0b0e14; --panel: #121722; --card: #182030; --border: #28344b;
+    --txt: #f1f5f9; --muted: #94a3b8; --acc: #38bdf8; --gold: #f59e0b; --green: #22c55e; --rose: #f43f5e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--txt); font-family: system-ui, -apple-system, sans-serif; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--border); gap: 10px; flex-wrap: wrap; }
+  .brand { font-weight: 700; font-size: 14.5px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(56,189,248,0.16); color: var(--acc); border: 1px solid rgba(56,189,248,0.35); }
+  .badge.frozen { background: rgba(245,158,11,0.18); color: #fbbf24; border-color: rgba(245,158,11,0.45); }
+  .badge.unlocked { background: rgba(34,197,94,0.18); color: #4ade80; border-color: rgba(34,197,94,0.45); }
+  .dl-bar { display: flex; gap: 6px; flex-wrap: wrap; }
+  .btn { background: var(--card); color: var(--txt); border: 1px solid var(--border); padding: 5px 9px; border-radius: 6px; font-size: 11.5px; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+  .btn:hover { border-color: var(--acc); color: var(--acc); }
+  .btn.primary { background: rgba(56,189,248,0.18); border-color: var(--acc); color: #e0f2fe; font-weight: 600; }
+  .btn.emerald { background: rgba(34,197,94,0.18); border-color: #22c55e; color: #dcfce7; font-weight: 600; }
+  main { display: grid; grid-template-columns: 335px 1fr 375px; flex: 1; min-height: 0; }
+  aside { background: var(--panel); border-right: 1px solid var(--border); overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 10px; }
+  aside.right { border-right: none; border-left: 1px solid var(--border); }
+  #viewport { position: relative; width: 100%; height: 100%; background: #090c12; }
+  .hud { position: absolute; left: 12px; bottom: 12px; background: rgba(15,23,42,0.88); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 11.5px; line-height: 1.5; pointer-events: none; max-width: calc(100% - 24px); }
+  .interop-toast { position: absolute; top: 12px; right: 12px; background: rgba(16,185,129,0.22); border: 1px solid #10b981; color: #d1fae5; padding: 6px 12px; border-radius: 8px; font-size: 11.5px; display: none; }
+  h3 { margin: 0 0 7px 0; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+  .sec { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 9px 10px; }
+  .roster-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .p-btn { text-align: left; padding: 5px 7px; border-radius: 6px; background: #101622; border: 1px solid var(--border); color: var(--txt); font-size: 11px; cursor: pointer; display: flex; align-items: center; gap: 5px; }
+  .p-btn.active { border-color: var(--acc); background: rgba(56,189,248,0.18); }
+  .p-btn.gellica { border-color: rgba(34,197,94,0.5); }
+  .sw { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.3); }
+  .slider-row { display: flex; flex-direction: column; gap: 2px; margin-bottom: 6px; }
+  .slider-lbl { display: flex; justify-content: space-between; font-size: 11px; color: #cbd5e1; }
+  input[type=range] { width: 100%; accent-color: var(--acc); cursor: pointer; }
+  select { width: 100%; background: #0f1520; color: var(--txt); border: 1px solid var(--border); border-radius: 6px; padding: 5px 6px; font-size: 11.5px; }
+  .pill-row { display: flex; gap: 5px; flex-wrap: wrap; }
+  .mm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; font-size: 11px; font-family: ui-monospace, Menlo, monospace; }
+  .mm-item { display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.05); padding: 2px 0; }
+  .mm-item b { color: var(--acc); }
+  @media (max-width: 1100px) { main { grid-template-columns: 280px 1fr 300px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <a class="btn" href="../index.html">&larr; Launcher</a>
+    <a class="btn emerald" href="../sisters/index.html">21 Sister Version Pages &rarr;</a>
+    <span>Hyper Barbies Wave 5.5 Studio</span>
+    <span class="badge">21 Sisters (14C Gellica Unlocked)</span>
+    <span id="frozenBadge" class="badge frozen" style="display:none;">14A FROZEN BASELINE (Read-Only)</span>
+    <span id="unlockedCloneBadge" class="badge unlocked" style="display:none;">14C GELLICA — 100% UNLOCKED</span>
+  </div>
+  <div class="dl-bar">
+    <a class="btn primary" id="openSisterSubpageBtn" href="../sisters/01-bunny/index.html">Open Sister Subpage &rarr;</a>
+    <a class="btn" href="../assets/mpfb2_hm08_36morph_53bone.glb" download>53-Bone .GLB</a>
+    <a class="btn" href="../assets/mpfb2_hm08_36morph_55bone_vrm.glb" download>55-Bone VRM .GLB</a>
+    <a class="btn" href="../assets/coven_21_profiles_36morph_presets.json" download>21-Sister mm JSON</a>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="sec">
+      <h3><span>21 Human Coven Profiles</span><span style="color:var(--acc);font-size:10px;">Tap to Switch</span></h3>
+      <div id="rosterGrid" class="roster-grid"></div>
+    </div>
+
+    <div class="sec">
+      <h3>Variant, Stature &amp; Lock Controls</h3>
+      <select id="variantSelect" style="margin-bottom:7px;">
+        <option value="V1_Athletic_Continuous">V1 — Athletic Continuous</option>
+        <option value="V2_Soft_Foldable">V2 — Soft / Foldable</option>
+        <option value="V3_Extreme_Hyper">V3 — Extreme Hyper</option>
+        <option value="V4_Grounded_Everyday">V4 — Grounded / Everyday</option>
+      </select>
+      <div class="slider-row" style="margin-bottom:6px;">
+        <div class="slider-lbl"><span>Live Stature Override (mm)</span><span id="valStatureMm">1854.2 mm</span></div>
+        <input type="range" id="statureSlider" min="1500" max="1950" step="0.5" value="1854.2">
+      </div>
+      <div id="oliviaContextBox" style="display:none;margin-bottom:6px;">
+        <label style="font-size:11px;color:#fbbf24;display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="oliviaClothedChk">
+          DEC-05=A Clothed Athletic Mode (A1-A2 / B1-B2)
+        </label>
+      </div>
+      <div id="angelaFrozenNotice" style="display:none;margin-bottom:6px;padding:6px;border-radius:6px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);font-size:11px;">
+        <div style="color:#fbbf24;font-weight:600;margin-bottom:4px;">14A Angela is FROZEN (v2.1 Read-Only)</div>
+        <button class="btn emerald" id="jumpToGellicaBtn" style="width:100%;justify-content:center;">Switch to 14C Gellica (Unlocked Clone) &rarr;</button>
+      </div>
+      <div id="profileMeta" style="font-size:11px;color:var(--muted);line-height:1.45;"></div>
+    </div>
+
+    <div class="sec">
+      <h3>Pose &amp; Non-Destructive OpenPose Bridge</h3>
+      <select id="posePresetSelect" style="margin-bottom:7px;"></select>
+      <div class="slider-row">
+        <div class="slider-lbl"><span>Arms Elevation (L / R deg)</span><span id="valPoseArm">0&deg;</span></div>
+        <input type="range" id="poseArmSlider" min="-35" max="50" step="1" value="0">
+      </div>
+      <div class="slider-row">
+        <div class="slider-lbl"><span>Elbows Flexion (deg)</span><span id="valPoseElbow">0&deg;</span></div>
+        <input type="range" id="poseElbowSlider" min="0" max="90" step="1" value="0">
+      </div>
+      <div class="slider-row">
+        <div class="slider-lbl"><span>Spine Contrapposto Twist (deg)</span><span id="valPoseTwist">0&deg;</span></div>
+        <input type="range" id="poseTwistSlider" min="-28" max="28" step="1" value="0">
+      </div>
+      <div class="slider-row">
+        <div class="slider-lbl"><span>Heel Arch Pitch (deg)</span><span id="valPoseHeel">0&deg;</span></div>
+        <input type="range" id="poseHeelSlider" min="0" max="45" step="1" value="0">
+      </div>
+      <label style="font-size:11px;display:flex;align-items:center;gap:6px;margin:6px 0;cursor:pointer;color:#38bdf8;">
+        <input type="checkbox" id="openPoseOverlayChk">
+        Show Live 3D OpenPose COCO-18 RGB Skeleton
+      </label>
+      <div class="pill-row" style="margin-top:6px;">
+        <button class="btn primary" id="savePresetBtn">Save Preset JSON</button>
+        <button class="btn emerald" id="loadInteropBtn">Load Preset / OpenPose JSON</button>
+        <input type="file" id="interopFileInput" accept=".json" style="display:none;">
+        <button class="btn" id="exportOpenPoseJsonBtn">OpenPose JSON</button>
+        <button class="btn" id="exportOpenPosePngBtn">ControlNet PNG</button>
+        <button class="btn" id="exportObjBtn">Export .OBJ</button>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3>Skeleton, Garments &amp; Overlay (DEC-03..07)</h3>
+      <div class="pill-row" style="margin-bottom:6px;">
+        <button class="btn" data-rig="off">Rig Off</button>
+        <button class="btn" data-rig="53">53 Game</button>
+        <button class="btn" data-rig="55">55 +Breast VRM</button>
+        <button class="btn" data-rig="163">163 Studio</button>
+      </div>
+      <div class="pill-row" style="margin-bottom:6px;">
+        <button class="btn" id="g2Btn">G2 Stretch Shell</button>
+        <button class="btn" id="g3Btn">G3 Corset (Rib-SDF)</button>
+        <button class="btn primary" id="xpbdBtn">Simulate Drape (XPBD)</button>
+      </div>
+      <div id="garmentStatus" style="font-size:11px;color:var(--muted);margin-bottom:6px;">Analytical shell: Off</div>
+      <label style="font-size:11px;display:flex;align-items:center;gap:6px;margin-bottom:5px;cursor:pointer;">
+        <input type="checkbox" id="piercingMarkersChk">
+        Show 13 Landmark Piercing &amp; 5 Tattoo Anchors
+      </label>
+      <select id="defPresetSelect">
+        <option value="neutral">Intimate Overlay: Neutral / Clothed Off</option>
+        <option value="bunny_top1">Orange Bride Top 1 (D1 + E1 + F1 + M35_1)</option>
+        <option value="bunny_top2">Orange Bride Top 2 (D3 + E4 + F5 + M35_6)</option>
+      </select>
+    </div>
+  </aside>
+
+  <div id="viewport">
+    <div class="interop-toast" id="toastBox"></div>
+    <div class="hud" id="hudBox">Initializing Wave-5.5 WebGL stage...</div>
+  </div>
+
+  <aside class="right">
+    <div class="sec">
+      <h3><span>Live Millimeter Anthropometry</span><span style="color:#4ade80;font-size:10px;">0.1 mm Mesh Precision</span></h3>
+      <div id="mmReadoutGrid" class="mm-grid"></div>
+    </div>
+    <div class="sec" style="flex:1;">
+      <h3>36 Native Base Body Morphs (M01–M34, M36*, M37*)</h3>
+      <div id="slidersContainer"></div>
+    </div>
+  </aside>
+</main>
+<script src="../assets/three_bundle.js"></script>
+<script src="../assets/hm08_human_pack.js"></script>
+<script src="../assets/hm08_studio_runtime.js"></script>
+<script src="../assets/hb_interop_bridge.js"></script>
+<script>
+(function() {
+  const LANDMARKS = {"schema": "hm08_piercing_tattoo_landmarks/v1", "date": "2026-12-24", "units": {"positions": "meters", "offsets_and_gauges": "millimeters"}, "mesh_refs": {"body_hm08": "mpfb2_hm08_36morph_55bone_vrm.glb", "intimate_overlay": "hm08_intimate_overlay_def_m35.glb"}, "orange_bride_bunny_top2_locks": {"Region_D": ["D1", "D3"], "Region_E": ["E1", "E4"], "Region_F": ["F1", "F5"], "M35_Hood": ["M35_1", "M35_6"], "M36_Glute_Cleft": ["medium", "high_cleft"], "M37_IMF_Sharpness": ["defined", "high_set"]}, "piercing_sockets": [{"id": "VCH", "tier": "standard", "surface_target": "intimate_overlay", "v_ap": 0.09, "x_m": 0.0, "offset_range_mm": [8, 12], "normal_offset_mm": 0.4, "orientation": "sagittal_vertical", "jewelry": "curved_barbell", "gauge_awg": [14, 16], "gauge_mm": [1.628, 1.291], "prerequisite": "hood_depth_mm >= 8.0", "clothed_mode": "hide"}, {"id": "Christina", "tier": "standard", "surface_target": "body_hm08", "anchor_vertex": 4341, "anchor_rest_m": [0.0, 0.8705, 0.1107], "normal_offset_mm": 0.6, "orientation": "sagittal_vertical", "jewelry": "surface_bar", "gauge_awg": [12, 14], "gauge_mm": [2.053, 1.628], "prerequisite": "m17_cleft_defined", "clothed_mode": "tent"}, {"id": "Navel", "tier": "standard", "surface_target": "body_hm08", "anchor_vertex": 4117, "anchor_rest_m": [-0.0044, 1.08, 0.1428], "offset_range_mm": [10, 12], "normal_offset_mm": 0.5, "orientation": "vertical_anterior", "jewelry": "curved_barbell", "gauge_awg": [14], "gauge_mm": [1.628], "prerequisite": "always_valid", "clothed_mode": "tent"}, {"id": "Nipple_HV", "tier": "standard", "surface_target": "body_hm08", "anchor_vertices_lr": [8454, 1782], "anchor_rest_l_m": [0.1128, 1.2743, 0.1741], "normal_offset_mm": 0.2, "orientation": "horizontal_or_vertical", "jewelry": "straight_barbell", "gauge_awg": [14], "gauge_mm": [1.628], "prerequisite": "always_valid", "clothed_mode": "tent"}, {"id": "Triangle", "tier": "erotic", "surface_target": "intimate_overlay", "v_ap": 0.14, "x_m": 0.0, "normal_offset_mm": 0.3, "orientation": "transverse_horizontal", "jewelry": "captive_bead_ring", "gauge_awg": [12, 14], "gauge_mm": [2.053, 1.628], "prerequisite": "pinch_clearance_mm >= 10.0", "clothed_mode": "hide"}, {"id": "HCH", "tier": "erotic", "surface_target": "intimate_overlay", "v_ap": 0.1, "x_m": 0.0, "normal_offset_mm": 0.4, "orientation": "transverse_horizontal", "jewelry": "captive_bead_ring", "gauge_awg": [14, 16], "gauge_mm": [1.628, 1.291], "prerequisite": "exposed_glans", "clothed_mode": "hide"}, {"id": "Fourchette", "tier": "erotic", "surface_target": "intimate_overlay", "v_ap": 0.5, "x_m": 0.0, "normal_offset_mm": 0.3, "orientation": "sagittal_vertical", "jewelry": "curved_barbell", "gauge_awg": [14, 16], "gauge_mm": [1.628, 1.291], "prerequisite": "defined_fourchette_ridge", "clothed_mode": "hide"}, {"id": "Inner_Labia_Ladder", "tier": "erotic", "surface_target": "intimate_overlay", "v_ap_range": [0.18, 0.44], "x_crest_m": 0.0075, "spacing_mm": [6, 8], "normal_offset_mm": 0.2, "orientation": "rim_normal", "jewelry": "ring_series", "gauge_awg": [16], "gauge_mm": [1.291], "prerequisite": "minora_width_mm >= 10.0", "clothed_mode": "hide"}, {"id": "Princess_Diana", "tier": "erotic", "surface_target": "intimate_overlay", "v_ap": 0.09, "x_bilateral_m": 0.005, "normal_offset_mm": 0.4, "orientation": "paired_offset_vertical", "jewelry": "paired_curved_barbell", "gauge_awg": [14, 16], "gauge_mm": [1.628, 1.291], "prerequisite": "hood_width_mm >= 12.0", "clothed_mode": "hide"}, {"id": "Clitoral_Glans", "tier": "extreme", "surface_target": "intimate_overlay", "v_ap": 0.12, "x_m": 0.0, "normal_offset_mm": 0.15, "orientation": "sagittal_or_horizontal", "jewelry": "micro_barbell", "gauge_awg": [16], "gauge_mm": [1.291], "prerequisite": "explicit_extreme_opt_in", "clothed_mode": "hide"}, {"id": "Princess_Albertina", "tier": "extreme", "surface_target": "intimate_overlay", "v_ap": 0.24, "x_m": 0.0, "normal_offset_mm": 0.2, "orientation": "sagittal_vertical", "jewelry": "captive_bead_ring", "gauge_awg": [14, 16], "gauge_mm": [1.628, 1.291], "prerequisite": "explicit_extreme_opt_in", "clothed_mode": "hide"}, {"id": "Guiche", "tier": "extreme", "surface_target": "intimate_overlay", "v_ap": 0.6, "x_m": 0.0, "normal_offset_mm": 0.4, "orientation": "sagittal_vertical", "jewelry": "curved_barbell", "gauge_awg": [12, 14], "gauge_mm": [2.053, 1.628], "prerequisite": "explicit_extreme_opt_in && perineum_mm >= 22", "clothed_mode": "hide"}, {"id": "Outer_Labia_Ladder", "tier": "extreme", "surface_target": "body_hm08", "y_range_m": [0.805, 0.855], "x_bilateral_m": 0.022, "spacing_mm": [10, 14], "normal_offset_mm": 0.5, "orientation": "crest_normal", "jewelry": "heavy_ring_series", "gauge_awg": [12, 14], "gauge_mm": [2.053, 1.628], "prerequisite": "explicit_extreme_opt_in", "clothed_mode": "hide"}], "tattoo_overlay_zones": [{"id": "Core_Mark", "region_ref": "M14_M17_Lower_Midline", "center_rest_m": [0.0, 0.915, 0.105], "radius_mm": 24.0, "projection": "uv_decal_anterior", "accent_hex": "#990012"}, {"id": "Genital_Micro", "region_ref": "M17_Mons_and_Perineal", "center_rest_m": [0.0, 0.868, 0.102], "radius_mm": 14.0, "projection": "uv_decal_anterior"}, {"id": "Nipple_Areola_Radial_5_15mm", "region_ref": "M11_NAC_Bilateral", "annulus_mm": [5.0, 15.0], "anchor_vertices_lr": [8454, 1782], "projection": "tangent_polar_decal"}, {"id": "Lower_Abdomen_Iliac_SCurve", "region_ref": "M15_M16_Region_B", "y_band_m": [0.855, 0.985], "x_band_m": [0.055, 0.135], "projection": "uv_scurve_ribbon"}, {"id": "Gluteal_Quadrant", "region_ref": "M19_M36_Gluteal", "y_band_m": [0.785, 0.935], "x_band_m": [0.025, 0.145], "projection": "uv_decal_posterior"}]};
+  const stage = window.HB08.setupStandardStage("viewport");
+  const human = window.HB08.createHumanInstance({ hex: "#F6E2D8", statureM: 1.8542 });
+  stage.scene.add(human.group);
+
+  function showToast(msg) {
+    const t = document.getElementById("toastBox");
+    t.textContent = msg;
+    t.style.display = "block";
+    clearTimeout(t._tm);
+    t._tm = setTimeout(() => { t.style.display = "none"; }, 3800);
+  }
+
+  // Populate Pose Presets
+  const poseSel = document.getElementById("posePresetSelect");
+  for (const p of Object.values(window.HBInterop.POSE_PRESETS)) {
+    const opt = document.createElement("option");
+    opt.value = p.id; opt.textContent = p.label;
+    poseSel.appendChild(opt);
+  }
+
+  let currentPoseId = "A_POSE_REST";
+  let currentPoseAngles = Object.assign({}, window.HBInterop.POSE_PRESETS.A_POSE_REST);
+  let garmentMode = "off";
+  let lastXpbdPasses = 0;
+  let garmentMesh = null;
+
+  function rebuildGarmentShell(xpbdRelaxPasses) {
+    lastXpbdPasses = xpbdRelaxPasses || 0;
+    if (garmentMesh) {
+      human.group.remove(garmentMesh);
+      garmentMesh.geometry.dispose();
+      garmentMesh = null;
+    }
+    if (garmentMode === "off") {
+      document.getElementById("garmentStatus").textContent = "Analytical shell: Off";
+      return;
+    }
+    const H = human.getStats().statureM || 1.7526;
+    const hScale = H / 1.778;
+    const yLo = (garmentMode === "g3" ? 0.90 : 0.78) * hScale;
+    const yHi = (garmentMode === "g3" ? 1.30 : 1.36) * hScale;
+    const offsetM = garmentMode === "g3" ? 0.0038 : 0.0024;
+    const pos = human.workPos;
+    const restPos = human.morphedRestPos;
+    const nrm = human.bodyGeom.attributes.normal.array;
+    const bIdx = window.decodeHM08Pack().bodyIdx;
+    const gPos = new Float32Array(pos.length);
+    for (let i = 0; i < 13380; i++) {
+      const p3 = i * 3;
+      gPos[p3] = pos[p3] + nrm[p3] * offsetM;
+      gPos[p3 + 1] = pos[p3 + 1] + nrm[p3 + 1] * offsetM;
+      gPos[p3 + 2] = pos[p3 + 2] + nrm[p3 + 2] * offsetM;
+    }
+    const subIdx = [];
+    const adj = new Map();
+    for (let i = 0; i < bIdx.length; i += 3) {
+      const a = bIdx[i], b = bIdx[i+1], c = bIdx[i+2];
+      // Select torso triangles on morphedRestPos so posing arms never steals garment triangles!
+      const ym = (restPos[a*3+1] + restPos[b*3+1] + restPos[c*3+1]) / 3;
+      const xm = Math.abs((restPos[a*3] + restPos[b*3] + restPos[c*3]) / 3);
+      const xCap = (garmentMode === "g3" ? 0.175 : 0.195) * hScale;
+      if (ym >= yLo && ym <= yHi && xm <= xCap) {
+        subIdx.push(a, b, c);
+        if (xpbdRelaxPasses > 0) {
+          for (const [u, v] of [[a,b],[b,c],[c,a]]) {
+            if (!adj.has(u)) adj.set(u, []);
+            adj.get(u).push(v);
+          }
+        }
+      }
+    }
+    for (let pass = 0; pass < (xpbdRelaxPasses || 0); pass++) {
+      for (const [u, nbrs] of adj.entries()) {
+        let ax = 0, ay = 0, az = 0;
+        for (const v of nbrs) { ax += gPos[v*3]; ay += gPos[v*3+1]; az += gPos[v*3+2]; }
+        ax /= nbrs.length; ay /= nbrs.length; az /= nbrs.length;
+        const p3 = u * 3;
+        gPos[p3] = gPos[p3] * 0.72 + ax * 0.28;
+        gPos[p3+1] = gPos[p3+1] * 0.72 + ay * 0.28 - 0.00025;
+        gPos[p3+2] = gPos[p3+2] * 0.72 + az * 0.28;
+        const dx = gPos[p3] - pos[p3], dy = gPos[p3+1] - pos[p3+1], dz = gPos[p3+2] - pos[p3+2];
+        const dotN = dx * nrm[p3] + dy * nrm[p3+1] + dz * nrm[p3+2];
+        const minClear = garmentMode === "g3" ? 0.0035 : 0.0020;
+        if (dotN < minClear) {
+          const push = minClear - dotN;
+          gPos[p3] += nrm[p3] * push;
+          gPos[p3+1] += nrm[p3+1] * push;
+          gPos[p3+2] += nrm[p3+2] * push;
+        }
+      }
+    }
+    const gg = new THREE.BufferGeometry();
+    gg.setAttribute("position", new THREE.BufferAttribute(gPos, 3));
+    gg.setIndex(subIdx);
+    gg.computeVertexNormals();
+    const gMat = new THREE.MeshPhysicalMaterial({
+      color: garmentMode === "g3" ? 0x991b1b : 0xea580c,
+      roughness: garmentMode === "g3" ? 0.30 : 0.52,
+      metalness: 0.08,
+      clearcoat: garmentMode === "g3" ? 0.45 : 0.10,
+      side: THREE.FrontSide
+    });
+    garmentMesh = new THREE.Mesh(gg, gMat);
+    human.group.add(garmentMesh);
+    document.getElementById("garmentStatus").textContent =
+      `${garmentMode.toUpperCase()} active (${(subIdx.length/3)|0} tris${xpbdRelaxPasses ? ", XPBD " + xpbdRelaxPasses + "-iter draped" : ", 60 FPS analytical"})`;
+  }
+
+  const markerGroup = new THREE.Group();
+  markerGroup.visible = false;
+  human.group.add(markerGroup);
+  function refreshMarkers() {
+    while (markerGroup.children.length) markerGroup.remove(markerGroup.children[0]);
+    if (!markerGroup.visible) return;
+    const pos = human.workPos;
+    const pts = [];
+    for (const s of LANDMARKS.piercing_sockets) {
+      if (garmentMode !== "off" && s.clothed_mode === "hide") continue;
+      if (s.anchor_vertex !== undefined) {
+        const p3 = s.anchor_vertex * 3;
+        pts.push(pos[p3], pos[p3+1], pos[p3+2] + 0.004);
+      } else if (s.anchor_vertices_lr) {
+        for (const vi of s.anchor_vertices_lr) {
+          const p3 = vi * 3;
+          pts.push(pos[p3], pos[p3+1], pos[p3+2] + 0.004);
+        }
+      }
+    }
+    const pg = new THREE.BufferGeometry();
+    pg.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+    markerGroup.add(new THREE.Points(pg, new THREE.PointsMaterial({ color: 0x38bdf8, size: 0.022, depthTest: false })));
+  }
+
+  const roster = window.HB08.COVEN_ROSTER;
+  let activeProfile = roster[0];
+  let activeVariant = "V1_Athletic_Continuous";
+  let liveStatureM = activeProfile.heightM;
+  let liveWeights = {};
+  let liveMm = {};
+  const sliderInputs = {};
+
+  const sc = document.getElementById("slidersContainer");
+  for (const m of human.morph36Meta) {
+    const row = document.createElement("div");
+    row.className = "slider-row";
+    const isPromoted = (m.id === "M36" || m.id === "M37");
+    row.innerHTML = `<div class="slider-lbl"><span><b>${m.id}${isPromoted ? "*" : ""}</b> ${m.name.replace(/^M\d+_/, "").replace(/_/g, " ")}</span><span id="val_${m.id}">0.50</span></div>`;
+    const inp = document.createElement("input");
+    inp.type = "range"; inp.min = "0"; inp.max = "1"; inp.step = "0.01"; inp.value = "0.50";
+    inp.addEventListener("input", () => {
+      if (activeProfile.frozenLock) {
+        inp.value = liveWeights[m.id] || 0.5;
+        return;
+      }
+      liveWeights[m.id] = parseFloat(inp.value);
+      document.getElementById("val_" + m.id).textContent = liveWeights[m.id].toFixed(2);
+      pushMorphAndPoseState(true);
+    });
+    row.appendChild(inp);
+    sc.appendChild(row);
+    sliderInputs[m.id] = inp;
+  }
+
+  function renderMillimeterCard() {
+    liveMm = window.HB08.estimateLiveMillimeters(activeProfile, liveWeights, liveStatureM);
+    const rows = [
+      ["Stature", `${liveMm.stature_mm} mm`],
+      ["Inseam", `${liveMm.inseam_crotch_height_mm} mm`],
+      ["Bust Girth", `${liveMm.bust_circumference_mm} mm`],
+      ["Underbust", `${liveMm.underbust_rib_circumference_mm} mm`],
+      ["Waist Girth", `${liveMm.waist_circumference_mm} mm`],
+      ["Hip / Glute", `${liveMm.hip_gluteal_circumference_mm} mm`],
+      ["Waist/Hip", `${liveMm.waist_to_hip_ratio}`],
+      ["Shoulder W", `${liveMm.biacromial_shoulder_width_mm} mm`],
+      ["Bust Proj", `${liveMm.bust_anterior_projection_mm} mm`],
+      ["Mons (M17)", `${liveMm.mons_local_relief_mm_dec04} mm`],
+      ["Cleft (M36)", `${liveMm.gluteal_cleft_depth_mm} mm`],
+      ["IMF R (M37)", `${liveMm.inframammary_fold_crease_radius_mm} mm`]
+    ];
+    document.getElementById("mmReadoutGrid").innerHTML = rows.map(r => `<div class="mm-item"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("");
+  }
+
+  function pushMorphAndPoseState(debounce) {
+    const wMap = {
+      female_base_caucasian: activeProfile.weights.female_base_caucasian || 0.85,
+      female_base_universal: activeProfile.weights.female_base_universal || 0.15,
+      clinical_proportions_ideal: activeProfile.weights.clinical_proportions_ideal || 0.45
+    };
+    for (const [k, v] of Object.entries(liveWeights)) {
+      wMap[k] = v * 0.72;
+    }
+    const res = human.applyMorphs(wMap, liveStatureM, { debounceNormals: !!debounce });
+    window.HBInterop.applyArticulatedPose(human, currentPoseAngles, { skipNormals: !!debounce });
+    if (garmentMode !== "off") rebuildGarmentShell(lastXpbdPasses);
+    refreshMarkers();
+    renderMillimeterCard();
+    document.getElementById("hudBox").innerHTML =
+      `<b>${activeProfile.name}</b> &bull; ${(liveStatureM*1000).toFixed(1)} mm &bull; WHR ${liveMm.waist_to_hip_ratio} &bull; Pose: ${currentPoseId}<br>` +
+      `Mesh: 13,524 verts (${res.activeVerts.toLocaleString()} active) &bull; Rigs: 53 / 55 VRM / 163 Pivot-Locked &bull; Status: ${activeProfile.status}`;
+  }
+
+  function syncPoseSlidersUI() {
+    document.getElementById("poseArmSlider").value = currentPoseAngles.armL || 0;
+    document.getElementById("valPoseArm").textContent = (currentPoseAngles.armL || 0) + "°";
+    document.getElementById("poseElbowSlider").value = currentPoseAngles.elbowL || 0;
+    document.getElementById("valPoseElbow").textContent = (currentPoseAngles.elbowL || 0) + "°";
+    document.getElementById("poseTwistSlider").value = currentPoseAngles.twist || 0;
+    document.getElementById("valPoseTwist").textContent = (currentPoseAngles.twist || 0) + "°";
+    document.getElementById("poseHeelSlider").value = currentPoseAngles.heel || 0;
+    document.getElementById("valPoseHeel").textContent = (currentPoseAngles.heel || 0) + "°";
+  }
+
+  function loadProfile(p) {
+    activeProfile = p;
+    liveStatureM = p.heightM;
+    document.querySelectorAll(".p-btn").forEach(b => b.classList.toggle("active", b.dataset.pid === p.profileId));
+    document.getElementById("frozenBadge").style.display = p.frozenLock ? "inline-flex" : "none";
+    document.getElementById("unlockedCloneBadge").style.display = (p.slotCode === "14C") ? "inline-flex" : "none";
+    document.getElementById("angelaFrozenNotice").style.display = p.frozenLock ? "block" : "none";
+    document.getElementById("oliviaContextBox").style.display = p.hasClothedToggle ? "block" : "none";
+    document.getElementById("openSisterSubpageBtn").href = `../sisters/${p.slug}/index.html`;
+    document.getElementById("openSisterSubpageBtn").textContent = `Open ${p.slotCode} Subpage →`;
+
+    const stSlider = document.getElementById("statureSlider");
+    stSlider.value = (p.heightM * 1000).toFixed(1);
+    stSlider.disabled = p.frozenLock;
+    document.getElementById("valStatureMm").textContent = (p.heightM * 1000).toFixed(1) + " mm";
+    document.getElementById("variantSelect").disabled = p.frozenLock;
+
+    human.skinMat.color.set(p.hex);
+    human.skinMat.roughness = p.roughness;
+    human.skinMat.clearcoat = p.clearcoat;
+
+    const vMap = p.variants36[activeVariant] || p.variants36.V1_Athletic_Continuous;
+    liveWeights = Object.assign({}, vMap);
+    if (p.hasClothedToggle) {
+      const clothed = document.getElementById("oliviaClothedChk").checked;
+      const ov = clothed ? p.clothedOverride : p.unclothedB4Override;
+      if (ov) Object.assign(liveWeights, ov);
+    }
+    for (const [mid, inp] of Object.entries(sliderInputs)) {
+      const val = liveWeights[mid] !== undefined ? liveWeights[mid] : 0.5;
+      inp.value = val;
+      inp.disabled = p.frozenLock;
+      document.getElementById("val_" + mid).textContent = Number(val).toFixed(2);
+    }
+    document.getElementById("profileMeta").innerHTML =
+      `<b>Skin:</b> ${p.hex} (${p.finish}) &bull; <b>Region A/B/C:</b> ${p.regionAbc}<br><b>Bulk Law:</b> ${p.relationalBulkRule}`;
+    pushMorphAndPoseState(false);
+  }
+
+  const rg = document.getElementById("rosterGrid");
+  for (const p of roster) {
+    const b = document.createElement("button");
+    b.className = "p-btn" + (p.slotCode === "14C" ? " gellica" : "");
+    b.dataset.pid = p.profileId;
+    b.dataset.slug = p.slug;
+    const shortLbl = p.name.replace(/^\d+[ABC]?\s+/, "").split(" (")[0].split(" [")[0];
+    b.innerHTML = `<span class="sw" style="background:${p.hex}"></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${p.slotCode} ${shortLbl}${p.frozenLock ? " [F]" : (p.slotCode === "14C" ? " ★" : "")}</span>`;
+    b.addEventListener("click", () => loadProfile(p));
+    rg.appendChild(b);
+  }
+
+  document.getElementById("jumpToGellicaBtn").addEventListener("click", () => {
+    const gel = roster.find(x => x.slotCode === "14C");
+    if (gel) loadProfile(gel);
+  });
+
+  document.getElementById("statureSlider").addEventListener("input", (e) => {
+    if (activeProfile.frozenLock) return;
+    const mm = parseFloat(e.target.value);
+    liveStatureM = mm / 1000.0;
+    document.getElementById("valStatureMm").textContent = mm.toFixed(1) + " mm";
+    pushMorphAndPoseState(true);
+  });
+
+  document.getElementById("variantSelect").addEventListener("change", (e) => {
+    activeVariant = e.target.value;
+    loadProfile(activeProfile);
+  });
+  document.getElementById("oliviaClothedChk").addEventListener("change", () => loadProfile(activeProfile));
+
+  poseSel.addEventListener("change", (e) => {
+    currentPoseId = e.target.value;
+    currentPoseAngles = Object.assign({}, window.HBInterop.POSE_PRESETS[currentPoseId] || window.HBInterop.POSE_PRESETS.A_POSE_REST);
+    syncPoseSlidersUI();
+    pushMorphAndPoseState(false);
+  });
+
+  for (const [id, keyPair] of [
+    ["poseArmSlider", ["armL", "armR", "valPoseArm"]],
+    ["poseElbowSlider", ["elbowL", "elbowR", "valPoseElbow"]],
+    ["poseTwistSlider", ["twist", null, "valPoseTwist"]],
+    ["poseHeelSlider", ["heel", null, "valPoseHeel"]]
+  ]) {
+    document.getElementById(id).addEventListener("input", (e) => {
+      const v = parseFloat(e.target.value);
+      currentPoseAngles[keyPair[0]] = v;
+      if (keyPair[1]) currentPoseAngles[keyPair[1]] = v;
+      currentPoseId = "CUSTOM_POSE";
+      document.getElementById(keyPair[2]).textContent = v + "°";
+      pushMorphAndPoseState(true);
+    });
+  }
+
+  document.getElementById("openPoseOverlayChk").addEventListener("change", (e) => {
+    window.HBInterop.toggleOpenPoseOverlay(human, e.target.checked);
+  });
+
+  // Non-Destructive Import / Export Buttons
+  document.getElementById("savePresetBtn").addEventListener("click", () => {
+    const env = window.HBInterop.buildSisterVersionEnvelope({
+      profile: activeProfile, statureM: liveStatureM, variant: activeVariant,
+      weights36: liveWeights, millimeters: liveMm, poseId: currentPoseId,
+      poseAngles: currentPoseAngles, garmentMode, xpbdIterations: lastXpbdPasses,
+      overlayPreset: document.getElementById("defPresetSelect").value, human
+    });
+    window.HBInterop.triggerDownload(`${activeProfile.slug}_preset_${env.fingerprint_fnv1a}.json`, JSON.stringify(env, null, 2), false);
+    showToast(`Saved Preset JSON (${env.fingerprint_fnv1a})`);
+  });
+
+  document.getElementById("loadInteropBtn").addEventListener("click", () => {
+    document.getElementById("interopFileInput").click();
+  });
+
+  document.getElementById("interopFileInput").addEventListener("change", (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const rdr = new FileReader();
+    rdr.onload = () => {
+      try {
+        const parsed = window.HBInterop.parseIncomingInteropJSON(JSON.parse(rdr.result));
+        if (parsed.profileId) {
+          const found = roster.find(x => x.profileId === parsed.profileId);
+          if (found) loadProfile(found);
+        }
+        if (parsed.weights36 && !activeProfile.frozenLock) {
+          Object.assign(liveWeights, parsed.weights36);
+          for (const [mid, inp] of Object.entries(sliderInputs)) {
+            if (liveWeights[mid] !== undefined) {
+              inp.value = liveWeights[mid];
+              document.getElementById("val_" + mid).textContent = Number(liveWeights[mid]).toFixed(2);
+            }
+          }
+        }
+        if (parsed.statureM && !activeProfile.frozenLock) {
+          liveStatureM = parsed.statureM;
+          document.getElementById("statureSlider").value = (liveStatureM * 1000).toFixed(1);
+          document.getElementById("valStatureMm").textContent = (liveStatureM * 1000).toFixed(1) + " mm";
+        }
+        if (parsed.poseAngles) {
+          currentPoseAngles = Object.assign({}, window.HBInterop.POSE_PRESETS.A_POSE_REST, parsed.poseAngles);
+          currentPoseId = parsed.poseId || parsed.kind;
+          syncPoseSlidersUI();
+        }
+        pushMorphAndPoseState(false);
+        showToast(`Imported ${parsed.kind} cleanly!`);
+      } catch (err) {
+        showToast("Import error: " + err.message);
+      }
+    };
+    rdr.readAsText(f);
+  });
+
+  document.getElementById("exportOpenPoseJsonBtn").addEventListener("click", () => {
+    const vp = document.getElementById("viewport");
+    const op = window.HBInterop.exportOpenPoseControlNetJSON(human, stage.camera, vp.clientWidth || 1024, vp.clientHeight || 1024);
+    window.HBInterop.triggerDownload(`${activeProfile.slug}_openpose_coco18.json`, JSON.stringify(op, null, 2), false);
+    showToast("Exported OpenPose COCO-18 (2D+3D) JSON");
+  });
+
+  document.getElementById("exportOpenPosePngBtn").addEventListener("click", () => {
+    const url = window.HBInterop.renderOpenPoseControlNetPNGDataURL(human, stage.camera, 1024, 1024);
+    window.HBInterop.triggerDownload(`${activeProfile.slug}_controlnet_openpose_1024.png`, url, true);
+    showToast("Rendered 1024x1024 ControlNet OpenPose PNG");
+  });
+
+  document.getElementById("exportObjBtn").addEventListener("click", () => {
+    const objTxt = human.exportOBJString(activeProfile.slug);
+    window.HBInterop.triggerDownload(`${activeProfile.slug}_36morph_posed.obj`, objTxt, false);
+    showToast("Exported Morphed & Posed 13,524v .OBJ");
+  });
+
+  document.querySelectorAll("[data-rig]").forEach(btn => {
+    btn.addEventListener("click", () => human.setRigMode(btn.dataset.rig));
+  });
+  document.getElementById("g2Btn").addEventListener("click", () => {
+    garmentMode = garmentMode === "g2" ? "off" : "g2";
+    rebuildGarmentShell(0);
+    refreshMarkers();
+  });
+  document.getElementById("g3Btn").addEventListener("click", () => {
+    garmentMode = garmentMode === "g3" ? "off" : "g3";
+    rebuildGarmentShell(0);
+    refreshMarkers();
+  });
+  document.getElementById("xpbdBtn").addEventListener("click", () => {
+    if (garmentMode === "off") garmentMode = "g2";
+    rebuildGarmentShell(14);
+    refreshMarkers();
+  });
+  document.getElementById("piercingMarkersChk").addEventListener("change", (e) => {
+    markerGroup.visible = e.target.checked;
+    refreshMarkers();
+  });
+
+  // Support URL query parameter ?sister=14c-gellica or ?sister=IND-14C-GELLICA
+  const qSister = new URLSearchParams(location.search).get("sister");
+  const startProf = qSister
+    ? (roster.find(x => x.slug === qSister.toLowerCase() || x.profileId.toLowerCase() === qSister.toLowerCase() || x.slotCode.toLowerCase() === qSister.toLowerCase()) || roster[0])
+    : roster[0];
+  loadProfile(startProf);
+
+  function animate() {
+    requestAnimationFrame(animate);
+    stage.controls.update();
+    stage.renderer.render(stage.scene, stage.camera);
+  }
+  animate();
+})();
+</script>
+</body>
+</html>

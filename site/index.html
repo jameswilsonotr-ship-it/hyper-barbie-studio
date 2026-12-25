@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyper Barbies Studio — Edition 06 Direct 3D Launcher (All 15 Repos + Real hm08 Mesh)</title>
+<style>
+  :root {
+    --bg: #0b0e14; --card: #121824; --card2: #182132; --border: #28354a;
+    --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --gold: #e8c98a; --emerald: #34d399;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 22px 16px 48px; background: var(--bg); color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header-bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 18px;
+  }
+  h1 { margin: 0; font-size: 24px; font-weight: 800; color: #fff; }
+  .sub { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px;
+    border-radius: 7px; font-size: 12.5px; font-weight: 700; text-decoration: none !important;
+    border: 1px solid var(--border); background: var(--card2); color: var(--text); cursor: pointer;
+  }
+  .btn:hover { border-color: var(--accent); color: #fff; }
+  .btn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .tag-chip {
+    display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: rgba(56,189,248,0.12); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.32);
+    margin: 2px 4px 2px 0; text-decoration: none !important;
+  }
+  .pass-chip {
+    display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: rgba(16,185,129,0.15); color: var(--emerald); border: 1px solid rgba(16,185,129,0.4);
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 15px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  }
+  .card h3 { margin: 6px 0 4px; font-size: 15.5px; color: #fff; line-height: 1.32; }
+  .card p { margin: 0; font-size: 12.5px; color: #cbd5e1; }
+  .meta { font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: var(--gold); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
+
+  .filter-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    margin-bottom: 20px; padding: 12px 14px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 10px;
+  }
+  .search-in {
+    flex: 1; min-width: 210px; padding: 7px 11px; border-radius: 7px;
+    border: 1px solid var(--border); background: #0b0e14; color: #fff; font-size: 13px;
+  }
+  .sec-title {
+    margin: 24px 0 12px; font-size: 16px; font-weight: 800; color: var(--gold);
+    letter-spacing: 0.03em; text-transform: uppercase;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="header-bar">
+    <div>
+      <div class="meta">EDITION 06 &middot; SIMPLIFIED 1-CLICK LAUNCHER &middot; ZERO IFRAMES &middot; ALL 15 REPOS LIVE</div>
+      <h1>Hyper Barbies 3D Studio Launcher</h1>
+      <p class="sub">Every primary button opens the live 3D WebGL app directly. All upgraded v2 apps run on the real 13,524-vertex MPFB2 hm08 &amp; 13,718-vertex Naver Anny human meshes while keeping every original v1 link intact.</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn primary" href="./tags/index.html">Browse Test Tags (#edition-06-test)</a>
+      <a class="btn" href="./assets/mpfb2_hm08_female_baseline.glb" download>Download hm08 .GLB (13.5k v)</a>
+      <a class="btn" href="./assets/naver_anny_soma_baseline.glb" download>Download Anny .GLB (13.7k v)</a>
+      <a class="btn" href="./development/index.html">Dev Code &amp; Specs</a>
+      <a class="btn" href="./openspec-locked/index.html">31/31 OpenSpec</a>
+      <a class="btn" href="https://github.com/jameswilsonotr-ship-it/hyper-barbie-studio" target="_blank">GitHub Repo &nearr;</a>
+    </div>
+  </header>
+
+  <div class="filter-bar">
+    <button class="btn primary fbtn" data-f="all">All Live 3D Apps (20)</button>
+    <button class="btn fbtn" data-f="custom">Flagship Custom Studios (5)</button>
+    <button class="btn fbtn" data-f="repo">All 15 Pinned Repos (#01–#15)</button>
+    <button class="btn fbtn" data-f="upgraded-v2">Upgraded v2 Real-Mesh Apps (9)</button>
+    <button class="btn fbtn" data-f="wave-3">New Wave-3 Repos (3)</button>
+    <input class="search-in" id="qSearch" type="search" placeholder="Filter by repo, character, XPBD, Anny, MPFB2, ARKit...">
+  </div>
+
+  <div id="secCustom">
+    <div class="sec-title">
+      <span>1. Flagship Hyper Barbies Custom 3D Studios (Real hm08 Female Baseline + Preserved v1s)</span>
+    </div>
+    <div class="grid">
+        <article class="card" data-cat="custom" data-tags="edition-06-test custom-studios upgraded-v2 real-hm08-mesh" data-search="studio-a coven 3d switcher v2 (real 13,524v hm08 mesh + 4 spec tracks) jameswilsonotr-ship-it/hyper-barbie-studio">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="meta">STUDIO-A &middot; jameswilsonotr-ship-it/hyper-barbie-studio</span>
+              <span class="pass-chip">UPGRADED V2 · REAL HM08 MESH</span>
+            </div>
+            <h3>Coven 3D Switcher v2 (Real 13,524v hm08 Mesh + 4 Spec Tracks)</h3>
+            <p>UPGRADED TO V2 — Replaced crude Edition 04 tube/sphere mannequin with the real 13,524-vertex seamless MPFB2 hm08 female mesh across all 10 Coven sisters and 4 separated spec tracks (including Olivia Draft 3 clothed/naked toggle &amp; Miss Root 12A/12B).</p>
+            <div style="margin-top:8px;"><a class="tag-chip" href="./tags/edition-06-test/index.html">#edition-06-test</a><a class="tag-chip" href="./tags/custom-studios/index.html">#custom-studios</a><a class="tag-chip" href="./tags/upgraded-v2/index.html">#upgraded-v2</a><a class="tag-chip" href="./tags/real-hm08-mesh/index.html">#real-hm08-mesh</a></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn primary" href="./coven-switcher/v2.html">Open Live 3D &nearr;</a>
+            <a class="btn" href="./coven-switcher/app.html">Original v1</a>
+            <a class="btn" href="./tests/coven-switcher-v2.html">Test Post</a>
+            <a class="btn" href="https://github.com/jameswilsonotr-ship-it/hyper-barbie-studio" target="_blank">GitHub</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="custom" data-tags="edition-06-test custom-studios upgraded-v2 real-hm08-mesh" data-search="studio-b g2 / g3 clothed garment fit test v2 (olivia 5&#x27;10&quot; vs bunny 6&#x27;1&quot;) jameswilsonotr-ship-it/hyper-barbie-studio">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="meta">STUDIO-B &middot; jameswilsonotr-ship-it/hyper-barbie-studio</span>
+              <span class="pass-chip">UPGRADED V2 · REAL HM08 + GARMENT FIT</span>
+            </div>
+            <h3>G2 / G3 Clothed Garment Fit Test v2 (Olivia 5&#x27;10&quot; vs Bunny 6&#x27;1&quot;)</h3>
+            <p>UPGRADED TO V2 — Replaced procedural lathe torso with side-by-side real hm08 female bodies (53-bone arm-excluded torso collider) wearing tailored G2 stretch knit &amp; G3 structured IMF corset shells.</p>
+            <div style="margin-top:8px;"><a class="tag-chip" href="./tags/edition-06-test/index.html">#edition-06-test</a><a class="tag-chip" href="./tags/custom-studios/index.html">#custom-studios</a><a class="tag-chip" href="./tags/upgraded-v2/index.html">#upgraded-v2</a><a class="tag-chip" href="./tags/real-hm08-mesh/index.html">#real-hm08-mesh</a></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn primary" href="./development/clothing-test-v2.html">Open Live 3D &nearr;</a>
+            <a class="btn" href="./development/clothing-test.html">Original v1</a>
+            <a class="btn" href="./tests/clothing-test-v2.html">Test Post</a>
+            <a class="btn" href="https://github.com/jameswilsonotr-ship-it/hyper-barbie-studio" target="_blank">GitHub</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="custom" data-tags="edition-06-test custom-studios kept-original" data-search="studio-c bay 46 cad studio v3 (high-density parametric breast morphometry) jameswilsonotr-ship-it/hyper-barbie-studio">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="meta">STUDIO-C &middot; jameswilsonotr-ship-it/hyper-barbie-studio</span>
+              <span class="pass-chip">KEPT AS-IS · HIGH-DETAIL TORSO CAD</span>
+            </div>
+            <h3>Bay 46 CAD Studio v3 (High-Density Parametric Breast Morphometry)</h3>
+            <p>PASSED AS-IS — High-density 1,946-line Mallucci/Regnault parametric breast CAD surface with calipers and Bunny/Olivia rig blend works cleanly; preserved untouched.</p>
+            <div style="margin-top:8px;"><a class="tag-chip" href="./tags/edition-06-test/index.html">#edition-06-test</a><a class="tag-chip" href="./tags/custom-studios/index.html">#custom-studios</a><a class="tag-chip" href="./tags/kept-original/index.html">#kept-original</a></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn primary" href="./bay46/app.html">Open Live 3D &nearr;</a>
+            
+            <a class="btn" href="./tests/bay46.html">Test Post</a>
+            <a class="btn" href="https://github.com/jameswilsonotr-ship-it/hyper-barbie-studio" target="_blank">GitHub</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="custom" data-tags="edition-06-test custom-studios upgraded-v2 real-hm08-mesh" data-search="studio-d wave 3 pose &amp; 163-to-53 bone collapse studio v2 jameswilsonotr-ship-it/hyper-barbie-studio">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="meta">STUDIO-D &middot; jameswilsonotr-ship-it/hyper-barbie-studio</span>
+              <span class="pass-chip">UPGRADED V2 · REAL 163/53 RIGS</span>
+            </div>
+            <h3>Wave 3 Pose &amp; 163-to-53 Bone Collapse Studio v2</h3>
+            <p>UPGRADED TO V2 — Replaced primitive stick figure with real hm08 6&#x27;1&quot; Bunny mesh + actual extracted 163-bone (rig.default.json) and 53-bone (rig.game_engine.json) skeletons and smooth joint posing.</p>
+            <div style="margin-top:8px;"><a class="tag-chip" href="./tags/edition-06-test/index.html">#edition-06-test</a><a class="tag-chip" href="./tags/custom-studios/index.html">#custom-studios</a><a class="tag-chip" href="./tags/upgraded-v2/index.html">#upgraded-v2</a><a class="tag-chip" href="./tags/real-hm08-mesh/index.html">#real-hm08-mesh</a></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn primary" href="./wave-3/v2.html">Open Live 3D &nearr;</a>
+            <a class="btn" href="./wave-3/app.html">Original v1</a>
+            <a class="btn" href="./tests/wave-3-v2.html">Test Post</a>
+            <a class="btn" href="https://github.com/jameswilsonotr-ship-it/hyper-barbie-studio" target="_blank">GitHub</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="custom" data-tags="edition-06-test custom-studios upgraded-v2 real-hm08-mesh" data-search="studio-e wave 4 4-quadrant orthographic cad &amp; turnaround exporter v2 jameswilsonotr-ship-it/hyper-barbie-studio">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="meta">STUDIO-E &middot; jameswilsonotr-ship-it/hyper-barbie-studio</span>
+              <span class="pass-chip">UPGRADED V2 · 4-VIEW ORTHO CAD</span>
+            </div>
+            <h3>Wave 4 4-Quadrant Orthographic CAD &amp; Turnaround Exporter v2</h3>
+            <p>UPGRADED TO V2 — Synchronized 4-viewport WebGL scissor CAD stage (0° Front, 90° Profile, 180° Back, 3/4 Orbit) now renders all 10 Coven profiles on the real hm08 mesh with 1-click PNG plate export.</p>
+            <div style="margin-top:8px;"><a class="tag-chip" href="./tags/edition-06-test/index.html">#edition-06-test</a><a class="tag-chip" href="./tags/custom-studios/index.html">#custom-studios</a><a class="tag-chip" href="./tags/upgraded-v2/index.html">#upgraded-v2</a><a class="tag-chip" href="./tags/real-hm08-mesh/index.html">#real-hm08-mesh</a></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn primary" href="./wave-4/v2.html">Open Live 3D &nearr;</a>
+            <a class="btn" href="./wave-4/app.html">Original v1</a>
+            <a class="btn" href="./tests/wave-4-v2.html">Test Post</a>
+            <a class="btn" href="https://github.com/jameswilsonotr-ship-it/hyper-barbie-studio" target="_blank">GitHub</a>
+          </div>
+        </article></div>
+  </div>
+
+  <div id="secRepos">
+    <div class="sec-title">
+      <span>2. All 15 Downloaded Pinned Repositories — Live 3D Apps (Waves 1, 2 &amp; 3)</span>
+    </div>
+    <div class="grid">
+        <article class="card" data-cat="repo" data-tags="edition-06-test pinned-15 wave-1 upstream-glb" data-search="repo-01 humanoit studio — full web character, hair &amp; garment editor azakhary/humanoit@933db0b9be73">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="meta">REPO-01 &middot; azakhary/humanoit</span>
+              <span class="pass-chip">WAVE 1 · FULL UPSTREAM 3D BUILD</span>
+            </div>
+            <h3>Humanoit Studio — Full Web Character, Hair &amp; Garment Editor</h3>
+            <p>PASSED UPSTREAM BUILD — Full 4,968-module Vite 7 3D studio with real skinned PBR human GLB, Web Worker garment fitting, and WASM hair groom.</p>
+            <div style="margin-top:8px;"><a class="tag-chip" href="./tags/edition-06-test/index.html">#edition-06-test</a><a class="tag-chip" href="./tags/pinned-15/index.html">#pinned-15</a><a class="tag-chip" href="./tags/wave-1/index.html">#wave-1</a><a class="tag-chip" href="./tags/upstream-glb/index.html">#upstream-glb</a></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn primary" href="./humanoit/app/">Open Live 3D &nearr;</a>
+            
+            <a class="btn" href="./tests/humanoit.html">Test Post</a>
+            <a class="btn" href="https://github.com/azakhary/humanoit" target="_blank">GitHub</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="repo" data-tags="edition-06-test pinned-15 wave-1 upstream-glb" data-search="repo-02 charactercreator — base_body.glb + cloth &amp; breast physics kblood/charactercreator@e41b9b4368fe">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="meta">REPO-02 &middot; kblood/CharacterCreator</span>
+              <span class="pass-chip">WAVE 1 · FULL UPSTREAM 3D BUILD</span>
+            </div>
+            <h3>CharacterCreator — base_body.glb + Cloth &amp; Breast Physics</h3>
+            <p>PASSED UPSTREAM BUILD — Loads real base_body.glb with live cloth physics, breastphysics.js spring solver, hair, animations, and client-side GLB export.</p>
+            <div style="margin-top:8px;"><a class="tag-chip" href="./tags/edition-06-test/index.html">#edition-06-test</a><a class="tag-chip" href="./tags/pinned-15/index.html">#pinned-15</a><a class="tag-chip" href="./tags/wave-1/index.html">#wave-1</a><a class="tag-chip" href="./tags/upstream-glb/index.html">#upstream-glb</a></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn primary" href="./character-creator/app/web/index.html?lang=en">Open Live 3D &nearr;</a>
+            
+            <a class="btn" href="./tests/character-creator.html">Test Post</a>
+            <a class="btn" href="https://github.com/kblood/CharacterCreator" target="_blank">GitHub</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="repo" data-tags="edition-06-test pinned-15 wave-1 upstream-glb" data-search="repo-03 open anatomy 3d — female &amp; male muscle/skeletal glb explorer mervinr07/open-anatomy-3d@c050aa7b1bc5">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="meta">REPO-03 &middot; MervinR07/open-anatomy-3d</span>
+              <span class="pass-chip">WAVE 1 · FULL UPSTREAM 3D BUILD</span>
+            </div>
+            <h3>Open Anatomy 3D — Female &amp; Male Muscle/Skeletal GLB Explorer</h3>
+            <p>PASSED UPSTREAM BUILD — Compiled React + Three.js anatomical layer explorer bundling female (8.1 MB) and male (7.6 MB) Z-Anatomy GLB meshes with BVH raycasting.</p>
+            <div style="margin-top:8px;"><a class="tag-chip" href="./tags/edition-06-test/index.html">#edition-06-test</a><a class="tag-chip" href="./tags/pinned-15/index.html">#pinned-15</a><a class="tag-chip" href="./tags/wave-1/index.html">#wave-1</a><a class="tag-chip" href="./tags/upstream-glb/index.html">#upstream-glb</a></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn primary" href="./open-anatomy-3d/app/">Open Live 3D &nearr;</a>
+            
+            <a class="btn" href="./tests/open-anatomy-3d.html">Test Post</a>
+            <a class="btn" href="https://github.com/MervinR07/open-anatomy-3d" target="_blank">GitHub</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="repo" data-tags="edition-06-test pinned-15 wave-1 upgraded-v2 real-hm08-mesh" data-search="repo-04 makehuman-js v2 — real hm08 mesh + ethnicskinblender &amp; factors makehuman-js/makehuman-js@26e99dceb402">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="meta">REPO-04 &middot; makehuman-js/makehuman-js</span>
+              <span class="pass-chip">WAVE 1 · UPGRADED V2 REAL HM08</span>
+            </div>
+            <h3>MakeHuman-JS v2 — Real hm08 Mesh + EthnicSkinBlender &amp; Factors</h3>
+            <p>UPGRADED TO V2 — Old v1 lacked binary makehuman-data and fell back to primitive shapes; v2 binds EthnicSkinBlender + Macro Factors directly onto the real 13,524-vertex MakeHuman hm08 mesh.</p>
+            <div style="margin-top:8px;"><a class="tag-chip" href="./tags/edition-06-test/index.html">#edition-06-test</a><a class="tag-chip" href="./tags/pinned-15/index.html">#pinned-15</a><a class="tag-chip" href="./tags/wave-1/index.html">#wave-1</a><a class="tag-chip" href="./tags/upgraded-v2/index.html">#upgraded-v2</a><a class="tag-chip" href="./tags/real-hm08-mesh/index.html">#real-hm08-mesh</a></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn primary" href="./makehuman-js/v2.html">Open Live 3D &nearr;</a>
+            <a class="btn" href="./makehuman-js/app.html">Original v1</a>
+            <a class="btn" href="./tests/makehuman-js-v2.html">Test Post</a>
+            <a class="btn" href="https://github.com/makehuman-js/makehuman-js" target="_blank">GitHub</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="repo" data-tags="edition-06-test pinned-15 wave-1 upgraded-v2 real-hm08-mesh" data-search="repo-05 hyperframes v2 — zero-iframe 3d choreography &amp; morph timeline heygen-com/hyperframes@3d1ae5b11451">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="meta">REPO-05 &middot; heygen-com/hyperframes</span>
+              <span class="pass-chip">WAVE 1 · UPGRADED V2 ZERO-IFRAME</span>
+            </div>
+            <h3>Hyperframes v2 — Zero-Iframe 3D Choreography &amp; Morph Timeline</h3>
+            <p>UPGRADED TO V2 — Old v1 wrapped a 2D kinetic-type iframe; v2 runs a zero-iframe 12s 60 FPS 3D camera, rim-light, and Coven morph timeline directly on the real hm08 mesh.</p>
+            <div style="margin-top:8px;"><a class="tag-chip" href="./tags/edition-06-test/index.html">#edition-06-test</a><a class="tag-chip" href="./tags/pinned-15/index.html">#pinned-15</a><a class="tag-chip" href="./tags/wave-1/index.html">#wave-1</a><a class="tag-chip" href="./tags/upgraded-v2/index.html">#upgraded-v2</a><a class="tag-chip" href="./tags/real-hm08-mesh/index.html">#real-hm08-mesh</a></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn primary" href="./hyperframes/v2.html">Open Live 3D &nearr;</a>
+            <a class="btn" href="./hyperframes/app.html">Original v1</a>
+            <a class="btn" href="./tests/hyperframes-v2.html">Test Post</a>
+            <a class="btn" href="https://github.com/heygen-com/hyperframes" target="_blank">GitHub</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="repo" data-tags="edition-06-test pinned-15 wave-2 upstream-glb" data-search="repo-06 aniface — 52-channel arkit facial blendshape mixer alysachan830/aniface@25b6f500f8e5">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="meta">REPO-06 &middot; alysachan830/aniface</span>
+              <span class="pass-chip">WAVE 2 · FULL UPSTREAM 3D BUILD</span>
+            </div>
+            <h3>AniFace — 52-Channel ARKit Facial Blendshape Mixer</h3>
+            <p>PASSED UPSTREAM BUILD — Compiled Vite ARKit 52 facial expression curve player and blendshape slider rig on bundled head GLBs.</p>
+            <div style="margin-top:8px;"><a class="tag-chip" href="./tags/edition-06-test/index.html">#edition-06-test</a><a class="tag-chip" href="./tags/pinned-15/index.html">#pinned-15</a><a class="tag-chip" href="./tags/wave-2/index.html">#wave-2</a><a class="tag-chip" href="./tags/upstream-glb/index.html">#upstream-glb</a></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn primary" href="./aniface/app/">Open Live 3D &nearr;</a>
+            
+            <a class="btn" href="./tests/aniface.html">Test Post</a>
+            <a class="btn" href="https://github.com/alysachan830/aniface" target="_blank">GitHub</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="repo" data-tags="edition-06-test pinned-15 wave-2 upgraded-v2 real-hm08-mesh" data-search="repo-07 ccapture.js v2 — deterministic 3d turnaround &amp; 4-angle sheet spite/ccapture.js@f4e25a7fca62">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="meta">REPO-07 &middot; spite/ccapture.js</span>
+              <span class="pass-chip">WAVE 2 · UPGRADED V2 3D CAPTURE</span>
+            </div>
+            <h3>CCapture.js v2 — Deterministic 3D Turnaround &amp; 4-Angle Sheet</h3>
+            <p>UPGRADED TO V2 — Old upstream demo only rotated a 2D crimson rectangle; v2 runs a frame-locked 3D hm08 character turntable and synthesizes downloadable 4-angle (0°/45°/90°/180°) PNG contact sheets.</p>
+            <div style="margin-top:8px;"><a class="tag-chip" href="./tags/edition-06-test/index.html">#edition-06-test</a><a class="tag-chip" href="./tags/pinned-15/index.html">#pinned-15</a><a class="tag-chip" href="./tags/wave-2/index.html">#wave-2</a><a class="tag-chip" href="./tags/upgraded-v2/index.html">#upgraded-v2</a><a class="tag-chip" href="./tags/real-hm08-mesh/index.html">#real-hm08-mesh</a></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn primary" href="./ccapture/v2.html">Open Live 3D &nearr;</a>
+            <a class="btn" href="./ccapture/app/demo/index.html">Original v1</a>
+            <a class="btn" href="./tests/ccapture-v2.html">Test Post</a>
+            <a class="btn" href="https://github.com/spite/ccapture.js" target="_blank">GitHub</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="repo" data-tags="edition-06-test pinned-15 wave-2 upstream-glb" data-search="repo-08 face-to-blendshape 3d — mediapipe live head glb driver arturwyroslak/face-to-blendshape-3d@48cc0ea8de6a">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="meta">REPO-08 &middot; arturwyroslak/face-to-blendshape-3d</span>
+              <span class="pass-chip">WAVE 2 · FULL UPSTREAM 3D BUILD</span>
+            </div>
+            <h3>Face-to-Blendshape 3D — MediaPipe Live Head GLB Driver</h3>
+            <p>PASSED UPSTREAM BUILD — Compiled Vite app with bundled 959 KB head.glb driven by MediaPipe FaceLandmarker 52 ARKit channels.</p>
+            <div style="margin-top:8px;"><a class="tag-chip" href="./tags/edition-06-test/index.html">#edition-06-test</a><a class="tag-chip" href="./tags/pinned-15/index.html">#pinned-15</a><a class="tag-chip" href="./tags/wave-2/index.html">#wave-2</a><a class="tag-chip" href="./tags/upstream-glb/index.html">#upstream-glb</a></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn primary" href="./face-to-blendshape-3d/app/">Open Live 3D &nearr;</a>
+            
+            <a class="btn" href="./tests/face-to-blendshape-3d.html">Test Post</a>
+            <a class="btn" href="https://github.com/arturwyroslak/face-to-blendshape-3d" target="_blank">GitHub</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="repo" data-tags="edition-06-test pinned-15 wave-2 upgraded-v2 real-hm08-mesh" data-search="repo-09 gsplat-flame v2 — 26,000-splat 3dgs head avatar &amp; flame stage myned-ai/gsplat-flame-avatar-renderer@949ebac1b0df">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="meta">REPO-09 &middot; myned-ai/gsplat-flame-avatar-renderer</span>
+              <span class="pass-chip">WAVE 2 · UPGRADED V2 3DGS SHADER</span>
+            </div>
+            <h3>GSplat-FLAME v2 — 26,000-Splat 3DGS Head Avatar &amp; FLAME Stage</h3>
+            <p>UPGRADED TO V2 — Old v1 was a tiny 2D module inspector; v2 renders 26,088 depth-occluded 3D Gaussian splats over the real hm08 cranial mesh with live FLAME lip, cheekbone, jaw-taper, and jaw-open controls.</p>
+            <div style="margin-top:8px;"><a class="tag-chip" href="./tags/edition-06-test/index.html">#edition-06-test</a><a class="tag-chip" href="./tags/pinned-15/index.html">#pinned-15</a><a class="tag-chip" href="./tags/wave-2/index.html">#wave-2</a><a class="tag-chip" href="./tags/upgraded-v2/index.html">#upgraded-v2</a><a class="tag-chip" href="./tags/real-hm08-mesh/index.html">#real-hm08-mesh</a></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn primary" href="./gsplat-flame/v2.html">Open Live 3D &nearr;</a>
+            <a class="btn" href="./gsplat-flame/app/">Original v1</a>
+            <a class="btn" href="./tests/gsplat-flame-v2.html">Test Post</a>
+            <a class="btn" href="https://github.com/myned-ai/gsplat-flame-avatar-renderer" target="_blank">GitHub</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="repo" data-tags="edition-06-test pinned-15 wave-2 upgraded-v2 upstream-glb" data-search="repo-10 metahuman-to-glb v2 — instant pbr skin shader lab + ue 5.6/5.7 gallery smorchj/metahuman-to-glb@b08e91a9412c">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="meta">REPO-10 &middot; smorchj/metahuman-to-glb</span>
+              <span class="pass-chip">WAVE 2 · UPGRADED V2 INSTANT PBR</span>
+            </div>
+            <h3>MetaHuman-to-GLB v2 — Instant PBR Skin Shader Lab + UE 5.6/5.7 Gallery</h3>
+            <p>UPGRADED TO V2 — Upstream UE 5.6/5.7 gallery streams 39–76 MiB external GLBs (kept 1-click accessible in top bar), while v2 adds an instant zero-wait local PBR subsurface skin/clearcoat lab across all 10 Coven skin hexes.</p>
+            <div style="margin-top:8px;"><a class="tag-chip" href="./tags/edition-06-test/index.html">#edition-06-test</a><a class="tag-chip" href="./tags/pinned-15/index.html">#pinned-15</a><a class="tag-chip" href="./tags/wave-2/index.html">#wave-2</a><a class="tag-chip" href="./tags/upgraded-v2/index.html">#upgraded-v2</a><a class="tag-chip" href="./tags/upstream-glb/index.html">#upstream-glb</a></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn primary" href="./metahuman-to-glb/v2.html">Open Live 3D &nearr;</a>
+            <a class="btn" href="./metahuman-to-glb/app/index.html">Original v1</a>
+            <a class="btn" href="./tests/metahuman-to-glb-v2.html">Test Post</a>
+            <a class="btn" href="https://github.com/smorchj/metahuman-to-glb" target="_blank">GitHub</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="repo" data-tags="edition-06-test pinned-15 wave-2 upstream-glb" data-search="repo-11 ossos — 18+ ik solvers, bvh retargeting &amp; dual-quaternion skinning sketchpunklabs/ossos@d1325d878f48">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="meta">REPO-11 &middot; sketchpunklabs/ossos</span>
+              <span class="pass-chip">WAVE 2 · FULL UPSTREAM 3D SUITE</span>
+            </div>
+            <h3>OSSOS — 18+ IK Solvers, BVH Retargeting &amp; Dual-Quaternion Skinning</h3>
+            <p>PASSED UPSTREAM BUILD — Full Vite build of 18+ Three.js IK rig, spring-bone, and dual-quaternion skinning demos (launcher index also linked).</p>
+            <div style="margin-top:8px;"><a class="tag-chip" href="./tags/edition-06-test/index.html">#edition-06-test</a><a class="tag-chip" href="./tags/pinned-15/index.html">#pinned-15</a><a class="tag-chip" href="./tags/wave-2/index.html">#wave-2</a><a class="tag-chip" href="./tags/upstream-glb/index.html">#upstream-glb</a></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn primary" href="./ossos/app/examples/threejs/005_ikrig.html">Open Live 3D &nearr;</a>
+            <a class="btn" href="./ossos/app/index.html">Original v1</a>
+            <a class="btn" href="./tests/ossos.html">Test Post</a>
+            <a class="btn" href="https://github.com/sketchpunklabs/ossos" target="_blank">GitHub</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="repo" data-tags="edition-06-test pinned-15 wave-2 upstream-glb" data-search="repo-12 poseforge — next.js 15 interactive 3d bone gizmo &amp; keyframe studio wolfgangjblack/poseforge@4e6606d559f7">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="meta">REPO-12 &middot; wolfgangjblack/poseforge</span>
+              <span class="pass-chip">WAVE 2 · FULL UPSTREAM 3D BUILD</span>
+            </div>
+            <h3>PoseForge — Next.js 15 Interactive 3D Bone Gizmo &amp; Keyframe Studio</h3>
+            <p>PASSED UPSTREAM BUILD — Static Next.js 15 + React Three Fiber 3D bone gizmo, hierarchy panel, and keyframe pose studio.</p>
+            <div style="margin-top:8px;"><a class="tag-chip" href="./tags/edition-06-test/index.html">#edition-06-test</a><a class="tag-chip" href="./tags/pinned-15/index.html">#pinned-15</a><a class="tag-chip" href="./tags/wave-2/index.html">#wave-2</a><a class="tag-chip" href="./tags/upstream-glb/index.html">#upstream-glb</a></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn primary" href="./poseforge/app/">Open Live 3D &nearr;</a>
+            
+            <a class="btn" href="./tests/poseforge.html">Test Post</a>
+            <a class="btn" href="https://github.com/wolfgangjblack/poseforge" target="_blank">GitHub</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="repo" data-tags="edition-06-test pinned-15 wave-3 real-hm08-mesh" data-search="repo-13 mpfb2 — real 13,524-vert hm08 base mesh &amp; 7-cluster .target lab makehumancommunity/mpfb2@30c159e4632c">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="meta">REPO-13 &middot; makehumancommunity/mpfb2</span>
+              <span class="pass-chip">NEW WAVE 3 LIVE · REAL HM08 MESH</span>
+            </div>
+            <h3>MPFB2 — Real 13,524-Vert hm08 Base Mesh &amp; 7-Cluster .target Lab</h3>
+            <p>NEWLY DEPLOYED &amp; BROWSER VERIFIED — Extracted real base.obj (13,380 skin + 144 eye verts, helper cages stripped) and 45 real .target.gz regional morph displacements across all 7 anatomical clusters with live .OBJ export.</p>
+            <div style="margin-top:8px;"><a class="tag-chip" href="./tags/edition-06-test/index.html">#edition-06-test</a><a class="tag-chip" href="./tags/pinned-15/index.html">#pinned-15</a><a class="tag-chip" href="./tags/wave-3/index.html">#wave-3</a><a class="tag-chip" href="./tags/real-hm08-mesh/index.html">#real-hm08-mesh</a></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn primary" href="./mpfb2/app.html">Open Live 3D &nearr;</a>
+            
+            <a class="btn" href="./tests/mpfb2.html">Test Post</a>
+            <a class="btn" href="https://github.com/makehumancommunity/mpfb2" target="_blank">GitHub</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="repo" data-tags="edition-06-test pinned-15 wave-3 real-hm08-mesh" data-search="repo-14 naver anny — soma (13,718v) clinical baseline &amp; 163/53 skeleton lab naver/anny@8f35dc2df1c4">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="meta">REPO-14 &middot; naver/anny</span>
+              <span class="pass-chip">NEW WAVE 3 LIVE · APACHE-2.0 MESH</span>
+            </div>
+            <h3>Naver Anny — SOMA (13,718v) Clinical Baseline &amp; 163/53 Skeleton Lab</h3>
+            <p>NEWLY DEPLOYED &amp; BROWSER VERIFIED — Renders Naver Anny&#x27;s Apache-2.0 SOMA base_body.obj (13,718 verts, 27,420 tris) alongside Layer-0 clinical stature/BMI/muscle controls and live 163-vs-53 bone skeleton X-ray.</p>
+            <div style="margin-top:8px;"><a class="tag-chip" href="./tags/edition-06-test/index.html">#edition-06-test</a><a class="tag-chip" href="./tags/pinned-15/index.html">#pinned-15</a><a class="tag-chip" href="./tags/wave-3/index.html">#wave-3</a><a class="tag-chip" href="./tags/real-hm08-mesh/index.html">#real-hm08-mesh</a></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn primary" href="./anny/app.html">Open Live 3D &nearr;</a>
+            
+            <a class="btn" href="./tests/anny.html">Test Post</a>
+            <a class="btn" href="https://github.com/naver/anny" target="_blank">GitHub</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="repo" data-tags="edition-06-test pinned-15 wave-3 real-hm08-mesh" data-search="repo-15 three-xpbd — live 60 fps cloth drape &amp; strain heatmap on real hm08 markeasting/three-xpbd@63e757b994cb">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="meta">REPO-15 &middot; markeasting/THREE-XPBD</span>
+              <span class="pass-chip">NEW WAVE 3 LIVE · MIT XPBD SOLVER</span>
+            </div>
+            <h3>THREE-XPBD — Live 60 FPS Cloth Drape &amp; Strain Heatmap on Real hm08</h3>
+            <p>NEWLY DEPLOYED &amp; BROWSER VERIFIED — Runs 5-substep/frame XPBD cloth constraints (1,092 particles, 3,738 constraints) against the 53-bone arm-excluded hm08 torso collider with live strain heatmap, plus upstream PBD demos.</p>
+            <div style="margin-top:8px;"><a class="tag-chip" href="./tags/edition-06-test/index.html">#edition-06-test</a><a class="tag-chip" href="./tags/pinned-15/index.html">#pinned-15</a><a class="tag-chip" href="./tags/wave-3/index.html">#wave-3</a><a class="tag-chip" href="./tags/real-hm08-mesh/index.html">#real-hm08-mesh</a></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn primary" href="./three-xpbd/app.html">Open Live 3D &nearr;</a>
+            <a class="btn" href="./three-xpbd/upstream/bodyChainPBD.html">Original v1</a>
+            <a class="btn" href="./tests/three-xpbd.html">Test Post</a>
+            <a class="btn" href="https://github.com/markeasting/THREE-XPBD" target="_blank">GitHub</a>
+          </div>
+        </article></div>
+  </div>
+
+  <footer style="margin-top:34px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;">
+    <span>Preserved Earlier Hub Editions (Non-Destructive):
+      <a href="./edition05.html">Edition 05 Magazine Hub</a> &middot;
+      <a href="./edition04.html">Edition 04 Hub</a> &middot;
+      <a href="./edition03.html">Edition 03 Hub</a> &middot;
+      <a href="./stress-test/index.html">540-Block Stress Test</a>
+    </span>
+    <span>Source Tag Index: <a href="./tags/index.html">/tags/</a></span>
+  </footer>
+</div>
+<script>
+const fbtns = document.querySelectorAll(".fbtn");
+const cards = document.querySelectorAll(".card");
+const qIn = document.getElementById("qSearch");
+let activeFilter = "all";
+
+function applyFilter() {
+  const q = qIn.value.trim().toLowerCase();
+  for (const c of cards) {
+    const cat = c.dataset.cat;
+    const tags = c.dataset.tags || "";
+    const srch = c.dataset.search || "";
+    let ok = true;
+    if (activeFilter === "custom") ok = (cat === "custom");
+    else if (activeFilter === "repo") ok = (cat === "repo");
+    else if (activeFilter !== "all") ok = tags.includes(activeFilter);
+    if (ok && q && !srch.includes(q) && !tags.includes(q)) ok = false;
+    c.style.display = ok ? "flex" : "none";
+  }
+}
+for (const b of fbtns) {
+  b.onclick = () => {
+    activeFilter = b.dataset.f;
+    for (const x of fbtns) x.classList.toggle("primary", x === b);
+    applyFilter();
+  };
+}
+qIn.oninput = applyFilter;
+</script>
+<section id="ed08-banner" style="margin:14px 0 18px;padding:16px 18px;background:linear-gradient(135deg, rgba(56,189,248,0.12), rgba(34,197,94,0.10));border:1px solid rgba(56,189,248,0.42);border-radius:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+  <div style="max-width:780px;">
+    <div style="font-size:12px;color:#4ade80;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Edition 08 &bull; Wave 5.5 Live (21 Sisters + 14C Gellica Unlocked + OpenPose Interop + Sister Version Pages)</div>
+    <div style="font-size:13.5px;color:#f1f5f9;margin-top:4px;line-height:1.5;">
+      <b>36 Native Sparse Body Morphs</b> (0.1 mm vertex precision + pure arm-free millimeter anthropometry) &bull;
+      <b>21 Human Coven Profiles</b> (incl. <code>14A Angela [FROZEN]</code> &amp; her 100% unlocked clone <code>14C Gellica</code>) &bull;
+      <b>Non-Destructive OpenPose / Preset JSON &amp; ControlNet PNG Bridge</b> &bull;
+      <b>21 Dedicated Per-Sister Version Subpages</b>
+    </div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+    <a class="btn" style="background:#0284c7;border-color:#38bdf8;color:#fff;font-weight:700;" href="./wave-5/index.html">Launch Wave-5.5 21-Sister &amp; OpenPose Studio &rarr;</a>
+    <a class="btn" style="background:#15803d;border-color:#22c55e;color:#fff;font-weight:700;" href="./sisters/index.html">21 Sister Version Pages &rarr;</a>
+    <a class="btn" href="./sisters/14c-gellica/index.html">14C Gellica (Unlocked) &rarr;</a>
+    <a class="btn" href="./assets/mpfb2_hm08_36morph_55bone_vrm.glb" download>55-Bone VRM .GLB</a>
+    <a class="btn" href="./assets/coven_21_profiles_36morph_presets.json" download>21-Sister mm JSON</a>
+    <a class="btn" href="https://github.com/jameswilsonotr-ship-it/hyper-barbie-studio" target="_blank" rel="noopener">GitHub Repo &nearr;</a>
+  </div>
+</section>
+</body>
+</html>

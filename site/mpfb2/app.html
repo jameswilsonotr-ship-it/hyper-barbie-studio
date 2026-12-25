@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MPFB2 hm08 Base Mesh &amp; 7-Cluster Regional Morph Studio</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --panel: #121722;
+    --panel2: #182030;
+    --border: #283347;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --gold: #e8c98a;
+    --rose: #f43f5e;
+    --emerald: #10b981;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 13px; overflow: hidden;
+  }
+  .app-shell { display: flex; flex-direction: column; width: 100%; height: 100vh; }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 8px 14px; background: #0f141e;
+    border-bottom: 1px solid var(--border); flex-wrap: wrap; z-index: 20;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: rgba(16,185,129,0.14); color: #34d399; border: 1px solid rgba(16,185,129,0.4);
+  }
+  .title { font-weight: 800; font-size: 14px; color: #fff; letter-spacing: 0.01em; }
+  .navbtn {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600;
+    color: var(--text); background: var(--panel2); border: 1px solid var(--border);
+    text-decoration: none; cursor: pointer;
+  }
+  .navbtn:hover { border-color: var(--accent); color: #fff; }
+  .navbtn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .workspace {
+    flex: 1; display: grid; grid-template-columns: 1fr 340px; min-height: 0;
+  }
+  @media (max-width: 820px) {
+    .workspace { grid-template-columns: 1fr; grid-template-rows: 56% 44%; }
+  }
+  .viewport { position: relative; width: 100%; height: 100%; min-height: 260px; overflow: hidden; }
+  .hud {
+    position: absolute; top: 10px; left: 10px; z-index: 10;
+    background: rgba(11,14,20,0.84); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 12px; font-family: ui-monospace, Menlo, monospace;
+    font-size: 11px; line-height: 1.5; color: #cbd5e1; pointer-events: none;
+    max-width: calc(100% - 24px);
+  }
+  .hud strong { color: var(--gold); }
+  .sidebar {
+    background: var(--panel); border-left: 1px solid var(--border);
+    padding: 12px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+  }
+  .group {
+    background: var(--panel2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 12px;
+  }
+  .group h3 {
+    margin: 0 0 8px 0; font-size: 11.5px; text-transform: uppercase;
+    letter-spacing: 0.07em; color: var(--gold);
+  }
+  .ctrl { margin-bottom: 8px; }
+  .ctrl:last-child { margin-bottom: 0; }
+  .ctrl label {
+    display: flex; justify-content: space-between; font-size: 12px;
+    color: #cbd5e1; margin-bottom: 3px;
+  }
+  .ctrl label span.val { font-family: ui-monospace, monospace; color: var(--accent); font-weight: 700; }
+  input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  select {
+    width: 100%; padding: 6px 8px; border-radius: 6px; background: #0b0e14;
+    color: #fff; border: 1px solid var(--border); font-size: 12px;
+  }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    padding: 5px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 600;
+    background: #0b0e14; color: #cbd5e1; border: 1px solid var(--border); cursor: pointer;
+  }
+  .pill.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+</style>
+<script src="../assets/three_bundle.js"></script>
+<script src="../assets/hm08_human_pack.js"></script>
+<script src="../assets/hm08_studio_runtime.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="navbtn" href="../index.html">&larr; Studio Launcher</a>
+      <span class="badge">REPO #13 &middot; REAL HM08 MESH (13,524 VERTS)</span>
+      <span class="title">MPFB2 Regional .target Morph Laboratory</span>
+    </div>
+    <div class="topbar-right">
+      <button class="navbtn" id="btnWire">Wireframe: OFF</button>
+      <button class="navbtn" id="btnRig">Rig: OFF</button>
+      <button class="navbtn primary" id="btnExport">Download Deformed .OBJ</button>
+      <a class="navbtn" href="../tests/mpfb2.html">Test Report</a>
+    </div>
+  </header>
+  <div class="workspace">
+    <div class="viewport" id="stage">
+      <div class="hud" id="hud">Loading MPFB2 hm08 base.obj...</div>
+    </div>
+    <aside class="sidebar" id="sidebar"></aside>
+  </div>
+</div>
+<script>
+const st = HB06.setupStandardStage("stage");
+const human = HB06.createHumanInstance({ hex: "#D9AE94", statureM: 1.75 });
+st.scene.add(human.group);
+
+const CLUSTERS = [
+  { title: "Layer 0 — Clinical Phenotype & Stature", items: [
+    { key: "_stature", label: "Stature (Meters)", min: 1.52, max: 1.92, step: 0.01, val: 1.75 },
+    { key: "clinical_muscle_max", label: "Full-Body Muscle Mass", min: 0, max: 1.2, step: 0.02, val: 0.30 },
+    { key: "clinical_weight_max", label: "Adipose / BMI Volume", min: 0, max: 1.0, step: 0.02, val: 0.00 },
+    { key: "clinical_weight_min", label: "Lean / Slender Frame", min: 0, max: 1.0, step: 0.02, val: 0.20 }
+  ]},
+  { title: "Cluster 1 & 2 — Neck, Shoulder & Rib Cage (M12)", items: [
+    { key: "c1_neck_tall", label: "Neck Height", min: 0, max: 1.0, step: 0.02, val: 0.35 },
+    { key: "c2_shoulder_width", label: "Clavicle / Shoulder Width", min: -0.6, max: 0.8, step: 0.02, val: 0.05 },
+    { key: "c2_ribcage_taper", label: "Rib Cage Underbust Taper (M12)", min: -0.6, max: 1.0, step: 0.02, val: 0.30 }
+  ]},
+  { title: "Cluster 3 — Breast Morphometry (Region A)", items: [
+    { key: "c3_breast_maxcup", label: "Cup Volume (.target)", min: 0, max: 1.35, step: 0.02, val: 0.72 },
+    { key: "c3_breast_firmness_max", label: "Upper-Pole Firmness", min: 0, max: 1.2, step: 0.02, val: 0.45 },
+    { key: "c3_breast_lift_up", label: "Vertical IMF Lift", min: -0.5, max: 0.9, step: 0.02, val: 0.25 },
+    { key: "c3_breast_cleavage_in", label: "Medial Cleavage Convergence", min: -0.6, max: 0.9, step: 0.02, val: 0.25 }
+  ]},
+  { title: "Cluster 4 — Waist & Abdominal Wall (M14)", items: [
+    { key: "c4_waist_cinch", label: "Waist Cinch", min: -0.5, max: 1.0, step: 0.02, val: 0.55 },
+    { key: "c4_abs_tone", label: "Rectus / Oblique Tone (M14)", min: 0, max: 1.2, step: 0.02, val: 0.45 },
+    { key: "c4_abs_soft_wall", label: "Lower Abdominal Projection", min: 0, max: 0.6, step: 0.02, val: 0.05 }
+  ]},
+  { title: "Cluster 5 & 6 — Pelvis, Mons (M17) & Glutes (Region B)", items: [
+    { key: "c5_hips_flare", label: "Iliac / Hip Width Flare", min: -0.4, max: 1.2, step: 0.02, val: 0.55 },
+    { key: "c5_pelvic_mound_mons", label: "Pelvic Mound / Mons (M17)", min: 0, max: 1.2, step: 0.02, val: 0.28 },
+    { key: "c5_high_hip_shelf", label: "High-Hip Shelf", min: 0, max: 1.0, step: 0.02, val: 0.35 },
+    { key: "c6_glute_volume_up", label: "Gluteal Projection (Region B)", min: 0, max: 1.35, step: 0.02, val: 0.75 }
+  ]},
+  { title: "Cluster 7 — Upper Thigh (M25), Swan Leg & Ungual", items: [
+    { key: "c7_upper_thigh_full", label: "Upper Thigh Root Fullness (M25)", min: 0, max: 1.2, step: 0.02, val: 0.38 },
+    { key: "c7_upper_thigh_sculpt", label: "Quadriceps / Femoral Sculpt", min: 0, max: 1.2, step: 0.02, val: 0.35 },
+    { key: "c7_swan_leg_taper", label: "Swan-Leg Distal Taper", min: 0, max: 1.1, step: 0.02, val: 0.50 },
+    { key: "c7_ungual_finger_len", label: "Finger / Ungual Elongation", min: 0, max: 1.0, step: 0.02, val: 0.30 }
+  ]}
+];
+
+const state = { _stature: 1.75 };
+const sb = document.getElementById("sidebar");
+for (const cl of CLUSTERS) {
+  const g = document.createElement("div");
+  g.className = "group";
+  g.innerHTML = `<h3>${cl.title}</h3>`;
+  for (const it of cl.items) {
+    state[it.key] = it.val;
+    const d = document.createElement("div");
+    d.className = "ctrl";
+    d.innerHTML = `<label><span>${it.label}</span><span class="val" id="v_${it.key}">${it.val.toFixed(2)}</span></label>
+      <input type="range" min="${it.min}" max="${it.max}" step="${it.step}" value="${it.val}" data-k="${it.key}">`;
+    g.appendChild(d);
+  }
+  sb.appendChild(g);
+}
+
+function syncMorphs() {
+  const w = { female_base_caucasian: 1.0, clinical_proportions_ideal: 0.50 };
+  for (const [k, v] of Object.entries(state)) {
+    if (k === "_stature") continue;
+    if (k === "c2_shoulder_width" && v < 0) w.c2_shoulder_narrow = -v;
+    else if (k === "c2_ribcage_taper" && v < 0) w.c2_ribcage_expand = -v;
+    else if (k === "c3_breast_cleavage_in" && v < 0) w.c3_breast_cleavage_wide = -v;
+    else if (k === "c4_waist_cinch" && v < 0) w.c4_waist_wide = -v;
+    else if (k === "c5_hips_flare" && v < 0) w.c5_hips_narrow = -v;
+    else w[k] = v;
+  }
+  const res = human.applyMorphs(w, state._stature);
+  const s = human.getStats();
+  const ftIn = (res.statureM * 39.3701);
+  const ft = Math.floor(ftIn / 12);
+  const inc = (ftIn % 12).toFixed(1);
+  document.getElementById("hud").innerHTML =
+    `<strong>MPFB2@30c159e4632c</strong> &middot; Real hm08 Seamless Mesh<br>` +
+    `Vertices: ${s.totalVerts.toLocaleString()} &middot; Triangles: ${s.tris.toLocaleString()} &middot; Active Deformed: <strong>${s.activeVerts.toLocaleString()}</strong><br>` +
+    `Calibrated Stature: <strong>${res.statureM.toFixed(3)} m (${ft}'${inc}")</strong>`;
+}
+
+sb.addEventListener("input", (e) => {
+  const k = e.target.dataset.k;
+  if (!k) return;
+  state[k] = parseFloat(e.target.value);
+  document.getElementById("v_" + k).textContent = state[k].toFixed(2);
+  syncMorphs();
+});
+
+let wireOn = false;
+document.getElementById("btnWire").onclick = () => {
+  wireOn = !wireOn;
+  human.wireMat.visible = wireOn;
+  document.getElementById("btnWire").textContent = "Wireframe: " + (wireOn ? "ON" : "OFF");
+};
+const rigModes = ["off", "163", "53", "both"];
+let rigIdx = 0;
+document.getElementById("btnRig").onclick = () => {
+  rigIdx = (rigIdx + 1) % rigModes.length;
+  human.setRigMode(rigModes[rigIdx]);
+  document.getElementById("btnRig").textContent = "Rig: " + rigModes[rigIdx].toUpperCase();
+};
+document.getElementById("btnExport").onclick = () => {
+  const blob = new Blob([human.exportOBJString("mpfb2_hm08_deformed")], { type: "text/plain" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "mpfb2_hm08_deformed.obj";
+  a.click();
+};
+
+syncMorphs();
+(function anim() {
+  requestAnimationFrame(anim);
+  st.controls.update();
+  st.renderer.render(st.scene, st.camera);
+})();
+</script>
+</body>
+</html>

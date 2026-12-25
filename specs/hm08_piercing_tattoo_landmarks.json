@@ -1,0 +1,393 @@
+{
+  "schema": "hm08_piercing_tattoo_landmarks/v1",
+  "date": "2026-12-24",
+  "units": {
+    "positions": "meters",
+    "offsets_and_gauges": "millimeters"
+  },
+  "mesh_refs": {
+    "body_hm08": "mpfb2_hm08_36morph_55bone_vrm.glb",
+    "intimate_overlay": "hm08_intimate_overlay_def_m35.glb"
+  },
+  "orange_bride_bunny_top2_locks": {
+    "Region_D": [
+      "D1",
+      "D3"
+    ],
+    "Region_E": [
+      "E1",
+      "E4"
+    ],
+    "Region_F": [
+      "F1",
+      "F5"
+    ],
+    "M35_Hood": [
+      "M35_1",
+      "M35_6"
+    ],
+    "M36_Glute_Cleft": [
+      "medium",
+      "high_cleft"
+    ],
+    "M37_IMF_Sharpness": [
+      "defined",
+      "high_set"
+    ]
+  },
+  "piercing_sockets": [
+    {
+      "id": "VCH",
+      "tier": "standard",
+      "surface_target": "intimate_overlay",
+      "v_ap": 0.09,
+      "x_m": 0.0,
+      "offset_range_mm": [
+        8,
+        12
+      ],
+      "normal_offset_mm": 0.4,
+      "orientation": "sagittal_vertical",
+      "jewelry": "curved_barbell",
+      "gauge_awg": [
+        14,
+        16
+      ],
+      "gauge_mm": [
+        1.628,
+        1.291
+      ],
+      "prerequisite": "hood_depth_mm >= 8.0",
+      "clothed_mode": "hide"
+    },
+    {
+      "id": "Christina",
+      "tier": "standard",
+      "surface_target": "body_hm08",
+      "anchor_vertex": 4341,
+      "anchor_rest_m": [
+        0.0,
+        0.8705,
+        0.1107
+      ],
+      "normal_offset_mm": 0.6,
+      "orientation": "sagittal_vertical",
+      "jewelry": "surface_bar",
+      "gauge_awg": [
+        12,
+        14
+      ],
+      "gauge_mm": [
+        2.053,
+        1.628
+      ],
+      "prerequisite": "m17_cleft_defined",
+      "clothed_mode": "tent"
+    },
+    {
+      "id": "Navel",
+      "tier": "standard",
+      "surface_target": "body_hm08",
+      "anchor_vertex": 4117,
+      "anchor_rest_m": [
+        -0.0044,
+        1.08,
+        0.1428
+      ],
+      "offset_range_mm": [
+        10,
+        12
+      ],
+      "normal_offset_mm": 0.5,
+      "orientation": "vertical_anterior",
+      "jewelry": "curved_barbell",
+      "gauge_awg": [
+        14
+      ],
+      "gauge_mm": [
+        1.628
+      ],
+      "prerequisite": "always_valid",
+      "clothed_mode": "tent"
+    },
+    {
+      "id": "Nipple_HV",
+      "tier": "standard",
+      "surface_target": "body_hm08",
+      "anchor_vertices_lr": [
+        8454,
+        1782
+      ],
+      "anchor_rest_l_m": [
+        0.1128,
+        1.2743,
+        0.1741
+      ],
+      "normal_offset_mm": 0.2,
+      "orientation": "horizontal_or_vertical",
+      "jewelry": "straight_barbell",
+      "gauge_awg": [
+        14
+      ],
+      "gauge_mm": [
+        1.628
+      ],
+      "prerequisite": "always_valid",
+      "clothed_mode": "tent"
+    },
+    {
+      "id": "Triangle",
+      "tier": "erotic",
+      "surface_target": "intimate_overlay",
+      "v_ap": 0.14,
+      "x_m": 0.0,
+      "normal_offset_mm": 0.3,
+      "orientation": "transverse_horizontal",
+      "jewelry": "captive_bead_ring",
+      "gauge_awg": [
+        12,
+        14
+      ],
+      "gauge_mm": [
+        2.053,
+        1.628
+      ],
+      "prerequisite": "pinch_clearance_mm >= 10.0",
+      "clothed_mode": "hide"
+    },
+    {
+      "id": "HCH",
+      "tier": "erotic",
+      "surface_target": "intimate_overlay",
+      "v_ap": 0.1,
+      "x_m": 0.0,
+      "normal_offset_mm": 0.4,
+      "orientation": "transverse_horizontal",
+      "jewelry": "captive_bead_ring",
+      "gauge_awg": [
+        14,
+        16
+      ],
+      "gauge_mm": [
+        1.628,
+        1.291
+      ],
+      "prerequisite": "exposed_glans",
+      "clothed_mode": "hide"
+    },
+    {
+      "id": "Fourchette",
+      "tier": "erotic",
+      "surface_target": "intimate_overlay",
+      "v_ap": 0.5,
+      "x_m": 0.0,
+      "normal_offset_mm": 0.3,
+      "orientation": "sagittal_vertical",
+      "jewelry": "curved_barbell",
+      "gauge_awg": [
+        14,
+        16
+      ],
+      "gauge_mm": [
+        1.628,
+        1.291
+      ],
+      "prerequisite": "defined_fourchette_ridge",
+      "clothed_mode": "hide"
+    },
+    {
+      "id": "Inner_Labia_Ladder",
+      "tier": "erotic",
+      "surface_target": "intimate_overlay",
+      "v_ap_range": [
+        0.18,
+        0.44
+      ],
+      "x_crest_m": 0.0075,
+      "spacing_mm": [
+        6,
+        8
+      ],
+      "normal_offset_mm": 0.2,
+      "orientation": "rim_normal",
+      "jewelry": "ring_series",
+      "gauge_awg": [
+        16
+      ],
+      "gauge_mm": [
+        1.291
+      ],
+      "prerequisite": "minora_width_mm >= 10.0",
+      "clothed_mode": "hide"
+    },
+    {
+      "id": "Princess_Diana",
+      "tier": "erotic",
+      "surface_target": "intimate_overlay",
+      "v_ap": 0.09,
+      "x_bilateral_m": 0.005,
+      "normal_offset_mm": 0.4,
+      "orientation": "paired_offset_vertical",
+      "jewelry": "paired_curved_barbell",
+      "gauge_awg": [
+        14,
+        16
+      ],
+      "gauge_mm": [
+        1.628,
+        1.291
+      ],
+      "prerequisite": "hood_width_mm >= 12.0",
+      "clothed_mode": "hide"
+    },
+    {
+      "id": "Clitoral_Glans",
+      "tier": "extreme",
+      "surface_target": "intimate_overlay",
+      "v_ap": 0.12,
+      "x_m": 0.0,
+      "normal_offset_mm": 0.15,
+      "orientation": "sagittal_or_horizontal",
+      "jewelry": "micro_barbell",
+      "gauge_awg": [
+        16
+      ],
+      "gauge_mm": [
+        1.291
+      ],
+      "prerequisite": "explicit_extreme_opt_in",
+      "clothed_mode": "hide"
+    },
+    {
+      "id": "Princess_Albertina",
+      "tier": "extreme",
+      "surface_target": "intimate_overlay",
+      "v_ap": 0.24,
+      "x_m": 0.0,
+      "normal_offset_mm": 0.2,
+      "orientation": "sagittal_vertical",
+      "jewelry": "captive_bead_ring",
+      "gauge_awg": [
+        14,
+        16
+      ],
+      "gauge_mm": [
+        1.628,
+        1.291
+      ],
+      "prerequisite": "explicit_extreme_opt_in",
+      "clothed_mode": "hide"
+    },
+    {
+      "id": "Guiche",
+      "tier": "extreme",
+      "surface_target": "intimate_overlay",
+      "v_ap": 0.6,
+      "x_m": 0.0,
+      "normal_offset_mm": 0.4,
+      "orientation": "sagittal_vertical",
+      "jewelry": "curved_barbell",
+      "gauge_awg": [
+        12,
+        14
+      ],
+      "gauge_mm": [
+        2.053,
+        1.628
+      ],
+      "prerequisite": "explicit_extreme_opt_in && perineum_mm >= 22",
+      "clothed_mode": "hide"
+    },
+    {
+      "id": "Outer_Labia_Ladder",
+      "tier": "extreme",
+      "surface_target": "body_hm08",
+      "y_range_m": [
+        0.805,
+        0.855
+      ],
+      "x_bilateral_m": 0.022,
+      "spacing_mm": [
+        10,
+        14
+      ],
+      "normal_offset_mm": 0.5,
+      "orientation": "crest_normal",
+      "jewelry": "heavy_ring_series",
+      "gauge_awg": [
+        12,
+        14
+      ],
+      "gauge_mm": [
+        2.053,
+        1.628
+      ],
+      "prerequisite": "explicit_extreme_opt_in",
+      "clothed_mode": "hide"
+    }
+  ],
+  "tattoo_overlay_zones": [
+    {
+      "id": "Core_Mark",
+      "region_ref": "M14_M17_Lower_Midline",
+      "center_rest_m": [
+        0.0,
+        0.915,
+        0.105
+      ],
+      "radius_mm": 24.0,
+      "projection": "uv_decal_anterior",
+      "accent_hex": "#990012"
+    },
+    {
+      "id": "Genital_Micro",
+      "region_ref": "M17_Mons_and_Perineal",
+      "center_rest_m": [
+        0.0,
+        0.868,
+        0.102
+      ],
+      "radius_mm": 14.0,
+      "projection": "uv_decal_anterior"
+    },
+    {
+      "id": "Nipple_Areola_Radial_5_15mm",
+      "region_ref": "M11_NAC_Bilateral",
+      "annulus_mm": [
+        5.0,
+        15.0
+      ],
+      "anchor_vertices_lr": [
+        8454,
+        1782
+      ],
+      "projection": "tangent_polar_decal"
+    },
+    {
+      "id": "Lower_Abdomen_Iliac_SCurve",
+      "region_ref": "M15_M16_Region_B",
+      "y_band_m": [
+        0.855,
+        0.985
+      ],
+      "x_band_m": [
+        0.055,
+        0.135
+      ],
+      "projection": "uv_scurve_ribbon"
+    },
+    {
+      "id": "Gluteal_Quadrant",
+      "region_ref": "M19_M36_Gluteal",
+      "y_band_m": [
+        0.785,
+        0.935
+      ],
+      "x_band_m": [
+        0.025,
+        0.145
+      ],
+      "projection": "uv_decal_posterior"
+    }
+  ]
+}

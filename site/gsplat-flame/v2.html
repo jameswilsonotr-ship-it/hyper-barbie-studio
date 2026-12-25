@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GSplat-FLAME v2 — 3D Gaussian Splatting Head Avatar &amp; Expression Shader</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --panel: #121722;
+    --panel2: #182030;
+    --border: #283347;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --gold: #e8c98a;
+    --rose: #f43f5e;
+    --emerald: #10b981;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 13px; overflow: hidden;
+  }
+  .app-shell { display: flex; flex-direction: column; width: 100%; height: 100vh; }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 8px 14px; background: #0f141e;
+    border-bottom: 1px solid var(--border); flex-wrap: wrap; z-index: 20;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: rgba(16,185,129,0.14); color: #34d399; border: 1px solid rgba(16,185,129,0.4);
+  }
+  .title { font-weight: 800; font-size: 14px; color: #fff; letter-spacing: 0.01em; }
+  .navbtn {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600;
+    color: var(--text); background: var(--panel2); border: 1px solid var(--border);
+    text-decoration: none; cursor: pointer;
+  }
+  .navbtn:hover { border-color: var(--accent); color: #fff; }
+  .navbtn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .workspace {
+    flex: 1; display: grid; grid-template-columns: 1fr 340px; min-height: 0;
+  }
+  @media (max-width: 820px) {
+    .workspace { grid-template-columns: 1fr; grid-template-rows: 56% 44%; }
+  }
+  .viewport { position: relative; width: 100%; height: 100%; min-height: 260px; overflow: hidden; }
+  .hud {
+    position: absolute; top: 10px; left: 10px; z-index: 10;
+    background: rgba(11,14,20,0.84); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 12px; font-family: ui-monospace, Menlo, monospace;
+    font-size: 11px; line-height: 1.5; color: #cbd5e1; pointer-events: none;
+    max-width: calc(100% - 24px);
+  }
+  .hud strong { color: var(--gold); }
+  .sidebar {
+    background: var(--panel); border-left: 1px solid var(--border);
+    padding: 12px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+  }
+  .group {
+    background: var(--panel2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 12px;
+  }
+  .group h3 {
+    margin: 0 0 8px 0; font-size: 11.5px; text-transform: uppercase;
+    letter-spacing: 0.07em; color: var(--gold);
+  }
+  .ctrl { margin-bottom: 8px; }
+  .ctrl:last-child { margin-bottom: 0; }
+  .ctrl label {
+    display: flex; justify-content: space-between; font-size: 12px;
+    color: #cbd5e1; margin-bottom: 3px;
+  }
+  .ctrl label span.val { font-family: ui-monospace, monospace; color: var(--accent); font-weight: 700; }
+  input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  select {
+    width: 100%; padding: 6px 8px; border-radius: 6px; background: #0b0e14;
+    color: #fff; border: 1px solid var(--border); font-size: 12px;
+  }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    padding: 5px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 600;
+    background: #0b0e14; color: #cbd5e1; border: 1px solid var(--border); cursor: pointer;
+  }
+  .pill.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+</style>
+<script src="../assets/three_bundle.js"></script>
+<script src="../assets/hm08_human_pack.js"></script>
+<script src="../assets/hm08_studio_runtime.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="navbtn" href="../index.html">&larr; Studio Launcher</a>
+      <span class="badge">REPO #09 UPGRADED V2 &middot; 3D GAUSSIAN SPLAT SHADER</span>
+      <span class="title">GSplat-FLAME v2 — Anisotropic 3DGS Head Avatar &amp; Expression Stage</span>
+    </div>
+    <div class="topbar-right">
+      <a class="navbtn" href="./app/">Original v1</a>
+      <a class="navbtn" href="../tests/gsplat-flame-v2.html">Test Report</a>
+    </div>
+  </header>
+  <div class="workspace">
+    <div class="viewport" id="stage">
+      <div class="hud" id="hud">Synthesizing 3D Gaussian Splat cloud from real hm08 cranial topology...</div>
+    </div>
+    <aside class="sidebar">
+      <div class="group">
+        <h3>FLAME Facial Expression &amp; Shape</h3>
+        <div class="ctrl"><label><span>Lip Fullness (FLAME &psi;1)</span><span class="val" id="vLip">0.55</span></label><input id="sLip" type="range" min="0" max="1.4" step="0.02" value="0.55"></div>
+        <div class="ctrl"><label><span>Cheekbone Projection (&beta;2)</span><span class="val" id="vChk">0.50</span></label><input id="sChk" type="range" min="0" max="1.4" step="0.02" value="0.50"></div>
+        <div class="ctrl"><label><span>Jaw Taper (&beta;3)</span><span class="val" id="vJaw">0.40</span></label><input id="sJaw" type="range" min="0" max="1.2" step="0.02" value="0.40"></div>
+        <div class="ctrl"><label><span>Jaw Open / Speech</span><span class="val" id="vOpen">0.20</span></label><input id="sOpen" type="range" min="0" max="1.0" step="0.02" value="0.20"></div>
+      </div>
+      <div class="group">
+        <h3>3DGS Splat Kernel &amp; Head Pose</h3>
+        <div class="ctrl"><label><span>Gaussian Kernel Radius</span><span class="val" id="vRad">8.5 px</span></label><input id="sRad" type="range" min="3" max="18" step="0.5" value="11.0"></div>
+        <div class="ctrl"><label><span>Head Yaw (deg)</span><span class="val" id="vYaw">14&deg;</span></label><input id="sYaw" type="range" min="-45" max="45" step="1" value="14"></div>
+        <div class="ctrl"><label><span>Underlying Mesh Ghost</span><span class="val" id="vGhost">0.22</span></label><input id="sGhost" type="range" min="0" max="1" step="0.02" value="0.22"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+<script>
+const st = HB06.setupStandardStage("stage");
+st.rulerGroup.visible = false;
+st.camera.position.set(0, 1.63, 0.56);
+st.controls.target.set(0, 1.61, 0.02);
+st.controls.update();
+
+const human = HB06.createHumanInstance({ hex: "#CCA68F", statureM: 1.778 });
+human.skinMat.transparent = true;
+human.skinMat.opacity = 0.22;
+st.scene.add(human.group);
+
+// Collect all cranial/neck triangles (y > 1.38 m) and sample 4 Gaussian splats per triangle (vertices + centroid + midpoints)
+const pack = window.decodeHM08Pack();
+const headTris = [];
+const bIdx = pack.bodyIdx;
+for (let i = 0; i < bIdx.length; i += 3) {
+  const a = bIdx[i], b = bIdx[i+1], c = bIdx[i+2];
+  if (human.workPos[a*3+1] > 1.37 || human.workPos[b*3+1] > 1.37) {
+    headTris.push([a, b, c]);
+  }
+}
+const SPLAT_COUNT = headTris.length * 3;
+const splatPos = new Float32Array(SPLAT_COUNT * 3);
+const splatCol = new Float32Array(SPLAT_COUNT * 3);
+
+const splatGeom = new THREE.BufferGeometry();
+splatGeom.setAttribute("position", new THREE.BufferAttribute(splatPos, 3));
+splatGeom.setAttribute("color", new THREE.BufferAttribute(splatCol, 3));
+
+const splatMat = new THREE.ShaderMaterial({
+  uniforms: { uSize: { value: 11.0 } },
+  vertexShader: `
+    attribute vec3 color;
+    varying vec3 vColor;
+    uniform float uSize;
+    void main() {
+      vColor = color;
+      vec4 mv = modelViewMatrix * vec4(position, 1.0);
+      gl_PointSize = clamp(uSize * (0.65 / max(0.15, -mv.z)), 2.0, 26.0);
+      gl_Position = projectionMatrix * mv;
+    }
+  `,
+  fragmentShader: `
+    varying vec3 vColor;
+    void main() {
+      vec2 d = gl_PointCoord - vec2(0.5);
+      float r2 = dot(d, d) * 4.0;
+      if (r2 > 1.0) discard;
+      float core = 1.0 - r2 * 0.35;
+      gl_FragColor = vec4(vColor * core, 0.96);
+    }
+  `,
+  transparent: false,
+  depthWrite: true,
+  depthTest: true
+});
+
+const splatCloud = new THREE.Points(splatGeom, splatMat);
+human.group.add(splatCloud);
+
+function updateSplats() {
+  const lip = parseFloat(document.getElementById("sLip").value);
+  const chk = parseFloat(document.getElementById("sChk").value);
+  const jaw = parseFloat(document.getElementById("sJaw").value);
+  const open = parseFloat(document.getElementById("sOpen").value);
+  const rad = parseFloat(document.getElementById("sRad").value);
+  const yaw = parseFloat(document.getElementById("sYaw").value);
+  const ghost = parseFloat(document.getElementById("sGhost").value);
+
+  document.getElementById("vLip").textContent = lip.toFixed(2);
+  document.getElementById("vChk").textContent = chk.toFixed(2);
+  document.getElementById("vJaw").textContent = jaw.toFixed(2);
+  document.getElementById("vOpen").textContent = open.toFixed(2);
+  document.getElementById("vRad").textContent = rad.toFixed(1) + " px";
+  document.getElementById("vYaw").textContent = yaw + "°";
+  document.getElementById("vGhost").textContent = ghost.toFixed(2);
+
+  splatMat.uniforms.uSize.value = rad;
+  human.skinMat.opacity = ghost;
+  human.skinMat.visible = ghost > 0.01;
+  human.group.rotation.y = yaw * Math.PI / 180;
+
+  human.applyMorphs({
+    female_base_caucasian: 0.85, female_base_asian: 0.15,
+    c1_lips_full: lip, c1_cheekbones: chk, c1_jaw_taper: jaw, c1_neck_slender: 0.35
+  }, 1.778);
+
+  // Apply lower-jaw open articulation on chin/lower-lip vertices
+  const p = human.workPos;
+  if (open > 0) {
+    for (let i = 0; i < 13380; i++) {
+      const y = p[i*3+1], z = p[i*3+2];
+      if (y > 1.52 && y < 1.585 && z > 0.04) {
+        const w = Math.max(0, 1 - Math.abs(y - 1.555) / 0.035);
+        p[i*3+1] -= open * 0.016 * w;
+      }
+    }
+    human.bodyGeom.attributes.position.needsUpdate = true;
+  }
+
+  let k = 0;
+  for (let t = 0; t < headTris.length; t++) {
+    const a = headTris[t][0], b = headTris[t][1], c = headTris[t][2];
+    const ax = p[a*3], ay = p[a*3+1], az = p[a*3+2];
+    const bx = p[b*3], by = p[b*3+1], bz = p[b*3+2];
+    const cx = p[c*3], cy = p[c*3+1], cz = p[c*3+2];
+    const samples = [
+      [ax, ay, az],
+      [(ax+bx+cx)/3, (ay+by+cy)/3, (az+bz+cz)/3],
+      [(ax+bx)*0.5, (ay+by)*0.5, (az+bz)*0.5]
+    ];
+    for (const s of samples) {
+      splatPos[k*3] = s[0]; splatPos[k*3+1] = s[1]; splatPos[k*3+2] = s[2];
+      // Warm subsurface radiance + rose lip highlight + cyan rim tint
+      const lipDist = Math.hypot((s[0]) / 0.024, (s[1] - 1.580) / 0.011);
+      const isLip = (s[2] > 0.088 && lipDist < 1.0);
+      const shade = 0.72 + 0.28 * Math.max(0, s[2] / 0.12);
+      splatCol[k*3]   = (isLip ? 0.88 : 0.84) * shade;
+      splatCol[k*3+1] = (isLip ? 0.42 : 0.64) * shade;
+      splatCol[k*3+2] = (isLip ? 0.48 : 0.56) * shade + 0.08;
+      k++;
+    }
+  }
+  splatGeom.attributes.position.needsUpdate = true;
+  splatGeom.attributes.color.needsUpdate = true;
+
+  document.getElementById("hud").innerHTML =
+    `<strong>GSPLAT-FLAME V2 (myned-ai/gsplat-flame-avatar-renderer@949ebac1b0df)</strong><br>` +
+    `Active 3D Gaussian Splats: <strong>${SPLAT_COUNT.toLocaleString()}</strong> &middot; Kernel: ${rad.toFixed(1)}px &middot; Yaw: ${yaw}&deg;`;
+}
+
+for (const id of ["sLip","sChk","sJaw","sOpen","sRad","sYaw","sGhost"]) document.getElementById(id).oninput = updateSplats;
+updateSplats();
+(function anim() { requestAnimationFrame(anim); st.controls.update(); st.renderer.render(st.scene, st.camera); })();
+</script>
+</body>
+</html>

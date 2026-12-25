@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetaHuman-to-GLB v2 — Instant Subsurface Skin Shader Lab &amp; UE 5.6/5.7 Launcher</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --panel: #121722;
+    --panel2: #182030;
+    --border: #283347;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --gold: #e8c98a;
+    --rose: #f43f5e;
+    --emerald: #10b981;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 13px; overflow: hidden;
+  }
+  .app-shell { display: flex; flex-direction: column; width: 100%; height: 100vh; }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 8px 14px; background: #0f141e;
+    border-bottom: 1px solid var(--border); flex-wrap: wrap; z-index: 20;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: rgba(16,185,129,0.14); color: #34d399; border: 1px solid rgba(16,185,129,0.4);
+  }
+  .title { font-weight: 800; font-size: 14px; color: #fff; letter-spacing: 0.01em; }
+  .navbtn {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600;
+    color: var(--text); background: var(--panel2); border: 1px solid var(--border);
+    text-decoration: none; cursor: pointer;
+  }
+  .navbtn:hover { border-color: var(--accent); color: #fff; }
+  .navbtn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .workspace {
+    flex: 1; display: grid; grid-template-columns: 1fr 340px; min-height: 0;
+  }
+  @media (max-width: 820px) {
+    .workspace { grid-template-columns: 1fr; grid-template-rows: 56% 44%; }
+  }
+  .viewport { position: relative; width: 100%; height: 100%; min-height: 260px; overflow: hidden; }
+  .hud {
+    position: absolute; top: 10px; left: 10px; z-index: 10;
+    background: rgba(11,14,20,0.84); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 12px; font-family: ui-monospace, Menlo, monospace;
+    font-size: 11px; line-height: 1.5; color: #cbd5e1; pointer-events: none;
+    max-width: calc(100% - 24px);
+  }
+  .hud strong { color: var(--gold); }
+  .sidebar {
+    background: var(--panel); border-left: 1px solid var(--border);
+    padding: 12px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+  }
+  .group {
+    background: var(--panel2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 12px;
+  }
+  .group h3 {
+    margin: 0 0 8px 0; font-size: 11.5px; text-transform: uppercase;
+    letter-spacing: 0.07em; color: var(--gold);
+  }
+  .ctrl { margin-bottom: 8px; }
+  .ctrl:last-child { margin-bottom: 0; }
+  .ctrl label {
+    display: flex; justify-content: space-between; font-size: 12px;
+    color: #cbd5e1; margin-bottom: 3px;
+  }
+  .ctrl label span.val { font-family: ui-monospace, monospace; color: var(--accent); font-weight: 700; }
+  input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  select {
+    width: 100%; padding: 6px 8px; border-radius: 6px; background: #0b0e14;
+    color: #fff; border: 1px solid var(--border); font-size: 12px;
+  }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    padding: 5px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 600;
+    background: #0b0e14; color: #cbd5e1; border: 1px solid var(--border); cursor: pointer;
+  }
+  .pill.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+</style>
+<script src="../assets/three_bundle.js"></script>
+<script src="../assets/hm08_human_pack.js"></script>
+<script src="../assets/hm08_studio_runtime.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="navbtn" href="../index.html">&larr; Studio Launcher</a>
+      <span class="badge">REPO #10 UPGRADED V2 &middot; INSTANT PBR SKIN SHADER</span>
+      <span class="title">MetaHuman-to-GLB v2 — Subsurface Skin &amp; Clearcoat Lab</span>
+    </div>
+    <div class="topbar-right">
+      <a class="navbtn" href="./app/index.html">Original UE Gallery</a>
+      <a class="navbtn" href="./app/5.7/characters/bo/index.html">UE 5.7 Bo (39MB)</a>
+      <a class="navbtn" href="./app/characters/ada/index.html">UE 5.6 Ada (51MB)</a>
+      <a class="navbtn" href="../tests/metahuman-to-glb-v2.html">Test Report</a>
+    </div>
+  </header>
+  <div class="workspace">
+    <div class="viewport" id="stage">
+      <div class="hud" id="hud">Calibrating MetaHuman PBR skin material...</div>
+    </div>
+    <aside class="sidebar">
+      <div class="group">
+        <h3>Coven Skin Finish Presets</h3>
+        <div class="pill-row" id="skinPills"></div>
+      </div>
+      <div class="group">
+        <h3>UE-Style PBR Subsurface Material</h3>
+        <div class="ctrl"><label><span>Micro-Roughness</span><span class="val" id="vRough">0.38</span></label><input id="sRough" type="range" min="0.08" max="0.90" step="0.02" value="0.38"></div>
+        <div class="ctrl"><label><span>Epidermal Clearcoat</span><span class="val" id="vCoat">0.28</span></label><input id="sCoat" type="range" min="0.0" max="1.0" step="0.02" value="0.28"></div>
+        <div class="ctrl"><label><span>Subsurface Dermal Sheen</span><span class="val" id="vSheen">0.45</span></label><input id="sSheen" type="range" min="0.0" max="1.0" step="0.02" value="0.45"></div>
+        <div class="ctrl"><label><span>Key Light Intensity</span><span class="val" id="vKey">0.82</span></label><input id="sKey" type="range" min="0.3" max="3.2" step="0.05" value="0.82"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+<script>
+const st = HB06.setupStandardStage("stage");
+st.camera.position.set(0.25, 1.38, 1.25);
+st.controls.target.set(0, 1.32, 0);
+st.controls.update();
+
+const human = HB06.createHumanInstance({ hex: "#CCA68F", statureM: 1.778, weights: HB06.COVEN_ROSTER[1].weights });
+st.scene.add(human.group);
+
+const sp = document.getElementById("skinPills");
+for (const c of HB06.COVEN_ROSTER) {
+  const b = document.createElement("button");
+  b.className = "pill" + (c.id === "OG01" ? " active" : "");
+  b.textContent = `${c.name} (${c.hex})`;
+  b.onclick = () => {
+    for (const el of sp.querySelectorAll(".pill")) el.classList.toggle("active", el === b);
+    human.skinMat.color.set(c.hex);
+    document.getElementById("sRough").value = c.roughness;
+    document.getElementById("sCoat").value = c.clearcoat;
+    human.applyMorphs(c.weights, c.heightIn * 0.0254);
+    syncShader();
+  };
+  sp.appendChild(b);
+}
+
+function syncShader() {
+  const r = parseFloat(document.getElementById("sRough").value);
+  const c = parseFloat(document.getElementById("sCoat").value);
+  const s = parseFloat(document.getElementById("sSheen").value);
+  const k = parseFloat(document.getElementById("sKey").value);
+  document.getElementById("vRough").textContent = r.toFixed(2);
+  document.getElementById("vCoat").textContent = c.toFixed(2);
+  document.getElementById("vSheen").textContent = s.toFixed(2);
+  document.getElementById("vKey").textContent = k.toFixed(2);
+  human.skinMat.roughness = r;
+  human.skinMat.clearcoat = c;
+  human.skinMat.clearcoatRoughness = Math.max(0.05, 1.0 - s);
+  st.keyLight.intensity = k;
+  document.getElementById("hud").innerHTML =
+    `<strong>METAHUMAN-TO-GLB V2 (smorchj/metahuman-to-glb@b08e91a9412c)</strong><br>` +
+    `Zero-Wait Local PBR Skin Stage &middot; Roughness=${r.toFixed(2)} &middot; Clearcoat=${c.toFixed(2)} &middot; Sheen=${s.toFixed(2)}<br>` +
+    `Use top-right buttons to stream full 39–76 MiB UE 5.6/5.7 MetaHumans (Bo / Ada)`;
+}
+for (const id of ["sRough","sCoat","sSheen","sKey"]) document.getElementById(id).oninput = syncShader;
+syncShader();
+(function anim() { requestAnimationFrame(anim); st.controls.update(); st.renderer.render(st.scene, st.camera); })();
+</script>
+</body>
+</html>

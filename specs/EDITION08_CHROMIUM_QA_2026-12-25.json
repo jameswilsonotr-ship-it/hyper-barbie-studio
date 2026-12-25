@@ -1,0 +1,41 @@
+{
+  "edition": "08",
+  "pages": [
+    {
+      "route": "/wave-5/index.html",
+      "nBtns": 21,
+      "nSliders": 36,
+      "angelaLocked": true,
+      "gellicaUnlockedBadge": true,
+      "gellicaSlidersUnlocked": true,
+      "sculptedMmText": "Stature\n1680 mm\nInseam\n735.9 mm\nBust Girth\n999.6 mm\nUnderbust\n669.6 mm\nWaist Girth\n646 mm\nHip / Glute\n1137.1 mm\nWaist/Hip\n0.568\nShoulder W\n376.7 mm\nBust Proj\n68.5 mm\nMons (M17)\n9 mm\nCleft (M36)\n23.2 mm\nIMF R (M37)\n6 mm",
+      "hud": "14C Gellica (Unlocked Angela Clone) \u2022 1680.0 mm \u2022 WHR 0.568 \u2022 Pose: CONTRAPPOSTO_EDITORIAL\nMesh: 13,524 verts (13,524 active) \u2022 Rigs: 53 / 55 VRM / 163 Pivot-Locked \u2022 Status: UNLOCKED_CLONE_OF_14A",
+      "subpageHref": "../sisters/14c-gellica/index.html",
+      "openPoseRoundtripKind": "openpose_json",
+      "exceptions": 0
+    },
+    {
+      "route": "/sisters/index.html",
+      "cards": 21,
+      "exceptions": 0
+    },
+    {
+      "route": "/sisters/14c-gellica/index.html",
+      "versionsCount": 2,
+      "hud": "14C Gellica (Unlocked Angela Clone) \u2022 1625.6 mm \u2022 Variant: V3_Extreme_Hyper\nPose: RUNWAY_STRIDE \u2022 Garment: G3_XPBD \u2022 Video Track: STATIC_HERO_36MM",
+      "exceptions": 0
+    },
+    {
+      "route": "/sisters/14a-angela/index.html",
+      "exceptions": 0
+    },
+    {
+      "route": "/sisters/01-bunny/index.html",
+      "exceptions": 0
+    },
+    {
+      "route": "/index.html",
+      "exceptions": 0
+    }
+  ]
+}

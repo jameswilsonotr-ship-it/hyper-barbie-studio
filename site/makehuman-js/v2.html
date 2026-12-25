@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MakeHuman-JS v2 — Real hm08 Mesh + EthnicSkinBlender &amp; Macro Factors</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --panel: #121722;
+    --panel2: #182030;
+    --border: #283347;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --gold: #e8c98a;
+    --rose: #f43f5e;
+    --emerald: #10b981;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 13px; overflow: hidden;
+  }
+  .app-shell { display: flex; flex-direction: column; width: 100%; height: 100vh; }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 8px 14px; background: #0f141e;
+    border-bottom: 1px solid var(--border); flex-wrap: wrap; z-index: 20;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: rgba(16,185,129,0.14); color: #34d399; border: 1px solid rgba(16,185,129,0.4);
+  }
+  .title { font-weight: 800; font-size: 14px; color: #fff; letter-spacing: 0.01em; }
+  .navbtn {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600;
+    color: var(--text); background: var(--panel2); border: 1px solid var(--border);
+    text-decoration: none; cursor: pointer;
+  }
+  .navbtn:hover { border-color: var(--accent); color: #fff; }
+  .navbtn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .workspace {
+    flex: 1; display: grid; grid-template-columns: 1fr 340px; min-height: 0;
+  }
+  @media (max-width: 820px) {
+    .workspace { grid-template-columns: 1fr; grid-template-rows: 56% 44%; }
+  }
+  .viewport { position: relative; width: 100%; height: 100%; min-height: 260px; overflow: hidden; }
+  .hud {
+    position: absolute; top: 10px; left: 10px; z-index: 10;
+    background: rgba(11,14,20,0.84); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 12px; font-family: ui-monospace, Menlo, monospace;
+    font-size: 11px; line-height: 1.5; color: #cbd5e1; pointer-events: none;
+    max-width: calc(100% - 24px);
+  }
+  .hud strong { color: var(--gold); }
+  .sidebar {
+    background: var(--panel); border-left: 1px solid var(--border);
+    padding: 12px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+  }
+  .group {
+    background: var(--panel2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 12px;
+  }
+  .group h3 {
+    margin: 0 0 8px 0; font-size: 11.5px; text-transform: uppercase;
+    letter-spacing: 0.07em; color: var(--gold);
+  }
+  .ctrl { margin-bottom: 8px; }
+  .ctrl:last-child { margin-bottom: 0; }
+  .ctrl label {
+    display: flex; justify-content: space-between; font-size: 12px;
+    color: #cbd5e1; margin-bottom: 3px;
+  }
+  .ctrl label span.val { font-family: ui-monospace, monospace; color: var(--accent); font-weight: 700; }
+  input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  select {
+    width: 100%; padding: 6px 8px; border-radius: 6px; background: #0b0e14;
+    color: #fff; border: 1px solid var(--border); font-size: 12px;
+  }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    padding: 5px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 600;
+    background: #0b0e14; color: #cbd5e1; border: 1px solid var(--border); cursor: pointer;
+  }
+  .pill.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+</style>
+<script src="../assets/three_bundle.js"></script>
+<script src="../assets/hm08_human_pack.js"></script>
+<script src="../assets/hm08_studio_runtime.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="navbtn" href="../index.html">&larr; Studio Launcher</a>
+      <span class="badge">REPO #04 UPGRADED V2 &middot; REAL HM08 DATA</span>
+      <span class="title">MakeHuman-JS v2 (Human + Targets + EthnicSkinBlender on Real hm08)</span>
+    </div>
+    <div class="topbar-right">
+      <a class="navbtn" href="./app.html">Original v1</a>
+      <a class="navbtn" href="../tests/makehuman-js-v2.html">Test Report</a>
+    </div>
+  </header>
+  <div class="workspace">
+    <div class="viewport" id="stage">
+      <div class="hud" id="hud">Loading MakeHuman-JS v2 real hm08 morph targets...</div>
+    </div>
+    <aside class="sidebar">
+      <div class="group">
+        <h3>EthnicSkinBlender (3-Pole Phenotype &amp; Melanin)</h3>
+        <div class="ctrl"><label><span>African Weight</span><span class="val" id="vAf">0.20</span></label><input id="sAf" type="range" min="0" max="1" step="0.01" value="0.20"></div>
+        <div class="ctrl"><label><span>Asian Weight</span><span class="val" id="vAs">0.20</span></label><input id="sAs" type="range" min="0" max="1" step="0.01" value="0.20"></div>
+        <div class="ctrl"><label><span>Caucasian Weight</span><span class="val" id="vCa">0.60</span></label><input id="sCa" type="range" min="0" max="1" step="0.01" value="0.60"></div>
+      </div>
+      <div class="group">
+        <h3>HumanModifier Macro Factors</h3>
+        <div class="ctrl"><label><span>Muscle Factor</span><span class="val" id="vMu">0.45</span></label><input id="sMu" type="range" min="0" max="1" step="0.01" value="0.45"></div>
+        <div class="ctrl"><label><span>Weight Factor</span><span class="val" id="vWe">0.45</span></label><input id="sWe" type="range" min="0" max="1" step="0.01" value="0.45"></div>
+        <div class="ctrl"><label><span>Height Factor</span><span class="val" id="vHe">0.62</span></label><input id="sHe" type="range" min="0" max="1" step="0.01" value="0.62"></div>
+        <div class="ctrl"><label><span>Bust Cup Factor</span><span class="val" id="vBu">0.68</span></label><input id="sBu" type="range" min="0" max="1.2" step="0.02" value="0.68"></div>
+        <div class="ctrl"><label><span>Hip / Glute Factor</span><span class="val" id="vHi">0.64</span></label><input id="sHi" type="range" min="0" max="1.2" step="0.02" value="0.64"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+<script>
+const st = HB06.setupStandardStage("stage");
+const human = HB06.createHumanInstance();
+st.scene.add(human.group);
+
+const cAf = new THREE.Color("#4B2C20");
+const cAs = new THREE.Color("#DDA885");
+const cCa = new THREE.Color("#F3D2C1");
+
+function updateMH() {
+  let af = parseFloat(document.getElementById("sAf").value);
+  let as = parseFloat(document.getElementById("sAs").value);
+  let ca = parseFloat(document.getElementById("sCa").value);
+  const sum = Math.max(0.01, af + as + ca);
+  const naf = af / sum, nas = as / sum, nca = ca / sum;
+
+  const mu = parseFloat(document.getElementById("sMu").value);
+  const we = parseFloat(document.getElementById("sWe").value);
+  const he = parseFloat(document.getElementById("sHe").value);
+  const bu = parseFloat(document.getElementById("sBu").value);
+  const hi = parseFloat(document.getElementById("sHi").value);
+
+  document.getElementById("vAf").textContent = naf.toFixed(2);
+  document.getElementById("vAs").textContent = nas.toFixed(2);
+  document.getElementById("vCa").textContent = nca.toFixed(2);
+  document.getElementById("vMu").textContent = mu.toFixed(2);
+  document.getElementById("vWe").textContent = we.toFixed(2);
+  document.getElementById("vHe").textContent = he.toFixed(2);
+  document.getElementById("vBu").textContent = bu.toFixed(2);
+  document.getElementById("vHi").textContent = hi.toFixed(2);
+
+  const skin = new THREE.Color(0, 0, 0);
+  skin.r = cAf.r * naf + cAs.r * nas + cCa.r * nca;
+  skin.g = cAf.g * naf + cAs.g * nas + cCa.g * nca;
+  skin.b = cAf.b * naf + cAs.b * nas + cCa.b * nca;
+  human.skinMat.color.copy(skin);
+
+  const stature = 1.54 + he * 0.36;
+  const w = {
+    female_base_african: naf,
+    female_base_asian: nas,
+    female_base_caucasian: nca,
+    clinical_proportions_ideal: 0.45,
+    clinical_muscle_max: Math.max(0, (mu - 0.5) * 2),
+    clinical_muscle_min: Math.max(0, (0.5 - mu) * 2),
+    clinical_weight_max: Math.max(0, (we - 0.5) * 2),
+    clinical_weight_min: Math.max(0, (0.5 - we) * 2),
+    c3_breast_maxcup: bu,
+    c5_hips_flare: hi * 0.75,
+    c6_glute_volume_up: hi * 0.85,
+    c4_waist_cinch: 0.45
+  };
+  human.applyMorphs(w, stature);
+  const hex = "#" + skin.getHexString().toUpperCase();
+  document.getElementById("hud").innerHTML =
+    `<strong>MAKEHUMAN-JS V2 (makehuman-js@26e99dceb402)</strong> &middot; Real hm08 Mesh<br>` +
+    `EthnicSkinBlender: Af=${naf.toFixed(2)} As=${nas.toFixed(2)} Ca=${nca.toFixed(2)} &rarr; <strong>${hex}</strong><br>` +
+    `Stature: <strong>${stature.toFixed(3)} m</strong> &middot; Muscle: ${mu.toFixed(2)} &middot; Weight: ${we.toFixed(2)}`;
+}
+for (const id of ["sAf","sAs","sCa","sMu","sWe","sHe","sBu","sHi"]) document.getElementById(id).oninput = updateMH;
+updateMH();
+(function anim() { requestAnimationFrame(anim); st.controls.update(); st.renderer.render(st.scene, st.camera); })();
+</script>
+</body>
+</html>

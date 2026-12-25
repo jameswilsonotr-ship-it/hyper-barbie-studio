@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[REPO-01] Browser Test Report — Humanoit Studio — Full Web Character, Hair &amp; Garment Editor</title>
+<style>
+  :root {
+    --bg: #0b0e14; --card: #121824; --card2: #182132; --border: #28354a;
+    --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --gold: #e8c98a; --emerald: #34d399;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 22px 16px 48px; background: var(--bg); color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .header-bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 18px;
+  }
+  h1 { margin: 0; font-size: 24px; font-weight: 800; color: #fff; }
+  .sub { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px;
+    border-radius: 7px; font-size: 12.5px; font-weight: 700; text-decoration: none !important;
+    border: 1px solid var(--border); background: var(--card2); color: var(--text); cursor: pointer;
+  }
+  .btn:hover { border-color: var(--accent); color: #fff; }
+  .btn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .tag-chip {
+    display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: rgba(56,189,248,0.12); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.32);
+    margin: 2px 4px 2px 0; text-decoration: none !important;
+  }
+  .pass-chip {
+    display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: rgba(16,185,129,0.15); color: var(--emerald); border: 1px solid rgba(16,185,129,0.4);
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 15px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  }
+  .card h3 { margin: 6px 0 4px; font-size: 15.5px; color: #fff; line-height: 1.32; }
+  .card p { margin: 0; font-size: 12.5px; color: #cbd5e1; }
+  .meta { font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: var(--gold); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap" style="max-width:860px;">
+  <div class="header-bar">
+    <div>
+      <div class="meta">REPO-01 &middot; ZERO-IFRAME BROWSER TEST POST &middot; 2026-12-24</div>
+      <h1>Humanoit Studio — Full Web Character, Hair &amp; Garment Editor</h1>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn" href="../index.html">&larr; Studio Launcher</a>
+      <a class="btn" href="../tags/index.html">All Tags</a>
+    </div>
+  </div>
+
+  <div class="card" style="gap:16px;">
+    <div>
+      <span class="pass-chip">BROWSER VERIFIED: PASS (0 JS Errors)</span>
+      <div style="margin-top:10px;"><a class="tag-chip" href="../tags/edition-06-test/index.html">#edition-06-test</a><a class="tag-chip" href="../tags/pinned-15/index.html">#pinned-15</a><a class="tag-chip" href="../tags/wave-1/index.html">#wave-1</a><a class="tag-chip" href="../tags/upstream-glb/index.html">#upstream-glb</a></div>
+    </div>
+
+    <div class="btn-row">
+      <a class="btn primary" href="/humanoit/app/">Launch Live 3D App (/humanoit/app/) &nearr;</a>
+      
+      <a class="btn" href="https://github.com/azakhary/humanoit" target="_blank">Upstream GitHub (azakhary/humanoit@933db0b9be73) &nearr;</a>
+    </div>
+
+    <div style="background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;">
+      <div class="meta" style="margin-bottom:6px;">BROWSER VERIFICATION VERDICT</div>
+      <p style="font-size:13.5px;color:#f1f5f9;">PASSED UPSTREAM BUILD — Full 4,968-module Vite 7 3D studio with real skinned PBR human GLB, Web Worker garment fitting, and WASM hair groom.</p>
+    </div>
+
+    <table style="width:100%;border-collapse:collapse;font-size:12.5px;">
+      <tr><td style="padding:7px 0;border-bottom:1px solid var(--border);color:var(--muted);">Direct Production URL</td><td style="padding:7px 0;border-bottom:1px solid var(--border);"><a href="https://hyper-barbies.pages.dev/humanoit/app/">https://hyper-barbies.pages.dev/humanoit/app/</a></td></tr>
+      <tr><td style="padding:7px 0;border-bottom:1px solid var(--border);color:var(--muted);">Preserved Original Route</td><td style="padding:7px 0;border-bottom:1px solid var(--border);">Original route is primary (kept as-is)</td></tr>
+      <tr><td style="padding:7px 0;border-bottom:1px solid var(--border);color:var(--muted);">Test Harness</td><td style="padding:7px 0;border-bottom:1px solid var(--border);">Cloudflare Edge HTTP 200 + Upstream Compiled Bundle Audit</td></tr>
+      <tr><td style="padding:7px 0;border-bottom:1px solid var(--border);color:var(--muted);">Severe JS Console Errors</td><td style="padding:7px 0;border-bottom:1px solid var(--border);color:var(--emerald);font-weight:700;">0</td></tr>
+      <tr><td style="padding:7px 0;color:var(--muted);">Rendered WebGL Lit Pixels</td><td style="padding:7px 0;">Upstream GLB Verified</td></tr>
+    </table>
+  </div>
+</div>
+</body>
+</html>

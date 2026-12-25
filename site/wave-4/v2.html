@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wave 4 4-Quadrant Orthographic CAD &amp; Turnaround Studio v2 — Real hm08 Mesh</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --panel: #121722;
+    --panel2: #182030;
+    --border: #283347;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --gold: #e8c98a;
+    --rose: #f43f5e;
+    --emerald: #10b981;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 13px; overflow: hidden;
+  }
+  .app-shell { display: flex; flex-direction: column; width: 100%; height: 100vh; }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 8px 14px; background: #0f141e;
+    border-bottom: 1px solid var(--border); flex-wrap: wrap; z-index: 20;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: rgba(16,185,129,0.14); color: #34d399; border: 1px solid rgba(16,185,129,0.4);
+  }
+  .title { font-weight: 800; font-size: 14px; color: #fff; letter-spacing: 0.01em; }
+  .navbtn {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600;
+    color: var(--text); background: var(--panel2); border: 1px solid var(--border);
+    text-decoration: none; cursor: pointer;
+  }
+  .navbtn:hover { border-color: var(--accent); color: #fff; }
+  .navbtn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .workspace {
+    flex: 1; display: grid; grid-template-columns: 1fr 340px; min-height: 0;
+  }
+  @media (max-width: 820px) {
+    .workspace { grid-template-columns: 1fr; grid-template-rows: 56% 44%; }
+  }
+  .viewport { position: relative; width: 100%; height: 100%; min-height: 260px; overflow: hidden; }
+  .hud {
+    position: absolute; top: 10px; left: 10px; z-index: 10;
+    background: rgba(11,14,20,0.84); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 12px; font-family: ui-monospace, Menlo, monospace;
+    font-size: 11px; line-height: 1.5; color: #cbd5e1; pointer-events: none;
+    max-width: calc(100% - 24px);
+  }
+  .hud strong { color: var(--gold); }
+  .sidebar {
+    background: var(--panel); border-left: 1px solid var(--border);
+    padding: 12px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+  }
+  .group {
+    background: var(--panel2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 12px;
+  }
+  .group h3 {
+    margin: 0 0 8px 0; font-size: 11.5px; text-transform: uppercase;
+    letter-spacing: 0.07em; color: var(--gold);
+  }
+  .ctrl { margin-bottom: 8px; }
+  .ctrl:last-child { margin-bottom: 0; }
+  .ctrl label {
+    display: flex; justify-content: space-between; font-size: 12px;
+    color: #cbd5e1; margin-bottom: 3px;
+  }
+  .ctrl label span.val { font-family: ui-monospace, monospace; color: var(--accent); font-weight: 700; }
+  input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  select {
+    width: 100%; padding: 6px 8px; border-radius: 6px; background: #0b0e14;
+    color: #fff; border: 1px solid var(--border); font-size: 12px;
+  }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    padding: 5px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 600;
+    background: #0b0e14; color: #cbd5e1; border: 1px solid var(--border); cursor: pointer;
+  }
+  .pill.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+
+  .quad-labels {
+    position: absolute; inset: 0; pointer-events: none; z-index: 8;
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+  }
+  .qbox {
+    border: 1px solid rgba(56,189,248,0.22); padding: 8px 10px;
+    font-family: ui-monospace, monospace; font-size: 11px; color: #e8c98a;
+  }
+</style>
+<script src="../assets/three_bundle.js"></script>
+<script src="../assets/hm08_human_pack.js"></script>
+<script src="../assets/hm08_studio_runtime.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="navbtn" href="../index.html">&larr; Studio Launcher</a>
+      <span class="badge">UPGRADED V2 &middot; 4-QUADRANT ORTHO CAD ON REAL HM08</span>
+      <span class="title">Wave 4 4-Way CAD Turnaround &amp; Plate Exporter v2</span>
+    </div>
+    <div class="topbar-right">
+      <a class="navbtn" href="./app.html">Original v1 (Primitive)</a>
+      <button class="navbtn primary" id="btnSnap">Save 4-Quadrant PNG Plate</button>
+      <a class="navbtn" href="../tests/wave-4-v2.html">Test Report</a>
+    </div>
+  </header>
+  <div class="workspace">
+    <div class="viewport" id="stage">
+      <div class="quad-labels">
+        <div class="qbox">Q1 &middot; FRONT ORTHO (0&deg;)</div>
+        <div class="qbox">Q2 &middot; RIGHT PROFILE ORTHO (90&deg;)</div>
+        <div class="qbox">Q3 &middot; BACK DORSAL ORTHO (180&deg;)</div>
+        <div class="qbox">Q4 &middot; INTERACTIVE 3/4 PERSPECTIVE (DRAG TO ORBIT)</div>
+      </div>
+    </div>
+    <aside class="sidebar">
+      <div class="group">
+        <h3>Character Profile</h3>
+        <select id="selChar"></select>
+      </div>
+      <div class="group">
+        <h3>Ortho Framing &amp; Overlay</h3>
+        <div class="ctrl">
+          <label><span>Orthographic Zoom</span><span class="val" id="vZoom">1.05x</span></label>
+          <input id="sZoom" type="range" min="0.7" max="2.4" step="0.05" value="1.05">
+        </div>
+        <div class="pill-row">
+          <button class="pill" id="btnWire">Wireframe: OFF</button>
+          <button class="pill" id="btnRig">163/53 Rig: OFF</button>
+        </div>
+      </div>
+      <div class="group">
+        <h3>Plate Telemetry</h3>
+        <div id="info" style="font-family:ui-monospace,monospace;font-size:11.5px;line-height:1.6;color:#cbd5e1;"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+<script>
+const container = document.getElementById("stage");
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b0e14);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(container.clientWidth || 900, container.clientHeight || 640);
+renderer.setScissorTest(true);
+container.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xf8fafc, 0x1e293b, 0.46));
+const kl = new THREE.DirectionalLight(0xfff5eb, 0.78); kl.position.set(2, 2.6, 2.5); scene.add(kl);
+const bl = new THREE.DirectionalLight(0x38bdf8, 0.48); bl.position.set(-1.5, 2.0, -2.5); scene.add(bl);
+scene.add(new THREE.GridHelper(2.4, 12, 0x334155, 0x1e293b));
+
+const human = HB06.createHumanInstance();
+scene.add(human.group);
+
+const camFront = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 20);
+const camSide  = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 20);
+const camBack  = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 20);
+const camPersp = new THREE.PerspectiveCamera(36, 1, 0.05, 30);
+camPersp.position.set(1.25, 1.15, 2.25);
+
+const controls = new THREE.OrbitControls(camPersp, renderer.domElement);
+controls.target.set(0, 0.94, 0);
+controls.enableDamping = true;
+
+const sel = document.getElementById("selChar");
+for (const c of HB06.COVEN_ROSTER) {
+  const o = document.createElement("option");
+  o.value = c.id; o.textContent = `${c.name} — ${c.heightLabel} (${c.hex})`;
+  sel.appendChild(o);
+}
+
+function loadChar(id) {
+  const c = HB06.COVEN_ROSTER.find(x => x.id === id) || HB06.COVEN_ROSTER[0];
+  human.skinMat.color.set(c.hex);
+  human.skinMat.roughness = c.roughness;
+  human.skinMat.clearcoat = c.clearcoat;
+  const hM = c.heightIn * 0.0254;
+  human.applyMorphs(c.weights, hM);
+  document.getElementById("info").innerHTML =
+    `Model: <strong>${c.name} (${c.id})</strong><br>` +
+    `Height: <strong>${hM.toFixed(3)} m (${c.heightLabel})</strong><br>` +
+    `Mesh: MPFB2 hm08 (13,524 verts, 27,036 tris)<br>` +
+    `Views: 0&deg; Front / 90&deg; Profile / 180&deg; Back / 3/4 Orbit`;
+}
+sel.onchange = (e) => loadChar(e.target.value);
+loadChar("IND01");
+
+let wire = false, rig = false;
+document.getElementById("btnWire").onclick = (e) => {
+  wire = !wire; human.wireMat.visible = wire;
+  e.target.classList.toggle("active", wire);
+  e.target.textContent = "Wireframe: " + (wire ? "ON" : "OFF");
+};
+document.getElementById("btnRig").onclick = (e) => {
+  rig = !rig; human.setRigMode(rig ? "both" : "off");
+  e.target.classList.toggle("active", rig);
+  e.target.textContent = "163/53 Rig: " + (rig ? "ON" : "OFF");
+};
+document.getElementById("sZoom").oninput = (e) => document.getElementById("vZoom").textContent = parseFloat(e.target.value).toFixed(2) + "x";
+
+function render4Way() {
+  const W = container.clientWidth || 900, H = container.clientHeight || 640;
+  if (renderer.domElement.width !== Math.floor(W * renderer.getPixelRatio()) || renderer.domElement.height !== Math.floor(H * renderer.getPixelRatio())) {
+    renderer.setSize(W, H);
+  }
+  const hw = Math.floor(W / 2), hh = Math.floor(H / 2);
+  const aspect = hw / Math.max(1, hh);
+  const zoom = parseFloat(document.getElementById("sZoom").value);
+  const halfH = 1.05 / zoom, halfW = halfH * aspect;
+
+  for (const c of [camFront, camSide, camBack]) {
+    c.left = -halfW; c.right = halfW; c.top = halfH; c.bottom = -halfH;
+    c.updateProjectionMatrix();
+  }
+  camFront.position.set(0, 0.95, 4); camFront.lookAt(0, 0.95, 0);
+  camSide.position.set(4, 0.95, 0);  camSide.lookAt(0, 0.95, 0);
+  camBack.position.set(0, 0.95, -4); camBack.lookAt(0, 0.95, 0);
+  camPersp.aspect = aspect; camPersp.updateProjectionMatrix();
+
+  // Top-Left: Front (WebGL y=hh)
+  renderer.setViewport(0, hh, hw, H - hh); renderer.setScissor(0, hh, hw, H - hh);
+  renderer.render(scene, camFront);
+  // Top-Right: Side
+  renderer.setViewport(hw, hh, W - hw, H - hh); renderer.setScissor(hw, hh, W - hw, H - hh);
+  renderer.render(scene, camSide);
+  // Bottom-Left: Back
+  renderer.setViewport(0, 0, hw, hh); renderer.setScissor(0, 0, hw, hh);
+  renderer.render(scene, camBack);
+  // Bottom-Right: Perspective
+  renderer.setViewport(hw, 0, W - hw, hh); renderer.setScissor(hw, 0, W - hw, hh);
+  renderer.render(scene, camPersp);
+}
+
+document.getElementById("btnSnap").onclick = () => {
+  render4Way();
+  const a = document.createElement("a");
+  a.href = renderer.domElement.toDataURL("image/png");
+  a.download = sel.value + "_4quadrant_cad_v2.png";
+  a.click();
+};
+
+(function anim() {
+  requestAnimationFrame(anim);
+  controls.update();
+  render4Way();
+})();
+</script>
+</body>
+</html>

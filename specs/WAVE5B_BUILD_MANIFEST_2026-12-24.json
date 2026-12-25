@@ -1,0 +1,29 @@
+{
+  "wave": "5B",
+  "timestamp_et": "2026-12-24T23:55:00-05:00",
+  "glb_53bone": {
+    "filename": "mpfb2_hm08_36morph_53bone.glb",
+    "bytes": 1652636,
+    "bones": 53,
+    "morphs": 36,
+    "sha256": "b848ca0d5c4f892162349901960c9d28776722f8e11ec35582fa677142df55b2"
+  },
+  "glb_55bone_vrm": {
+    "filename": "mpfb2_hm08_36morph_55bone_vrm.glb",
+    "bytes": 1653712,
+    "bones": 55,
+    "morphs": 36,
+    "sha256": "91650a87bbc3804dd24a41ec7e4ddca3c73ced576dbffbb91922cd1419731591"
+  },
+  "glb_intimate_overlay": {
+    "filename": "hm08_intimate_overlay_def_m35.glb",
+    "bytes": 242360,
+    "bones": 55,
+    "morphs": 24,
+    "sha256": "369878737c74b019998b9c6d6962bc06fe00494296cfc3867188a7402de70305"
+  },
+  "joint_anchors_bytes": 63889,
+  "landmarks_bytes": 8182,
+  "presets_20_profiles_bytes": 92607,
+  "redline_md_bytes": 12137
+}

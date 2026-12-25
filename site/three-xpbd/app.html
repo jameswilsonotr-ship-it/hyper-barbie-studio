@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THREE-XPBD Live Cloth &amp; Garment Collision Solver on Real hm08 Body</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --panel: #121722;
+    --panel2: #182030;
+    --border: #283347;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --gold: #e8c98a;
+    --rose: #f43f5e;
+    --emerald: #10b981;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 13px; overflow: hidden;
+  }
+  .app-shell { display: flex; flex-direction: column; width: 100%; height: 100vh; }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 8px 14px; background: #0f141e;
+    border-bottom: 1px solid var(--border); flex-wrap: wrap; z-index: 20;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: rgba(16,185,129,0.14); color: #34d399; border: 1px solid rgba(16,185,129,0.4);
+  }
+  .title { font-weight: 800; font-size: 14px; color: #fff; letter-spacing: 0.01em; }
+  .navbtn {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600;
+    color: var(--text); background: var(--panel2); border: 1px solid var(--border);
+    text-decoration: none; cursor: pointer;
+  }
+  .navbtn:hover { border-color: var(--accent); color: #fff; }
+  .navbtn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .workspace {
+    flex: 1; display: grid; grid-template-columns: 1fr 340px; min-height: 0;
+  }
+  @media (max-width: 820px) {
+    .workspace { grid-template-columns: 1fr; grid-template-rows: 56% 44%; }
+  }
+  .viewport { position: relative; width: 100%; height: 100%; min-height: 260px; overflow: hidden; }
+  .hud {
+    position: absolute; top: 10px; left: 10px; z-index: 10;
+    background: rgba(11,14,20,0.84); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 12px; font-family: ui-monospace, Menlo, monospace;
+    font-size: 11px; line-height: 1.5; color: #cbd5e1; pointer-events: none;
+    max-width: calc(100% - 24px);
+  }
+  .hud strong { color: var(--gold); }
+  .sidebar {
+    background: var(--panel); border-left: 1px solid var(--border);
+    padding: 12px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+  }
+  .group {
+    background: var(--panel2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 12px;
+  }
+  .group h3 {
+    margin: 0 0 8px 0; font-size: 11.5px; text-transform: uppercase;
+    letter-spacing: 0.07em; color: var(--gold);
+  }
+  .ctrl { margin-bottom: 8px; }
+  .ctrl:last-child { margin-bottom: 0; }
+  .ctrl label {
+    display: flex; justify-content: space-between; font-size: 12px;
+    color: #cbd5e1; margin-bottom: 3px;
+  }
+  .ctrl label span.val { font-family: ui-monospace, monospace; color: var(--accent); font-weight: 700; }
+  input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  select {
+    width: 100%; padding: 6px 8px; border-radius: 6px; background: #0b0e14;
+    color: #fff; border: 1px solid var(--border); font-size: 12px;
+  }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    padding: 5px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 600;
+    background: #0b0e14; color: #cbd5e1; border: 1px solid var(--border); cursor: pointer;
+  }
+  .pill.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+</style>
+<script src="../assets/three_bundle.js"></script>
+<script src="../assets/hm08_human_pack.js"></script>
+<script src="../assets/hm08_studio_runtime.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="navbtn" href="../index.html">&larr; Studio Launcher</a>
+      <span class="badge">REPO #15 &middot; THREE-XPBD MIT LIVE SOLVER</span>
+      <span class="title">THREE-XPBD Garment Drape &amp; Strain Heatmap on Real hm08 Mesh</span>
+    </div>
+    <div class="topbar-right">
+      <a class="navbtn" href="./upstream/bodyChainPBD.html">Upstream BodyChain Demo</a>
+      <a class="navbtn" href="./upstream/pendulum.html">Upstream Pendulum Demo</a>
+      <a class="navbtn" href="../tests/three-xpbd.html">Test Report</a>
+    </div>
+  </header>
+  <div class="workspace">
+    <div class="viewport" id="stage">
+      <div class="hud" id="hud">Initializing XPBD cloth particles &amp; body SDF slices...</div>
+    </div>
+    <aside class="sidebar">
+      <div class="group">
+        <h3>Body Collider Preset</h3>
+        <select id="selChar">
+          <option value="OG01_CLOTHED">Olivia 5'10" — Clothed Target (A1-A2 / B1-B2)</option>
+          <option value="OG01_NAKED">Olivia 5'10" — Naked Hyper Baseline (A4 / B4)</option>
+          <option value="IND01">Bunny 6'1" — Canonical A4 / B4</option>
+          <option value="OG05">Crystal 5'9" — High-Projection Curve</option>
+        </select>
+      </div>
+      <div class="group">
+        <h3>XPBD Garment Architecture</h3>
+        <div class="pill-row" id="garmPills">
+          <button class="pill active" data-g="g2_knit">G2 Stretch Knit Dress</button>
+          <button class="pill" data-g="g3_corset">G3 Structured IMF Corset</button>
+          <button class="pill" data-g="drape_tunic">Flowing Silk Tunic</button>
+        </div>
+        <div class="ctrl" style="margin-top:10px;">
+          <label><span>Stretch Compliance (&alpha;)</span><span class="val" id="vComp">0.002</span></label>
+          <input id="sComp" type="range" min="0.0" max="0.025" step="0.001" value="0.002">
+        </div>
+        <div class="ctrl">
+          <label><span>Ease / Fit Tightness</span><span class="val" id="vTight">0.94</span></label>
+          <input id="sTight" type="range" min="0.82" max="1.15" step="0.01" value="0.94">
+        </div>
+        <div class="ctrl">
+          <label><span>Air / Breeze Force</span><span class="val" id="vWind">0.35</span></label>
+          <input id="sWind" type="range" min="0.0" max="2.5" step="0.05" value="0.35">
+        </div>
+      </div>
+      <div class="group">
+        <h3>Display &amp; Reset</h3>
+        <div class="pill-row">
+          <button class="pill active" id="btnHeat">Strain Heatmap: ON</button>
+          <button class="pill" id="btnReset">Re-Drape Cloth</button>
+        </div>
+        <p style="margin:10px 0 0;font-size:11.5px;color:#94a3b8;line-height:1.45;">
+          <strong>Heatmap Legend:</strong> Blue = Loose Drape (&lt;1% strain), Emerald = Tailored Fit (2–6%), Amber/Crimson = Elastane Bridge / Compression Peak (&gt;10%).
+        </p>
+      </div>
+    </aside>
+  </div>
+</div>
+<script>
+const st = HB06.setupStandardStage("stage");
+st.camera.position.set(0.35, 1.18, 1.75);
+st.controls.target.set(0, 1.08, 0.02);
+st.controls.update();
+
+const human = HB06.createHumanInstance({ hex: "#CCA68F", statureM: 1.778 });
+st.scene.add(human.group);
+
+// Build fast cylindrical angular-slice radial collider table from actual deformed hm08 vertices!
+const NY_SLICES = 56, NA_BINS = 36;
+const radField = new Float32Array(NY_SLICES * NA_BINS);
+let bodyYMin = 0.65, bodyYMax = 1.52;
+
+function rebuildColliderTable(presetKey) {
+  let rosterItem = HB06.COVEN_ROSTER.find(r => r.id === (presetKey.startsWith("OG01") ? "OG01" : presetKey)) || HB06.COVEN_ROSTER[1];
+  const w = Object.assign({}, rosterItem.weights);
+  if (presetKey === "OG01_CLOTHED" && rosterItem.clothedOverride) Object.assign(w, rosterItem.clothedOverride);
+  const statureM = rosterItem.heightIn * 0.0254;
+  human.skinMat.color.set(rosterItem.hex);
+  human.applyMorphs(w, statureM);
+
+  bodyYMin = statureM * 0.43;
+  bodyYMax = statureM * 0.835;
+  radField.fill(0.06);
+  const pos = human.workPos;
+  const tMask = window.decodeHM08Pack().torsoMask;
+  for (let i = 0; i < 13380; i++) {
+    if (tMask && !tMask[i]) continue;
+    const x = pos[i*3], y = pos[i*3+1], z = pos[i*3+2];
+    if (y < bodyYMin - 0.04 || y > bodyYMax + 0.04) continue;
+    const yi = Math.max(0, Math.min(NY_SLICES - 1, Math.floor(((y - bodyYMin) / (bodyYMax - bodyYMin)) * NY_SLICES)));
+    let ang = Math.atan2(z, x);
+    if (ang < 0) ang += Math.PI * 2;
+    const ai = Math.floor((ang / (Math.PI * 2)) * NA_BINS) % NA_BINS;
+    const r = Math.hypot(x, z);
+    const cell = yi * NA_BINS + ai;
+    if (r > radField[cell]) radField[cell] = r;
+  }
+  // 6-pass circular fill + smoothing so sparse angular bins never indent or spike
+  for (let pass = 0; pass < 6; pass++) {
+    const copy = new Float32Array(radField);
+    for (let y = 0; y < NY_SLICES; y++) {
+      for (let a = 0; a < NA_BINS; a++) {
+        const prev = copy[y * NA_BINS + ((a + NA_BINS - 1) % NA_BINS)];
+        const cur = copy[y * NA_BINS + a];
+        const next = copy[y * NA_BINS + ((a + 1) % NA_BINS)];
+        radField[y * NA_BINS + a] = cur < 0.07 ? 0.5 * (prev + next) : (0.2 * prev + 0.6 * cur + 0.2 * next);
+      }
+    }
+  }
+}
+
+function sampleBodyRadius(y, ang) {
+  const fy = ((y - bodyYMin) / (bodyYMax - bodyYMin)) * (NY_SLICES - 1);
+  if (fy < 0 || fy > NY_SLICES - 1) return 0.0;
+  const y0 = Math.floor(fy), y1 = Math.min(NY_SLICES - 1, y0 + 1), ty = fy - y0;
+  if (ang < 0) ang += Math.PI * 2;
+  const fa = (ang / (Math.PI * 2)) * NA_BINS;
+  const a0 = Math.floor(fa) % NA_BINS, a1 = (a0 + 1) % NA_BINS, ta = fa - Math.floor(fa);
+  const r00 = radField[y0 * NA_BINS + a0], r01 = radField[y0 * NA_BINS + a1];
+  const r10 = radField[y1 * NA_BINS + a0], r11 = radField[y1 * NA_BINS + a1];
+  return (r00 * (1 - ta) + r01 * ta) * (1 - ty) + (r10 * (1 - ta) + r11 * ta) * ty;
+}
+
+// XPBD Tubular Cloth Mesh (NU around circumference x NV vertical rings)
+const NU = 42, NV = 26, N_PARTICLES = NU * NV;
+const curP = new Float32Array(N_PARTICLES * 3);
+const prevP = new Float32Array(N_PARTICLES * 3);
+const invM = new Float32Array(N_PARTICLES);
+const colArr = new Float32Array(N_PARTICLES * 3);
+const constraints = []; // [i, j, restLen]
+
+const clothIndices = [];
+for (let v = 0; v < NV - 1; v++) {
+  for (let u = 0; u < NU; u++) {
+    const uNext = (u + 1) % NU;
+    const i0 = v * NU + u, i1 = v * NU + uNext;
+    const i2 = (v + 1) * NU + u, i3 = (v + 1) * NU + uNext;
+    clothIndices.push(i0, i2, i1, i1, i2, i3);
+  }
+}
+
+const clothGeom = new THREE.BufferGeometry();
+clothGeom.setAttribute("position", new THREE.BufferAttribute(curP, 3));
+clothGeom.setAttribute("color", new THREE.BufferAttribute(colArr, 3));
+clothGeom.setIndex(clothIndices);
+
+const clothMat = new THREE.MeshPhysicalMaterial({
+  vertexColors: true, roughness: 0.45, metalness: 0.05, clearcoat: 0.18, side: THREE.DoubleSide
+});
+const clothMesh = new THREE.Mesh(clothGeom, clothMat);
+st.scene.add(clothMesh);
+
+let garmType = "g2_knit";
+let heatmapOn = true;
+
+function initGarment() {
+  constraints.length = 0;
+  const tight = parseFloat(document.getElementById("sTight").value);
+  let yTop, yBot;
+  if (garmType === "g3_corset") {
+    yTop = bodyYMin + (bodyYMax - bodyYMin) * 0.78;
+    yBot = bodyYMin + (bodyYMax - bodyYMin) * 0.24;
+  } else if (garmType === "g2_knit") {
+    yTop = bodyYMin + (bodyYMax - bodyYMin) * 0.88;
+    yBot = bodyYMin + (bodyYMax - bodyYMin) * 0.02;
+  } else {
+    yTop = bodyYMin + (bodyYMax - bodyYMin) * 0.90;
+    yBot = bodyYMin - 0.10;
+  }
+
+  for (let v = 0; v < NV; v++) {
+    const fv = v / (NV - 1);
+    const y = yTop * (1 - fv) + yBot * fv;
+    for (let u = 0; u < NU; u++) {
+      const ang = (u / NU) * Math.PI * 2;
+      const idx = v * NU + u;
+      const bodyR = Math.max(0.11, sampleBodyRadius(Math.max(bodyYMin, y), ang));
+      const flare = (garmType === "drape_tunic") ? (1.03 + fv * 0.36) : 1.015;
+      const r0 = bodyR * flare;
+      curP[idx*3] = Math.cos(ang) * r0;
+      curP[idx*3+1] = y;
+      curP[idx*3+2] = Math.sin(ang) * r0;
+      prevP[idx*3] = curP[idx*3];
+      prevP[idx*3+1] = curP[idx*3+1];
+      prevP[idx*3+2] = curP[idx*3+2];
+      // Pin top strap/neckline rim so garment hangs naturally on shoulders/upper chest
+      invM[idx] = (v === 0) ? 0.0 : 1.0;
+    }
+  }
+
+  function addC(a, b, restScale) {
+    const dx = curP[a*3] - curP[b*3], dy = curP[a*3+1] - curP[b*3+1], dz = curP[a*3+2] - curP[b*3+2];
+    constraints.push([a, b, Math.hypot(dx, dy, dz) * restScale]);
+  }
+  const hoopScale = (garmType === "g3_corset") ? tight * 0.93 : (garmType === "g2_knit" ? tight : 1.02);
+  for (let v = 0; v < NV; v++) {
+    for (let u = 0; u < NU; u++) {
+      const i0 = v * NU + u;
+      const iR = v * NU + ((u + 1) % NU);
+      addC(i0, iR, hoopScale);
+      if (v < NV - 1) {
+        addC(i0, (v + 1) * NU + u, 1.0);
+        addC(i0, (v + 1) * NU + ((u + 1) % NU), 0.99);
+      }
+      if (u % 2 === 0) addC(i0, v * NU + ((u + 2) % NU), hoopScale); // bending stiffness
+    }
+  }
+}
+
+let maxStrainPct = 0;
+function stepXPBD(timeSec) {
+  const dt = 1 / 60, substeps = 5, sdt = dt / substeps;
+  const alpha = parseFloat(document.getElementById("sComp").value) / (sdt * sdt);
+  const wind = parseFloat(document.getElementById("sWind").value);
+
+  for (let step = 0; step < substeps; step++) {
+    for (let i = 0; i < N_PARTICLES; i++) {
+      if (invM[i] === 0) continue;
+      const p3 = i * 3;
+      const vx = (curP[p3] - prevP[p3]) * 0.985;
+      const vy = (curP[p3+1] - prevP[p3+1]) * 0.985;
+      const vz = (curP[p3+2] - prevP[p3+2]) * 0.985;
+      prevP[p3] = curP[p3]; prevP[p3+1] = curP[p3+1]; prevP[p3+2] = curP[p3+2];
+      const breeze = wind * Math.sin(timeSec * 2.4 + curP[p3+1] * 6.0);
+      curP[p3] += vx + breeze * 0.15 * sdt * sdt;
+      curP[p3+1] += vy - 4.8 * sdt * sdt;
+      curP[p3+2] += vz + breeze * sdt * sdt;
+    }
+    // XPBD Distance Constraints
+    for (let c = 0, nc = constraints.length; c < nc; c++) {
+      const a = constraints[c][0], b = constraints[c][1], rest = constraints[c][2];
+      const wa = invM[a], wb = invM[b];
+      if (wa + wb === 0) continue;
+      const a3 = a * 3, b3 = b * 3;
+      const dx = curP[b3] - curP[a3], dy = curP[b3+1] - curP[a3+1], dz = curP[b3+2] - curP[a3+2];
+      const len = Math.hypot(dx, dy, dz) || 1e-6;
+      const C = len - rest;
+      const s = C / ((wa + wb) + alpha);
+      const nx = dx / len, ny = dy / len, nz = dz / len;
+      if (wa > 0) { curP[a3] += nx * s * wa; curP[a3+1] += ny * s * wa; curP[a3+2] += nz * s * wa; }
+      if (wb > 0) { curP[b3] -= nx * s * wb; curP[b3+1] -= ny * s * wb; curP[b3+2] -= nz * s * wb; }
+    }
+    // Body Surface Collision Projection (offset 3.5 mm outside skin)
+    for (let i = 0; i < N_PARTICLES; i++) {
+      const p3 = i * 3;
+      const x = curP[p3], y = curP[p3+1], z = curP[p3+2];
+      const ang = Math.atan2(z, x);
+      const minR = sampleBodyRadius(y, ang) + 0.004;
+      const r = Math.hypot(x, z) || 1e-6;
+      if (r < minR) {
+        const push = minR / r;
+        curP[p3] = x * push;
+        curP[p3+2] = z * push;
+      }
+    }
+  }
+
+  // Compute per-vertex circumferential strain for live heatmap
+  maxStrainPct = 0;
+  for (let v = 0; v < NV; v++) {
+    for (let u = 0; u < NU; u++) {
+      const i = v * NU + u;
+      const c = constraints.find(cc => cc[0] === i && cc[1] === (v * NU + ((u + 1) % NU)));
+      let strain = 0;
+      if (c) {
+        const a3 = c[0]*3, b3 = c[1]*3;
+        const L = Math.hypot(curP[b3]-curP[a3], curP[b3+1]-curP[a3+1], curP[b3+2]-curP[a3+2]);
+        strain = Math.max(0, (L - c[2]) / Math.max(1e-4, c[2]));
+      }
+      if (strain * 100 > maxStrainPct) maxStrainPct = strain * 100;
+      const c3 = i * 3;
+      if (!heatmapOn) {
+        colArr[c3] = garmType === "g3_corset" ? 0.14 : 0.86;
+        colArr[c3+1] = garmType === "g3_corset" ? 0.15 : 0.22;
+        colArr[c3+2] = garmType === "g3_corset" ? 0.20 : 0.45;
+      } else {
+        const t = Math.min(1, strain / 0.16);
+        if (t < 0.5) {
+          const k = t * 2;
+          colArr[c3] = 0.10 * (1 - k) + 0.12 * k;
+          colArr[c3+1] = 0.45 * (1 - k) + 0.82 * k;
+          colArr[c3+2] = 0.92 * (1 - k) + 0.48 * k;
+        } else {
+          const k = (t - 0.5) * 2;
+          colArr[c3] = 0.12 * (1 - k) + 0.96 * k;
+          colArr[c3+1] = 0.82 * (1 - k) + 0.18 * k;
+          colArr[c3+2] = 0.48 * (1 - k) + 0.28 * k;
+        }
+      }
+    }
+  }
+  clothGeom.attributes.position.needsUpdate = true;
+  clothGeom.attributes.color.needsUpdate = true;
+  clothGeom.computeVertexNormals();
+}
+
+rebuildColliderTable("OG01_CLOTHED");
+initGarment();
+
+document.getElementById("selChar").onchange = (e) => { rebuildColliderTable(e.target.value); initGarment(); };
+document.getElementById("garmPills").onclick = (e) => {
+  const g = e.target.dataset.g;
+  if (!g) return;
+  garmType = g;
+  for (const b of document.querySelectorAll("#garmPills .pill")) b.classList.toggle("active", b === e.target);
+  initGarment();
+};
+document.getElementById("sComp").oninput = (e) => document.getElementById("vComp").textContent = parseFloat(e.target.value).toFixed(3);
+document.getElementById("sTight").oninput = (e) => { document.getElementById("vTight").textContent = parseFloat(e.target.value).toFixed(2); initGarment(); };
+document.getElementById("sWind").oninput = (e) => document.getElementById("vWind").textContent = parseFloat(e.target.value).toFixed(2);
+document.getElementById("btnHeat").onclick = (e) => {
+  heatmapOn = !heatmapOn;
+  e.target.classList.toggle("active", heatmapOn);
+  e.target.textContent = "Strain Heatmap: " + (heatmapOn ? "ON" : "OFF");
+};
+document.getElementById("btnReset").onclick = initGarment;
+
+let frame = 0;
+(function anim(ts) {
+  requestAnimationFrame(anim);
+  stepXPBD((ts || 0) * 0.001);
+  if ((frame++ % 10) === 0) {
+    document.getElementById("hud").innerHTML =
+      `<strong>THREE-XPBD@63e757b994cb</strong> &middot; Live Sub-Stepped Cloth Solver (5 substeps/frame)<br>` +
+      `Cloth Particles: ${N_PARTICLES.toLocaleString()} &middot; Constraints: ${constraints.length.toLocaleString()} &middot; Collider: Real hm08 (13,380v)<br>` +
+      `Peak Hoop Elastane Strain: <strong>${maxStrainPct.toFixed(1)}%</strong>`;
+  }
+  st.controls.update();
+  st.renderer.render(st.scene, st.camera);
+})();
+</script>
+</body>
+</html>

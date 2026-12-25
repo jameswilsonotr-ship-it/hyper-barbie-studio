@@ -1,0 +1,46 @@
+{
+  "source_pdf": "HYPER_BARBIES_3D_VERTEX_34_REGION_TILES_BONE_KITS_AND_DECISION_HANDBOOK_FULL_GLORY_2026-12-24.pdf",
+  "source_bytes": 23177301,
+  "source_pages": 70,
+  "source_sha256": "29f48a2a76ea2e7953f6c15e9966091cab9c52730d3e75a188d4cdd07ff1b9a7",
+  "chunk_bytes": 5800000,
+  "shard_count": 4,
+  "shards": [
+    {
+      "index": 1,
+      "zip_filename": "HB_3D_HANDBOOK_FULL_GLORY_SHARD_01_OF_04.zip",
+      "zip_bytes": 5800308,
+      "zip_sha256": "c1754dc93e351db4fc59d0539e5061247374fa1f91722de22c2fc6b70ad1a667",
+      "inner_part_filename": "HYPER_BARBIES_3D_VERTEX_34_REGION_TILES_BONE_KITS_AND_DECISION_HANDBOOK_FULL_GLORY_2026-12-24.pdf.part001",
+      "inner_part_bytes": 5800000,
+      "inner_part_sha256": "91c05aaed965017f5bd6567e95022d65b2e2f89ad364687dd04a7b998602d7af"
+    },
+    {
+      "index": 2,
+      "zip_filename": "HB_3D_HANDBOOK_FULL_GLORY_SHARD_02_OF_04.zip",
+      "zip_bytes": 5800308,
+      "zip_sha256": "123c3228c4daab301be720135cd91477fd85da8db9de5422fec9d581c79b7df6",
+      "inner_part_filename": "HYPER_BARBIES_3D_VERTEX_34_REGION_TILES_BONE_KITS_AND_DECISION_HANDBOOK_FULL_GLORY_2026-12-24.pdf.part002",
+      "inner_part_bytes": 5800000,
+      "inner_part_sha256": "deb84047998e307ef38ab5e9a3a1f5d5ae24fe151fe9cecb4b555e9a0ae02a0b"
+    },
+    {
+      "index": 3,
+      "zip_filename": "HB_3D_HANDBOOK_FULL_GLORY_SHARD_03_OF_04.zip",
+      "zip_bytes": 5800308,
+      "zip_sha256": "da93255fb10bc466f004be5da2b9833d43ea83c41680ceccd3f19b48845b7353",
+      "inner_part_filename": "HYPER_BARBIES_3D_VERTEX_34_REGION_TILES_BONE_KITS_AND_DECISION_HANDBOOK_FULL_GLORY_2026-12-24.pdf.part003",
+      "inner_part_bytes": 5800000,
+      "inner_part_sha256": "8212612984a4f9f493976c1cacd623ecf070d374ecacbde03ac59443606aa5ac"
+    },
+    {
+      "index": 4,
+      "zip_filename": "HB_3D_HANDBOOK_FULL_GLORY_SHARD_04_OF_04.zip",
+      "zip_bytes": 5777609,
+      "zip_sha256": "9b43cccc27cdfe1ca5db25098332d3b37f627f71d6058d26ce50b20680402a2c",
+      "inner_part_filename": "HYPER_BARBIES_3D_VERTEX_34_REGION_TILES_BONE_KITS_AND_DECISION_HANDBOOK_FULL_GLORY_2026-12-24.pdf.part004",
+      "inner_part_bytes": 5777301,
+      "inner_part_sha256": "50d3b904068fae7c82c444303ca8279433c90b07d029fa5dec1e838f4c2848f4"
+    }
+  ]
+}

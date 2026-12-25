@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naver Anny Clinical Anthropometric Baseline &amp; 163/53 Skeleton Studio</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --panel: #121722;
+    --panel2: #182030;
+    --border: #283347;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --gold: #e8c98a;
+    --rose: #f43f5e;
+    --emerald: #10b981;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 13px; overflow: hidden;
+  }
+  .app-shell { display: flex; flex-direction: column; width: 100%; height: 100vh; }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 8px 14px; background: #0f141e;
+    border-bottom: 1px solid var(--border); flex-wrap: wrap; z-index: 20;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: rgba(16,185,129,0.14); color: #34d399; border: 1px solid rgba(16,185,129,0.4);
+  }
+  .title { font-weight: 800; font-size: 14px; color: #fff; letter-spacing: 0.01em; }
+  .navbtn {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600;
+    color: var(--text); background: var(--panel2); border: 1px solid var(--border);
+    text-decoration: none; cursor: pointer;
+  }
+  .navbtn:hover { border-color: var(--accent); color: #fff; }
+  .navbtn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .workspace {
+    flex: 1; display: grid; grid-template-columns: 1fr 340px; min-height: 0;
+  }
+  @media (max-width: 820px) {
+    .workspace { grid-template-columns: 1fr; grid-template-rows: 56% 44%; }
+  }
+  .viewport { position: relative; width: 100%; height: 100%; min-height: 260px; overflow: hidden; }
+  .hud {
+    position: absolute; top: 10px; left: 10px; z-index: 10;
+    background: rgba(11,14,20,0.84); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 12px; font-family: ui-monospace, Menlo, monospace;
+    font-size: 11px; line-height: 1.5; color: #cbd5e1; pointer-events: none;
+    max-width: calc(100% - 24px);
+  }
+  .hud strong { color: var(--gold); }
+  .sidebar {
+    background: var(--panel); border-left: 1px solid var(--border);
+    padding: 12px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+  }
+  .group {
+    background: var(--panel2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 12px;
+  }
+  .group h3 {
+    margin: 0 0 8px 0; font-size: 11.5px; text-transform: uppercase;
+    letter-spacing: 0.07em; color: var(--gold);
+  }
+  .ctrl { margin-bottom: 8px; }
+  .ctrl:last-child { margin-bottom: 0; }
+  .ctrl label {
+    display: flex; justify-content: space-between; font-size: 12px;
+    color: #cbd5e1; margin-bottom: 3px;
+  }
+  .ctrl label span.val { font-family: ui-monospace, monospace; color: var(--accent); font-weight: 700; }
+  input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  select {
+    width: 100%; padding: 6px 8px; border-radius: 6px; background: #0b0e14;
+    color: #fff; border: 1px solid var(--border); font-size: 12px;
+  }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    padding: 5px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 600;
+    background: #0b0e14; color: #cbd5e1; border: 1px solid var(--border); cursor: pointer;
+  }
+  .pill.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+</style>
+<script src="../assets/three_bundle.js"></script>
+<script src="../assets/hm08_human_pack.js"></script>
+<script src="../assets/anny_soma_pack.js"></script>
+<script src="../assets/hm08_studio_runtime.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="navbtn" href="../index.html">&larr; Studio Launcher</a>
+      <span class="badge">REPO #14 &middot; NAVER ANNY APACHE-2.0</span>
+      <span class="title">Anny SOMA (13,718v) + MPFB2 hm08 Clinical Layer-0 &amp; 163/53 Rig Studio</span>
+    </div>
+    <div class="topbar-right">
+      <a class="navbtn" href="../tests/anny.html">Test Report</a>
+      <a class="navbtn" href="https://github.com/naver/anny" target="_blank">GitHub &nearr;</a>
+    </div>
+  </header>
+  <div class="workspace">
+    <div class="viewport" id="stage">
+      <div class="hud" id="hud">Initializing Naver Anny SOMA + Rig comparison...</div>
+    </div>
+    <aside class="sidebar">
+      <div class="group">
+        <h3>Topology &amp; Skeleton View</h3>
+        <div class="pill-row" id="viewPills">
+          <button class="pill active" data-mode="dual">Side-by-Side (Anny SOMA + Rigged Female)</button>
+          <button class="pill" data-mode="soma">Anny SOMA Only</button>
+          <button class="pill" data-mode="rigged">Rigged Female X-Ray</button>
+        </div>
+        <div class="ctrl" style="margin-top:10px;">
+          <label><span>Skeleton Overlay (Q1.2 = C)</span><span class="val" id="vRigLbl">163 vs 53</span></label>
+          <select id="selRig">
+            <option value="both">Overlay Both: 163 Authoring (Cyan) + 53 Game (Rose)</option>
+            <option value="163">163-Bone Authoring Rig Only (rig.default.json)</option>
+            <option value="53">53-Bone Game Bake Only (rig.game_engine.json)</option>
+            <option value="off">Opaque Skin (Hide Skeleton)</option>
+          </select>
+        </div>
+      </div>
+      <div class="group">
+        <h3>Layer-0 Clinical Biometrics</h3>
+        <div class="ctrl">
+          <label><span>Stature (cm)</span><span class="val" id="vH">177.8 cm (5'10")</span></label>
+          <input id="sH" type="range" min="152" max="193" step="0.5" value="177.8">
+        </div>
+        <div class="ctrl">
+          <label><span>BMI (kg/m&sup2;)</span><span class="val" id="vBMI">21.5</span></label>
+          <input id="sBMI" type="range" min="16.5" max="32.0" step="0.2" value="21.5">
+        </div>
+        <div class="ctrl">
+          <label><span>Skeletal Muscle Index</span><span class="val" id="vMus">0.42</span></label>
+          <input id="sMus" type="range" min="0.0" max="1.0" step="0.02" value="0.42">
+        </div>
+        <div class="ctrl">
+          <label><span>Frame Breadth (Clavicle/Pelvis)</span><span class="val" id="vFrm">0.50</span></label>
+          <input id="sFrm" type="range" min="0.0" max="1.0" step="0.02" value="0.50">
+        </div>
+      </div>
+      <div class="group">
+        <h3>Anthropometric Readout</h3>
+        <div id="metrics" style="font-family:ui-monospace,monospace;font-size:11.5px;line-height:1.6;color:#cbd5e1;"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+<script>
+const st = HB06.setupStandardStage("stage");
+st.camera.position.set(0, 1.04, 3.15);
+
+// Left: Raw Naver Anny SOMA base_body.obj (13,718 verts, Apache-2.0)
+const annyData = window.decodeAnnyPack();
+const annyWork = new Float32Array(annyData.basePos.length);
+annyWork.set(annyData.basePos);
+const annyGeom = new THREE.BufferGeometry();
+annyGeom.setAttribute("position", new THREE.BufferAttribute(annyWork, 3));
+annyGeom.setIndex(new THREE.BufferAttribute(annyData.indices, 1));
+annyGeom.computeVertexNormals();
+const annyMat = new THREE.MeshPhysicalMaterial({
+  color: 0x93c5fd, roughness: 0.36, metalness: 0.06, clearcoat: 0.25, side: THREE.DoubleSide
+});
+const annyMesh = new THREE.Mesh(annyGeom, annyMat);
+annyMesh.position.x = -0.48;
+st.scene.add(annyMesh);
+
+// Right: Female Clinical Phenotype + Real 163/53 Bone Skeleton X-Ray
+const fem = HB06.createHumanInstance({ hex: "#CCA68F", statureM: 1.778 });
+fem.group.position.x = 0.48;
+fem.setRigMode("both");
+st.scene.add(fem.group);
+
+function updateClinical() {
+  const hCm = parseFloat(document.getElementById("sH").value);
+  const hM = hCm / 100;
+  const bmi = parseFloat(document.getElementById("sBMI").value);
+  const mus = parseFloat(document.getElementById("sMus").value);
+  const frm = parseFloat(document.getElementById("sFrm").value);
+
+  const totIn = hCm / 2.54;
+  const ft = Math.floor(totIn / 12);
+  const inc = (totIn % 12).toFixed(1);
+  document.getElementById("vH").textContent = `${hCm.toFixed(1)} cm (${ft}'${inc}")`;
+  document.getElementById("vBMI").textContent = bmi.toFixed(1);
+  document.getElementById("vMus").textContent = mus.toFixed(2);
+  document.getElementById("vFrm").textContent = frm.toFixed(2);
+
+  // Scale Anny SOMA mesh proportionally + breadth factor
+  const sRatio = hM / annyData.stature;
+  const bScale = 1.0 + (bmi - 21.5) * 0.014 + (frm - 0.5) * 0.08;
+  for (let i = 0, n = annyData.basePos.length / 3; i < n; i++) {
+    const p3 = i * 3;
+    annyWork[p3] = annyData.basePos[p3] * sRatio * bScale;
+    annyWork[p3 + 1] = annyData.basePos[p3 + 1] * sRatio;
+    annyWork[p3 + 2] = annyData.basePos[p3 + 2] * sRatio * bScale;
+  }
+  annyGeom.attributes.position.needsUpdate = true;
+  annyGeom.computeVertexNormals();
+
+  // Apply clinical Layer-0 targets to Female mesh
+  const w = {
+    female_base_caucasian: 1.0,
+    clinical_proportions_ideal: 0.50,
+    clinical_muscle_max: mus,
+    clinical_weight_max: Math.max(0, (bmi - 21.5) / 10.5),
+    clinical_weight_min: Math.max(0, (21.5 - bmi) / 6.0),
+    c2_shoulder_width: Math.max(0, (frm - 0.5) * 1.1),
+    c2_shoulder_narrow: Math.max(0, (0.5 - frm) * 1.1),
+    c5_hips_flare: 0.35 + (frm - 0.5) * 0.6,
+    c3_breast_maxcup: 0.45 + Math.max(0, (bmi - 20) * 0.03)
+  };
+  fem.applyMorphs(w, hM);
+
+  const massKg = (bmi * hM * hM).toFixed(1);
+  const massLb = (bmi * hM * hM * 2.20462).toFixed(0);
+  document.getElementById("metrics").innerHTML =
+    `Body Mass: <strong>${massKg} kg (${massLb} lb)</strong><br>` +
+    `Anny SOMA Mesh: 13,718 verts &middot; 27,420 tris<br>` +
+    `Authoring Rig: <strong>163 bones</strong> (cyan)<br>` +
+    `Game Bake Rig: <strong>53 bones</strong> (rose, -110 collapsed)`;
+  document.getElementById("hud").innerHTML =
+    `<strong>NAVER ANNY@8f35dc2df1c4</strong> &middot; Dual Clinical Baseline<br>` +
+    `Left: Anny SOMA Neutral (${annyData.indices.length/3} tris) &middot; Right: Layer-0 Female + 163/53 Skeletons<br>` +
+    `Stature: <strong>${hCm.toFixed(1)} cm</strong> &middot; BMI: <strong>${bmi.toFixed(1)}</strong> &middot; Mass: <strong>${massKg} kg</strong>`;
+}
+
+for (const id of ["sH", "sBMI", "sMus", "sFrm"]) {
+  document.getElementById(id).addEventListener("input", updateClinical);
+}
+document.getElementById("selRig").addEventListener("change", (e) => {
+  fem.setRigMode(e.target.value);
+  document.getElementById("vRigLbl").textContent = e.target.value.toUpperCase();
+});
+document.getElementById("viewPills").addEventListener("click", (e) => {
+  const m = e.target.dataset.mode;
+  if (!m) return;
+  for (const b of document.querySelectorAll("#viewPills .pill")) b.classList.toggle("active", b === e.target);
+  if (m === "dual") {
+    annyMesh.visible = true; fem.group.visible = true;
+    annyMesh.position.x = -0.48; fem.group.position.x = 0.48;
+  } else if (m === "soma") {
+    annyMesh.visible = true; fem.group.visible = false;
+    annyMesh.position.x = 0;
+  } else {
+    annyMesh.visible = false; fem.group.visible = true;
+    fem.group.position.x = 0;
+  }
+});
+
+updateClinical();
+(function anim() {
+  requestAnimationFrame(anim);
+  st.controls.update();
+  st.renderer.render(st.scene, st.camera);
+})();
+</script>
+</body>
+</html>
