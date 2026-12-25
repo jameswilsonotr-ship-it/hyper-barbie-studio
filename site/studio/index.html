@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hyper Barbies Unified Studio (Edition 09 / Wave 6 — Dual Overlays, N=50+ &amp; D1-D8 Slot D0)</title>
+  <title>Hyper Barbies Unified Studio (Edition 10 / Wave 6 — Dual Overlays, N=50+ &amp; D1-D8 Slot D0)</title>
   <style>
     :root {
       --bg: #070b12;
@@ -157,14 +157,14 @@
       <div class="rail-hdr">
         <h1>
           <span>HYPER BARBIES STUDIO</span>
-          <span class="badge b-teal" id="roster-count-badge">30 PROFILES</span>
+          <span class="badge b-teal" id="roster-count-badge">31 PROFILES</span>
         </h1>
         <div style="font-size:10.5px;color:var(--muted);margin-top:3px;">
-          Edition 09 &bull; Dual Modular Overlays &bull; Slot D0
+          Edition 10 &bull; Dual Modular Overlays &bull; Slot D0
         </div>
       </div>
       <div class="filter-box">
-        <input type="text" id="roster-search" placeholder="Search 30 -> 50+ profiles (name, slot, hex)...">
+        <input type="text" id="roster-search" placeholder="Search 31 -> 50+ profiles (name, slot, hex)...">
         <select id="roster-cohort">
           <option value="ALL">All Cohorts (Coven 21 + Agentify + Clones)</option>
           <option value="CORE_5">Core 5 Command</option>
@@ -176,14 +176,24 @@
       </div>
       <div class="roster-list" id="roster-list"></div>
       <div class="left-footer">
+        <div style="display:flex;gap:4px;">
+          <button class="btn btn-primary" id="btn-cloud-load" style="flex:1;" title="Alternate Cloudflare Edge KV Load (zero Pages redeploy)">Cloud Load</button>
+          <button class="btn" id="btn-cloud-save" style="flex:1;" title="Save tweaked preset live to Cloudflare Edge KV">Cloud Save</button>
+          <button class="btn btn-warn" id="btn-reset-baseline" title="Reset character to canonical redlined baseline">Reset</button>
+        </div>
+        <div style="display:flex;gap:4px;">
+          <button class="btn" id="btn-bay46-json" style="flex:1;" title="Original Bay 46 Breast CAD JSON Spec Modal">{ } Bay46 JSON</button>
+          <button class="btn" id="btn-email-preset" style="flex:1;" title="Email or share preset packet + permalink">Email Preset</button>
+        </div>
         <div style="display:flex;gap:5px;">
-          <button class="btn btn-primary" id="btn-clone-sister" style="flex:1;">+ Clone Sister to Sandbox</button>
-          <a href="../sisters/index.html" class="btn" style="text-decoration:none;text-align:center;">Directory</a>
+          <button class="btn btn-primary" id="btn-clone-sister" style="flex:1;">+ Clone Sister</button>
+          <a href="../sisters/index.html" class="btn" style="text-decoration:none;text-align:center;">31 Directory</a>
         </div>
         <div style="display:flex;gap:5px;">
           <select id="snapshot-select" style="flex:1;"><option value="">Version: v1.0 Baseline</option></select>
           <button class="btn" id="btn-save-snapshot">+ Snap</button>
         </div>
+        <div id="cloud-vault-status" style="font-size:10.5px;color:#5eead4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Vault: 31 Bespoke Baselines Ready</div>
       </div>
     </aside>
 
@@ -211,8 +221,16 @@
           <button class="btn" data-shader="WIREFRAME">Wire</button>
         </div>
         <div class="hud-pill">
+          <span style="color:var(--muted);">Gait:</span>
+          <button class="btn active" data-gait="IDLE">Idle</button>
+          <button class="btn" data-gait="WALK_1_2HZ">Walk</button>
+          <button class="btn" data-gait="RUN_2_5HZ">Run</button>
+          <button class="btn" data-gait="TOE_TOUCH_HINGE">Toe-Touch</button>
+          <button class="btn" data-gait="HIP_SWAY_LOOP">Sway</button>
+        </div>
+        <div class="hud-pill">
           <button class="btn" id="btn-toggle-openpose">3D OpenPose</button>
-          <button class="btn btn-warn" id="btn-jiggle-test">Jiggle Impulse</button>
+          <button class="btn btn-warn" id="btn-jiggle-test">5-Zone Jiggle</button>
           <a href="../index.html" class="btn" style="text-decoration:none;">Hub</a>
         </div>
       </div>
@@ -774,6 +792,8 @@
       dualCtrl.state.slotBRatioLocked = polB.nippleAreolaRatioLocked !== false;
       dualCtrl.state.slotBRatio = polB.nippleAreolaRatio || 0.28;
       dualCtrl.state.springBonePolicy = polB.springBonePolicy || (isFrozen ? "INSPECT_ONLY" : "CLOTHING_GATED");
+      dualCtrl.state.adiposeMultiplier = polB.adiposeJiggleMultiplier !== undefined ? polB.adiposeJiggleMultiplier : (isFrozen ? 0 : 1.0);
+      dualCtrl.state.zoneMultipliers = Object.assign({ bust: 1, glute: 1.05, thigh: 0.95, belly: 0.68, limb: 0.65 }, found.adipose_zone_multipliers || {});
       if (polB.weights) Object.assign(dualCtrl.state.slotBWeights, polB.weights);
 
       document.getElementById("chk-slot-b").checked = false;
@@ -1242,8 +1262,83 @@
     document.getElementById("btn-dl-slota-glb").addEventListener("click", () => { window.location.href = "../assets/hm08_intimate_overlay_def_m35.glb"; });
     document.getElementById("btn-dl-slotb-glb").addEventListener("click", () => { window.location.href = "../assets/hm08_breast_nipple_areola_overlay.glb"; });
 
+    // Locomotion Gait Buttons (Idle / Walk / Run / Toe-Touch / Sway)
+    function setGaitMode(gMode) {
+      if (dualCtrl.state.frozenLock && gMode !== "IDLE") return;
+      dualCtrl.state.gaitMode = gMode;
+      dualCtrl.state.gaitPhase = 0;
+      document.querySelectorAll("[data-gait]").forEach((b) => b.classList.toggle("active", b.dataset.gait === gMode));
+      if (gMode !== "IDLE") {
+        if (!dualCtrl.state.slotBAttached && !dualCtrl.state.frozenLock) {
+          dualCtrl.state.slotBAttached = true;
+          document.getElementById("chk-slot-b").checked = true;
+        }
+      } else {
+        recomputeMeshAndOverlays();
+      }
+    }
+    document.querySelectorAll("[data-gait]").forEach((btn) => {
+      btn.addEventListener("click", () => setGaitMode(btn.dataset.gait));
+    });
+
+    // Cloudflare Zero-Redeploy Preset Vault + Reset + Bay46 JSON + Email Preset Controls
+    const setVaultMsg = (m) => { const el = document.getElementById("cloud-vault-status"); if (el) el.textContent = m; };
+
+    document.getElementById("btn-reset-baseline").addEventListener("click", () => {
+      dualCtrl.state.gaitMode = "IDLE";
+      document.querySelectorAll("[data-gait]").forEach((b) => b.classList.toggle("active", b.dataset.gait === "IDLE"));
+      activePose = Object.assign({}, STUDIO_POSES.POSE_N_APOSE);
+      syncPoseSliders();
+      selectCharacter(activeProfile.slug, false);
+      setVaultMsg("Reset to canonical baseline: " + activeProfile.slug);
+    });
+
+    document.getElementById("btn-cloud-save").addEventListener("click", async () => {
+      setVaultMsg("Saving " + activeProfile.slug + " to Cloudflare Vault...");
+      const res = await window.HB_ADAPTERS.cloudSavePreset(activeProfile.slug, buildCurrentEnvelope(), "v1-cloud");
+      refreshSnapshotDropdown();
+      setVaultMsg("Saved (" + res.mode + "): " + activeProfile.slug);
+    });
+
+    document.getElementById("btn-cloud-load").addEventListener("click", async () => {
+      setVaultMsg("Loading " + activeProfile.slug + " from Cloudflare Vault...");
+      const res = await window.HB_ADAPTERS.cloudLoadPreset(activeProfile.slug);
+      if (res.ok && res.envelope) {
+        applyIncomingEnvelope(res.envelope);
+        setVaultMsg("Loaded (" + res.mode + "): " + activeProfile.slug);
+      } else {
+        setVaultMsg("Using built-in redline baseline (" + activeProfile.slug + ")");
+      }
+    });
+
+    document.getElementById("btn-bay46-json").addEventListener("click", () => {
+      const fmtSel = document.getElementById("hb-dock-format");
+      if (fmtSel) fmtSel.value = "BAY46_V3";
+      const bayObj = window.HB_ADAPTERS.ADAPTERS.BAY46_V3.exportFn(buildCurrentEnvelope());
+      const modal = document.getElementById("hb-dock-modal");
+      const ta = document.getElementById("hb-modal-ta");
+      const ti = document.getElementById("hb-modal-title");
+      if (modal && ta) {
+        if (ti) ti.textContent = "Original Bay 46 Breast & Body CAD JSON (bay46.morphometry.cad.v3)";
+        ta.value = JSON.stringify(bayObj, null, 2);
+        modal.style.display = "flex";
+      }
+      setVaultMsg("Opened Bay 46 CAD v3 JSON (" + activeProfile.slug + ")");
+    });
+
+    document.getElementById("btn-email-preset").addEventListener("click", async () => {
+      const pkt = window.HB_ADAPTERS.buildEmailPresetMailto(buildCurrentEnvelope());
+      try { await navigator.clipboard.writeText(pkt.body); } catch (_e) {}
+      setVaultMsg("Preset email packet copied & ready!");
+      window.HB_LAST_EMAIL_PACKET = pkt;
+      if (window.location.protocol !== "file:") {
+        window.open(pkt.mailtoUrl, "_self");
+      }
+    });
+
     // Expose public Studio API for headless QA & Universal Transfer Bar!
     window.HB_STUDIO_APP = {
+      setGaitMode,
       getRegistryCount: () => allProfiles.length,
       getActiveProfile: () => activeProfile,
       selectCharacter,

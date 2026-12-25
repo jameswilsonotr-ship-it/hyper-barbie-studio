@@ -338,6 +338,104 @@
         overlay_slot_b_breast_12: obj.slot_b_breast_12 || {},
         rig_and_pose: obj.pose_and_coco18 || {}
       })
+    },
+    BAY46_V3: {
+      id: "BAY46_V3",
+      label: "Original Bay 46 Breast CAD Spec (bay46.morphometry.cad.v3.json)",
+      ext: ".bay46.json",
+      exportFn: (env) => {
+        const sb = env.overlay_slot_b_breast_12 || {};
+        const w = sb.weights || {};
+        const mm = env.millimeter_anthropometry || {};
+        const sbMm = sb.millimeters || {};
+        const areDia = sbMm.areolaDiaMm || +(24.0 + (w.NB_05 || 0.41) * 34.0).toFixed(1);
+        const nipDia = sbMm.nippleDiaMm || +(7.0 + (w.NB_02 || 0.39) * 9.0).toFixed(1);
+        const nipProj = sbMm.nippleProjMm || +(1.5 + (w.NB_01 || 0.36) * 11.0).toFixed(1);
+        return {
+          schema_version: "bay46.morphometry.cad.v3",
+          preset_id: (env.character && env.character.slug) || "custom-sister",
+          units: "mm",
+          asymmetry_mode: (w.NB_04 || 0) > 0.05 ? "independent_LR" : "symmetric",
+          terminology_mode: "clinical_mm",
+          base_frame: {
+            profile: (env.character && env.character.slug) || "01-bunny",
+            display_name: env.character && env.character.display_name,
+            stature_m: env.character && env.character.stature_m,
+            skin_hex: env.character && env.character.skin_hex,
+            posture: "upright"
+          },
+          thorax: {
+            chest_circumference_mm: mm.bust_circumference_mm || 1000.0,
+            underbust_rib_mm: mm.underbust_rib_circumference_mm || 740.0,
+            medial_gap_min: +(((sbMm.cleavageImdMm || 18.0) / 10.0)).toFixed(2)
+          },
+          attachment_footprint: {
+            medial_cleavage_tightness: +(w.NB_12 !== undefined ? w.NB_12 : 0.46).toFixed(3),
+            lateral_axillary_tail_blend: +(w.NB_11 !== undefined ? w.NB_11 : 0.46).toFixed(3)
+          },
+          conus_shape: {
+            tier_preset: sb.tier_preset || "I20_CANONICAL_664CC",
+            projection_max: +(((sbMm.tierProjectionMm || 62.0) / 10.0)).toFixed(2),
+            upper_pole_beta: +(w.NB_09 !== undefined ? w.NB_09 : 0.54).toFixed(3),
+            lower_pole_convexity: +(w.NB_10 !== undefined ? w.NB_10 : 0.38).toFixed(3)
+          },
+          nac: {
+            areola_diameter: areDia,
+            nipple_diameter: nipDia,
+            nipple_projection: nipProj,
+            nipple_to_areola_ratio: +(nipDia / Math.max(1, areDia)).toFixed(3),
+            secondary_mound_puff_mm: sbMm.areolaPuffMm !== undefined ? sbMm.areolaPuffMm : 2.0
+          },
+          bilateral_asymmetry_delta: {
+            enabled: (w.NB_04 || 0) > 0.05,
+            splay_weight: +(w.NB_04 || 0.16).toFixed(3)
+          },
+          derived_telemetry: {
+            estimated_volume_cc: sbMm.tierVolumeCc || 664,
+            springbone_policy: sb.springbone_policy || "CLOTHING_GATED"
+          },
+          hb_envelope_backref: env
+        };
+      },
+      importFn: (obj) => {
+        if (obj.hb_envelope_backref) return obj.hb_envelope_backref;
+        const nac = obj.nac || {};
+        const con = obj.conus_shape || {};
+        const att = obj.attachment_footprint || {};
+        const areDia = nac.areola_diameter || 38.0;
+        const nipDia = nac.nipple_diameter || 10.8;
+        const nipProj = nac.nipple_projection || 10.5;
+        return {
+          schema: "hb-universal-character-envelope/v1",
+          character: {
+            slug: obj.preset_id || (obj.base_frame && obj.base_frame.profile) || "01-bunny",
+            display_name: (obj.base_frame && obj.base_frame.display_name) || obj.preset_id || "Bay 46 Imported Preset",
+            stature_m: (obj.base_frame && obj.base_frame.stature_m) || 1.7526,
+            skin_hex: (obj.base_frame && obj.base_frame.skin_hex) || "#F6E2D8"
+          },
+          overlay_slot_b_breast_12: {
+            attached: true,
+            tier_preset: con.tier_preset || "I20_CANONICAL_664CC",
+            nipple_areola_ratio_locked: true,
+            nipple_areola_ratio: +(nipDia / Math.max(1, areDia)).toFixed(3),
+            springbone_policy: (obj.derived_telemetry && obj.derived_telemetry.springbone_policy) || "CLOTHING_GATED",
+            weights: {
+              NB_01: +Math.max(0, Math.min(1, (nipProj - 1.5) / 11.0)).toFixed(3),
+              NB_02: +Math.max(0, Math.min(1, (nipDia - 7.0) / 9.0)).toFixed(3),
+              NB_03: 0.58,
+              NB_04: (obj.bilateral_asymmetry_delta && obj.bilateral_asymmetry_delta.splay_weight) || 0.16,
+              NB_05: +Math.max(0, Math.min(1, (areDia - 24.0) / 34.0)).toFixed(3),
+              NB_06: 0.45,
+              NB_07: +Math.max(0, Math.min(1, ((nac.secondary_mound_puff_mm || 2.0) / 2.5))).toFixed(3),
+              NB_08: 0.28,
+              NB_09: con.upper_pole_beta !== undefined ? con.upper_pole_beta : 0.54,
+              NB_10: con.lower_pole_convexity !== undefined ? con.lower_pole_convexity : 0.38,
+              NB_11: att.lateral_axillary_tail_blend !== undefined ? att.lateral_axillary_tail_blend : 0.46,
+              NB_12: att.medial_cleavage_tightness !== undefined ? att.medial_cleavage_tightness : 0.46
+            }
+          }
+        };
+      }
     }
   };
 
@@ -353,6 +451,7 @@
     else if (obj.format === "vrmc-springbone-descriptor/v1.0") env = ADAPTERS.VRM_55BONE.importFn(obj);
     else if (obj.format === "three-xpbd-drape-envelope/v1") env = ADAPTERS.XPBD_CLOTH.importFn(obj);
     else if (obj.format === "hyperframes-veo31-shot-spec/v1") env = ADAPTERS.CINEMA_VEO.importFn(obj);
+    else if (obj.schema_version === "bay46.morphometry.cad.v3" || obj.nac) env = ADAPTERS.BAY46_V3.importFn(obj);
     else env = obj;
 
     if (env && env.body_morphs_36) {
@@ -470,10 +569,83 @@
     return snap;
   }
 
+  // Cloudflare Zero-Redeploy Edge Preset Vault Client (Cloudflare Worker / KV alternate loading route!)
+  const DEFAULT_CLOUD_VAULT_ENDPOINT = "https://hb-preset-vault.james-wilson-otr.workers.dev/api/presets";
+
+  function getCloudVaultEndpoint() {
+    try { return localStorage.getItem("hb:cloud_vault_url") || window.HB_CLOUD_VAULT_URL || DEFAULT_CLOUD_VAULT_ENDPOINT; }
+    catch (_e) { return DEFAULT_CLOUD_VAULT_ENDPOINT; }
+  }
+
+  async function cloudSavePreset(slug, env, label) {
+    const cleanSlug = (slug || (env && env.character && env.character.slug) || "custom").toLowerCase();
+    // Always mirror locally first so offline / file:// works instantaneously!
+    const localSnap = saveVersionSnapshot(cleanSlug, label || "cloud-sync", env);
+    const url = getCloudVaultEndpoint().replace(/\/$/, "") + "/" + encodeURIComponent(cleanSlug);
+    try {
+      const resp = await fetch(url, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ slug: cleanSlug, label: label || localSnap.version_label, updated_at: new Date().toISOString(), envelope: env })
+      });
+      if (resp.ok) {
+        const j = await resp.json();
+        return { ok: true, mode: "CLOUDFLARE_EDGE_KV", url, receipt: j, localSnap };
+      }
+    } catch (_e) {}
+    return { ok: true, mode: "LOCAL_CACHE_FALLBACK", url, localSnap };
+  }
+
+  async function cloudLoadPreset(slug) {
+    const cleanSlug = (slug || "01-bunny").toLowerCase();
+    const url = getCloudVaultEndpoint().replace(/\/$/, "") + "/" + encodeURIComponent(cleanSlug);
+    try {
+      const resp = await fetch(url + "?cb=" + Date.now(), { headers: { "Accept": "application/json" } });
+      if (resp.ok) {
+        const j = await resp.json();
+        if (j && (j.envelope || j.schema)) {
+          return { ok: true, mode: "CLOUDFLARE_EDGE_KV", envelope: autoParseAnyJson(j.envelope || j), meta: j };
+        }
+      }
+    } catch (_e) {}
+    const snaps = loadVersionSnapshots(cleanSlug);
+    if (snaps && snaps.length && snaps[0].envelope) {
+      return { ok: true, mode: "LOCAL_SNAPSHOT_CACHE", envelope: autoParseAnyJson(snaps[0].envelope), meta: snaps[0] };
+    }
+    return { ok: false, mode: "NO_SAVED_OVERRIDE" };
+  }
+
+  function buildEmailPresetMailto(env) {
+    const ch = (env && env.character) || {};
+    const sb = (env && env.overlay_slot_b_breast_12 && env.overlay_slot_b_breast_12.millimeters) || {};
+    const mm = (env && env.millimeter_anthropometry) || {};
+    const hash = encodeCompactHash(env);
+    const liveLink = "https://hyper-barbies.pages.dev/studio/index.html?char=" + encodeURIComponent(ch.slug || "01-bunny") + hash;
+    const subj = "[Hyper Barbies Preset] " + (ch.display_name || ch.slug || "Character") + " (" + (ch.version_tag || "Edition 10") + ")";
+    const body = [
+      "Hyper Barbies 3D Studio — Character & Dual-Overlay Preset Packet",
+      "Character: " + (ch.display_name || ch.slug),
+      "Stature: " + (((ch.stature_m || 1.7526) * 1000).toFixed(1)) + " mm | Skin Hex: " + (ch.skin_hex || "#F6E2D8"),
+      "Bust / Waist / Hip: " + (mm.bust_circumference_mm || "-") + " / " + (mm.waist_circumference_mm || "-") + " / " + (mm.hip_gluteal_circumference_mm || "-") + " mm (WHR " + (mm.waist_to_hip_ratio || "-") + ")",
+      "Slot B Breast/NAC: Nipple " + (sb.nippleProjMm || "-") + "x" + (sb.nippleDiaMm || "-") + " mm | Areola " + (sb.areolaDiaMm || "-") + " mm (Ratio " + (sb.actualRatio || "-") + ")",
+      "",
+      "1-Click Live Studio Link:",
+      liveLink,
+      "",
+      "Compact Bay 46 CAD JSON:",
+      JSON.stringify(ADAPTERS.BAY46_V3.exportFn(env))
+    ].join("\n");
+    return { subject: subj, body, liveLink, mailtoUrl: "mailto:?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body) };
+  }
+
   window.HB_ADAPTERS = {
     BUS_KEY,
+    DEFAULT_CLOUD_VAULT_ENDPOINT,
     HOSTED_APPS,
     ADAPTERS,
+    cloudSavePreset,
+    cloudLoadPreset,
+    buildEmailPresetMailto,
     namespacedBodyMorphs,
     unnamespaceBodyMorphs,
     buildUniversalEnvelope,

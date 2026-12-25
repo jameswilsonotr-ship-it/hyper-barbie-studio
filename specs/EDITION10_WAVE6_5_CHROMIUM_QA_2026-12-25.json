@@ -1,0 +1,42 @@
+{
+  "edition": "Edition 10 (Wave 6.5 \u2014 31 Bespoke Baselines, Locomotion Gaits, 5-Zone Adipose Jiggle, Cloud Vault & Batch-1 D1-D8 Packs)",
+  "timestamp": "2026-12-25T07:15:00Z",
+  "js_uncaught_errors": 0,
+  "checks": {
+    "registryCount": 31,
+    "chengShiName": "21 Cheng Shi (1801 Red Flag Fleet Admiral)",
+    "chengShiSlotBMm": {
+      "nippleProjMm": 10.4,
+      "nippleDiaMm": 10.2,
+      "areolaDiaMm": 37,
+      "actualRatio": 0.276,
+      "areolaPuffMm": 2,
+      "cleavageImdMm": 21.9,
+      "tierProjectionMm": 62,
+      "tierVolumeCc": 664
+    },
+    "seraphinaSlotBMm": {
+      "nippleProjMm": 12.4,
+      "nippleDiaMm": 12,
+      "areolaDiaMm": 43.2,
+      "actualRatio": 0.278,
+      "areolaPuffMm": 2.5,
+      "cleavageImdMm": 19.5,
+      "tierProjectionMm": 73.2,
+      "tierVolumeCc": 810
+    },
+    "distinctSlotBConfirmed": true,
+    "multiZoneRunPeakMm": {
+      "bust": 6.36,
+      "glute": 10.26,
+      "thigh": 5.07,
+      "belly": 2.4
+    },
+    "bay46Schema": "bay46.morphometry.cad.v3",
+    "emailSubject": "",
+    "saveMode": "LOCAL_CACHE_FALLBACK"
+  },
+  "batch1_d1d8_zip_bytes": 10315978,
+  "batch1_characters_exported": 6,
+  "status": "ALL_CHECKS_PASSED"
+}

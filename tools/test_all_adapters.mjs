@@ -74,7 +74,7 @@ assert.equal(sampleEnv.body_morphs_36.HB_M17, 0.52, 'HB_M17 namespacing failed')
 assert.equal(sampleEnv.dec06_non_merge_isolated, true, 'DEC-06 flag missing');
 
 const adapterIds = Object.keys(api.ADAPTERS);
-assert.equal(adapterIds.length, 9, `Expected 9 adapter entries (Universal + 8 targets), got ${adapterIds.length}`);
+assert.equal(adapterIds.length, 10, `Expected 10 adapter entries (Universal + 9 targets incl. BAY46_V3), got ${adapterIds.length}`);
 
 const results = [];
 for (const id of adapterIds) {

@@ -213,17 +213,29 @@
       },
 
       springBonePolicy: "CLOTHING_GATED", // CLOTHING_GATED | INSPECT_ONLY | ALWAYS_ON
+      gaitMode: "IDLE", // IDLE | WALK_1_2HZ | RUN_2_5HZ | TOE_TOUCH_HINGE | HIP_SWAY_LOOP
+      gaitPhase: 0.0,
+      adiposeMultiplier: 1.0,
+      zoneMultipliers: { bust: 1.0, glute: 1.05, thigh: 0.95, belly: 0.68, limb: 0.65 },
+      multiZoneJiggleEnabled: true,
       forceStaticEquilibrium: false,
       piercingsActive: [],
       tattoosActive: []
     };
 
-    // SpringBone harmonic state (meters) for Left & Right breast secondary bones
+    // Multi-Zone Adipose Soft-Tissue Harmonic State (meters):
+    // 1. Breasts (L/R), 2. Glutes (L/R), 3. Medial/Posterior Thighs (L/R), 4. Lower Belly, 5. Triceps/Calves
     const spring = {
       posL: [0, 0, 0], velL: [0, 0, 0],
       posR: [0, 0, 0], velR: [0, 0, 0],
-      prevRoot: [0, 0, 0],
-      initialized: false
+      gluteL: [0, 0, 0], gluteVelL: [0, 0, 0],
+      gluteR: [0, 0, 0], gluteVelR: [0, 0, 0],
+      thighL: [0, 0, 0], thighVelL: [0, 0, 0],
+      thighR: [0, 0, 0], thighVelR: [0, 0, 0],
+      belly: [0, 0, 0], bellyVel: [0, 0, 0],
+      limb: [0, 0, 0], limbVel: [0, 0, 0],
+      rootBobY: 0,
+      prevRootVelY: 0
     };
 
     function capturePosedBase() {
@@ -256,80 +268,287 @@
 
     function triggerJiggleImpulse(ampMm) {
       if (state.frozenLock) return;
-      const a = ((ampMm || 9.0) / 1000.0);
-      spring.velL[1] += a * 5.2;
-      spring.velL[2] += a * 3.0;
-      spring.velR[1] += a * 4.8;
-      spring.velR[2] += a * 2.8;
+      const a = ((ampMm || 9.0) / 1000.0) * (state.adiposeMultiplier || 1.0);
+      const zm = state.zoneMultipliers || { bust: 1, glute: 1, thigh: 0.9, belly: 0.7, limb: 0.6 };
+      spring.velL[1] += a * 5.2 * (zm.bust || 1);
+      spring.velL[2] += a * 3.0 * (zm.bust || 1);
+      spring.velR[1] += a * 4.8 * (zm.bust || 1);
+      spring.velR[2] += a * 2.8 * (zm.bust || 1);
+      if (state.multiZoneJiggleEnabled) {
+        spring.gluteVelL[1] += a * 4.4 * (zm.glute || 1);
+        spring.gluteVelL[2] -= a * 2.6 * (zm.glute || 1);
+        spring.gluteVelR[1] += a * 4.2 * (zm.glute || 1);
+        spring.gluteVelR[2] -= a * 2.5 * (zm.glute || 1);
+        spring.thighVelL[0] += a * 2.5 * (zm.thigh || 0.9);
+        spring.thighVelL[1] += a * 2.8 * (zm.thigh || 0.9);
+        spring.thighVelR[0] -= a * 2.5 * (zm.thigh || 0.9);
+        spring.thighVelR[1] += a * 2.8 * (zm.thigh || 0.9);
+        spring.bellyVel[1] += a * 2.2 * (zm.belly || 0.7);
+        spring.bellyVel[2] += a * 1.9 * (zm.belly || 0.7);
+        spring.limbVel[1] += a * 2.0 * (zm.limb || 0.6);
+      }
     }
 
-    function stepSpringBones(dt) {
+    // Evaluate kinematic gait pose + inertial forcing vector [ax, ay, az] (m/s^2)
+    function evaluateLocomotionGait(dt) {
+      if (state.gaitMode === "IDLE" || state.forceStaticEquilibrium || state.frozenLock) {
+        spring.rootBobY = 0;
+        return null;
+      }
+      const cdt = Math.min(0.04, Math.max(0.004, dt || 0.016));
+      let freqHz = 1.25;
+      if (state.gaitMode === "RUN_2_5HZ") freqHz = 2.45;
+      else if (state.gaitMode === "TOE_TOUCH_HINGE") freqHz = 0.55;
+      else if (state.gaitMode === "HIP_SWAY_LOOP") freqHz = 0.95;
+
+      state.gaitPhase = (state.gaitPhase + cdt * freqHz * Math.PI * 2.0) % (Math.PI * 2.0);
+      const ph = state.gaitPhase;
+      const s1 = Math.sin(ph), c1 = Math.cos(ph), s2 = Math.sin(ph * 2.0), c2 = Math.cos(ph * 2.0);
+
+      if (state.gaitMode === "WALK_1_2HZ") {
+        spring.rootBobY = 0.016 * s2;
+        return {
+          pose: { id: "GAIT_WALK", armL: -18 + 16 * s1, armR: -18 - 16 * s1, elbowL: 16 + 10 * Math.max(0, s1), elbowR: 16 + 10 * Math.max(0, -s1), twist: 9 * s1, headYaw: -3 * s1, hipStride: 22 * s1, hipSpread: 4, kneeL: Math.max(0, -28 * s1), kneeR: Math.max(0, 28 * s1), heel: 12 },
+          accelL: [0.6 * c1, -3.6 * s2, 1.4 * c1],
+          accelR: [-0.6 * c1, -3.6 * s2, -1.4 * c1],
+          heelShockL: Math.max(0, c1) * 3.8,
+          heelShockR: Math.max(0, -c1) * 3.8
+        };
+      }
+      if (state.gaitMode === "RUN_2_5HZ") {
+        spring.rootBobY = 0.036 * s2;
+        return {
+          pose: { id: "GAIT_RUN", armL: -10 + 34 * s1, armR: -10 - 34 * s1, elbowL: 68, elbowR: 68, twist: 14 * s1, headYaw: -4 * s1, hipStride: 34 * s1, hipSpread: 5, kneeL: 14 + Math.max(0, -48 * s1), kneeR: 14 + Math.max(0, 48 * s1), heel: 22 },
+          accelL: [1.5 * c1, -9.8 * s2, 3.4 * c1],
+          accelR: [-1.5 * c1, -9.8 * s2, -3.4 * c1],
+          heelShockL: Math.max(0, c1) * 8.5,
+          heelShockR: Math.max(0, -c1) * 8.5
+        };
+      }
+      if (state.gaitMode === "TOE_TOUCH_HINGE") {
+        const bend = 0.5 - 0.5 * c1; // 0 -> 1 -> 0 smooth toe-touch hinge!
+        spring.rootBobY = -0.025 * bend;
+        return {
+          pose: { id: "GAIT_TOE_TOUCH", armL: -20 + 75 * bend, armR: -20 + 75 * bend, elbowL: 8, elbowR: 8, twist: 4 * s1, headYaw: 0, hipStride: -18 * bend, hipSpread: 10, kneeL: 8 * bend, kneeR: 8 * bend, heel: 0 },
+          torsoPitchDeg: 68.0 * bend,
+          accelL: [0.2 * s1, -4.2 * c1, 4.8 * bend],
+          accelR: [-0.2 * s1, -4.2 * c1, 4.8 * bend],
+          heelShockL: Math.abs(s1) * 2.6,
+          heelShockR: Math.abs(s1) * 2.6
+        };
+      }
+      // HIP_SWAY_LOOP
+      spring.rootBobY = 0.008 * s2;
+      return {
+        pose: { id: "GAIT_HIP_SWAY", armL: -16 + 6 * s1, armR: -16 - 6 * s1, elbowL: 24, elbowR: 24, twist: 16 * s1, headYaw: -7 * s1, hipStride: 5 * c1, hipSpread: 11 + 5 * Math.abs(s1), kneeL: Math.max(0, 12 * s1), kneeR: Math.max(0, -12 * s1), heel: 18 },
+        accelL: [2.8 * s1, -2.4 * s2, 1.1 * c1],
+        accelR: [2.8 * s1, -2.4 * s2, -1.1 * c1],
+        heelShockL: Math.max(0, s1) * 3.2,
+        heelShockR: Math.max(0, -s1) * 3.2
+      };
+    }
+
+    function zeroAllSprings() {
+      for (const k of ["posL","velL","posR","velR","gluteL","gluteVelL","gluteR","gluteVelR","thighL","thighVelL","thighR","thighVelR","belly","bellyVel","limb","limbVel"]) {
+        spring[k][0] = spring[k][1] = spring[k][2] = 0;
+      }
+      spring.rootBobY = 0;
+    }
+
+    function stepZoneOscillator(pos, vel, extAcc, k, damp, maxM, cdt) {
+      for (let ax = 0; ax < 3; ax++) {
+        const acc = (extAcc ? extAcc[ax] : 0) - k * pos[ax] - damp * vel[ax];
+        vel[ax] += acc * cdt;
+        pos[ax] += vel[ax] * cdt;
+      }
+      const mag = Math.hypot(pos[0], pos[1], pos[2]);
+      if (mag > maxM) {
+        const sc = maxM / mag;
+        pos[0] *= sc; pos[1] *= sc; pos[2] *= sc;
+      }
+      return mag * 1000.0;
+    }
+
+    function stepSpringBones(dt, gaitDrive) {
       const clothed = state.garmentId !== "NONE";
       const polMap = sB.springBonePolicies || {};
       const polObj = polMap[state.springBonePolicy] || polMap.CLOTHING_GATED;
       const cfg = clothed ? polObj.clothed : polObj.bare;
 
       if (state.forceStaticEquilibrium || state.frozenLock || cfg.maxExcursionMm <= 0.001) {
-        spring.posL[0] = spring.posL[1] = spring.posL[2] = 0;
-        spring.velL[0] = spring.velL[1] = spring.velL[2] = 0;
-        spring.posR[0] = spring.posR[1] = spring.posR[2] = 0;
-        spring.velR[0] = spring.velR[1] = spring.velR[2] = 0;
-        return 0;
+        zeroAllSprings();
+        return { bustMm: 0, gluteMm: 0, thighMm: 0, bellyMm: 0 };
       }
 
       const cdt = Math.min(0.033, Math.max(0.004, dt || 0.016));
-      const k = 38.0 + cfg.stiffness * 135.0; // spring constant
-      const damp = 4.5 + cfg.dragForce * 16.0;
-      const maxM = (cfg.maxExcursionMm || 12.0) / 1000.0;
+      const mult = Math.max(0.2, state.adiposeMultiplier || 1.0);
+      const zm = state.zoneMultipliers || { bust: 1, glute: 1, thigh: 0.9, belly: 0.7, limb: 0.6 };
 
-      for (const [pos, vel] of [[spring.posL, spring.velL], [spring.posR, spring.velR]]) {
-        for (let ax = 0; ax < 3; ax++) {
-          const acc = -k * pos[ax] - damp * vel[ax];
-          vel[ax] += acc * cdt;
-          pos[ax] += vel[ax] * cdt;
-        }
-        const mag = Math.hypot(pos[0], pos[1], pos[2]);
-        if (mag > maxM) {
-          const sc = maxM / mag;
-          pos[0] *= sc; pos[1] *= sc; pos[2] *= sc;
+      const kBust = 38.0 + cfg.stiffness * 135.0;
+      const dBust = 4.5 + cfg.dragForce * 16.0;
+      const maxBustM = ((cfg.maxExcursionMm || 12.0) / 1000.0);
+
+      const fBustL = gaitDrive ? gaitDrive.accelL.map((v) => v * 0.16 * mult * (zm.bust || 1)) : [0, 0, 0];
+      const fBustR = gaitDrive ? gaitDrive.accelR.map((v) => v * 0.16 * mult * (zm.bust || 1)) : [0, 0, 0];
+      const bustMm = Math.max(
+        stepZoneOscillator(spring.posL, spring.velL, fBustL, kBust, dBust, maxBustM, cdt),
+        stepZoneOscillator(spring.posR, spring.velR, fBustR, kBust, dBust, maxBustM, cdt)
+      );
+
+      let gluteMm = 0, thighMm = 0, bellyMm = 0;
+      if (state.multiZoneJiggleEnabled) {
+        // Glutes have slightly higher tissue density/frequency than breasts and respond strongly to heel-strike shockwaves!
+        const clothGluteDamp = (state.garmentId === "G3_BANDEAU_BOYSHORTS") ? 0.55 : 0.88;
+        const maxGluteM = (clothed ? 0.0055 : 0.0105) * clothGluteDamp;
+        const shockL = gaitDrive ? gaitDrive.heelShockL * 0.14 * mult * (zm.glute || 1) : 0;
+        const shockR = gaitDrive ? gaitDrive.heelShockR * 0.14 * mult * (zm.glute || 1) : 0;
+        gluteMm = Math.max(
+          stepZoneOscillator(spring.gluteL, spring.gluteVelL, [0.15 * shockL, -shockL, -0.55 * shockL], kBust * 1.18, dBust * 1.05, maxGluteM, cdt),
+          stepZoneOscillator(spring.gluteR, spring.gluteVelR, [-0.15 * shockR, -shockR, -0.55 * shockR], kBust * 1.18, dBust * 1.05, maxGluteM, cdt)
+        );
+
+        // Medial & posterior thighs remain exposed under G2/G3 high-leg/boyshort hems!
+        const maxThighM = 0.0075;
+        const fThL = gaitDrive ? [0.22 * shockL, -0.45 * shockL, -0.35 * shockL] : [0, 0, 0];
+        const fThR = gaitDrive ? [-0.22 * shockR, -0.45 * shockR, -0.35 * shockR] : [0, 0, 0];
+        thighMm = Math.max(
+          stepZoneOscillator(spring.thighL, spring.thighVelL, fThL, kBust * 1.35, dBust * 1.15, maxThighM, cdt),
+          stepZoneOscillator(spring.thighR, spring.thighVelR, fThR, kBust * 1.35, dBust * 1.15, maxThighM, cdt)
+        );
+
+        // Lower belly & limb subtle adipose compliance
+        const fBelly = gaitDrive ? [0, fBustL[1] * 0.45, Math.abs(fBustL[2]) * 0.38] : [0, 0, 0];
+        bellyMm = stepZoneOscillator(spring.belly, spring.bellyVel, fBelly, kBust * 1.45, dBust * 1.25, clothed ? 0.003 : 0.0055, cdt);
+        stepZoneOscillator(spring.limb, spring.limbVel, [0, fBustL[1] * 0.35, 0], kBust * 1.55, dBust * 1.30, 0.004, cdt);
+      } else {
+        for (const k of ["gluteL","gluteVelL","gluteR","gluteVelR","thighL","thighVelL","thighR","thighVelR","belly","bellyVel","limb","limbVel"]) {
+          spring[k][0] = spring[k][1] = spring[k][2] = 0;
         }
       }
-      return Math.hypot(spring.posL[0], spring.posL[1], spring.posL[2]) * 1000.0;
+      return { bustMm, gluteMm, thighMm, bellyMm };
     }
 
-    function applySpringBoneToWorkPos() {
+    function applySpringBoneToWorkPos(torsoPitchDeg) {
       human.workPos.set(posedBaseBuf);
-      const magL = Math.hypot(spring.posL[0], spring.posL[1], spring.posL[2]);
-      const magR = Math.hypot(spring.posR[0], spring.posR[1], spring.posR[2]);
-      if (magL < 1e-5 && magR < 1e-5) return;
-
       const H = human.getStats().statureM || 1.7526;
       const sc = H / 1.7526;
+      const rp = human.morphedRestPos;
+
+      // Optional forward hip-hinge torso pitch for TOE_TOUCH_HINGE gait!
+      if (torsoPitchDeg && Math.abs(torsoPitchDeg) > 0.1) {
+        const radP = (torsoPitchDeg * Math.PI) / 180.0;
+        const cp = Math.cos(radP), sp = Math.sin(radP);
+        const hipY = 0.53 * H;
+        for (let i = 0; i < human.workPos.length / 3; i++) {
+          const ry = rp[i * 3 + 1];
+          if (ry > 0.49 * H) {
+            const blend = smoothstep(0.49 * H, 0.58 * H, ry);
+            const p3 = i * 3;
+            const dy = human.workPos[p3 + 1] - hipY;
+            const dz = human.workPos[p3 + 2];
+            const ny = hipY + (dy * cp - dz * sp);
+            const nz = dy * sp + dz * cp;
+            human.workPos[p3 + 1] = human.workPos[p3 + 1] * (1 - blend) + ny * blend;
+            human.workPos[p3 + 2] = human.workPos[p3 + 2] * (1 - blend) + nz * blend;
+          }
+        }
+      }
+
+      const magBust = Math.max(Math.hypot(...spring.posL), Math.hypot(...spring.posR));
+      const magGlute = Math.max(Math.hypot(...spring.gluteL), Math.hypot(...spring.gluteR));
+      const magThigh = Math.max(Math.hypot(...spring.thighL), Math.hypot(...spring.thighR));
+      const magBelly = Math.hypot(...spring.belly);
+      const magLimb = Math.hypot(...spring.limb);
+      const bobY = spring.rootBobY || 0;
+
+      if (magBust < 1e-5 && magGlute < 1e-5 && magThigh < 1e-5 && magBelly < 1e-5 && Math.abs(bobY) < 1e-5 && !torsoPitchDeg) return;
+
       const apLx = 0.1128 * sc, apLy = 1.2743 * sc, apLz = 0.1741 * sc;
       const apRx = -0.1128 * sc, apRy = 1.2743 * sc, apRz = 0.1741 * sc;
-      const rad = 0.098 * sc;
+      const radBust = 0.102 * sc;
 
-      for (let i = 0; i < 13380; i++) {
+      const glLx = 0.095 * sc, glLy = 0.895 * sc, glLz = -0.118 * sc;
+      const glRx = -0.095 * sc, glRy = 0.895 * sc, glRz = -0.118 * sc;
+      const radGlute = 0.135 * sc;
+
+      const thLx = 0.088 * sc, thLy = 0.720 * sc, thLz = -0.030 * sc;
+      const thRx = -0.088 * sc, thRy = 0.720 * sc, thRz = -0.030 * sc;
+      const radThigh = 0.145 * sc;
+
+      const belY = 1.015 * sc, belZ = 0.125 * sc, radBelly = 0.115 * sc;
+
+      const wendland = (d) => { const u = 1.0 - d; return (u * u * u * u) * (4.0 * d + 1.0); };
+
+      for (let i = 0; i < human.workPos.length / 3; i++) {
         const p3 = i * 3;
-        const x = posedBaseBuf[p3], y = posedBaseBuf[p3 + 1], z = posedBaseBuf[p3 + 2];
-        if (z < 0.04 * sc || y < 1.12 * sc || y > 1.42 * sc) continue;
-        if (x >= 0) {
-          const d = Math.hypot(x - apLx, y - apLy, (z - apLz) * 0.7) / rad;
+        if (Math.abs(bobY) > 1e-5) {
+          // Keep stance feet planted near ground while pelvis/torso bobs naturally
+          const footPin = smoothstep(0.04 * H, 0.25 * H, rp[p3 + 1]);
+          human.workPos[p3 + 1] += bobY * footPin;
+        }
+        if (i >= 13380) continue;
+        // Evaluate zone weights in REST coordinates (rp) so jiggle follows posed limbs cleanly!
+        const rx = rp[p3], ry = rp[p3 + 1], rz = rp[p3 + 2];
+
+        // Zone 1: Bilateral Breasts
+        if (magBust > 1e-5 && rz > 0.03 * sc && ry > 1.11 * sc && ry < 1.43 * sc && Math.abs(rx) < 0.22 * sc) {
+          const d = (rx >= 0)
+            ? Math.hypot(rx - apLx, ry - apLy, (rz - apLz) * 0.7) / radBust
+            : Math.hypot(rx - apRx, ry - apRy, (rz - apRz) * 0.7) / radBust;
           if (d < 1.0) {
-            const u = 1.0 - d;
-            const w = (u * u * u * u) * (4.0 * d + 1.0);
-            human.workPos[p3] += spring.posL[0] * w;
-            human.workPos[p3 + 1] += spring.posL[1] * w;
-            human.workPos[p3 + 2] += spring.posL[2] * w;
+            const w = wendland(d);
+            const spv = rx >= 0 ? spring.posL : spring.posR;
+            human.workPos[p3] += spv[0] * w;
+            human.workPos[p3 + 1] += spv[1] * w;
+            human.workPos[p3 + 2] += spv[2] * w;
           }
-        } else {
-          const d = Math.hypot(x - apRx, y - apRy, (z - apRz) * 0.7) / rad;
+        }
+
+        // Zone 2: Bilateral Glutes (posterior pelvic mass)
+        if (magGlute > 1e-5 && rz < 0.01 * sc && ry > 0.77 * sc && ry < 1.04 * sc && Math.abs(rx) < 0.22 * sc) {
+          const d = (rx >= 0)
+            ? Math.hypot(rx - glLx, ry - glLy, (rz - glLz) * 0.75) / radGlute
+            : Math.hypot(rx - glRx, ry - glRy, (rz - glRz) * 0.75) / radGlute;
           if (d < 1.0) {
-            const u = 1.0 - d;
-            const w = (u * u * u * u) * (4.0 * d + 1.0);
-            human.workPos[p3] += spring.posR[0] * w;
-            human.workPos[p3 + 1] += spring.posR[1] * w;
-            human.workPos[p3 + 2] += spring.posR[2] * w;
+            const w = wendland(d);
+            const spv = rx >= 0 ? spring.gluteL : spring.gluteR;
+            human.workPos[p3] += spv[0] * w;
+            human.workPos[p3 + 1] += spv[1] * w;
+            human.workPos[p3 + 2] += spv[2] * w;
+          }
+        }
+
+        // Zone 3: Medial & Posterior Thighs
+        if (magThigh > 1e-5 && ry > 0.54 * sc && ry < 0.84 * sc && Math.abs(rx) < 0.21 * sc) {
+          const d = (rx >= 0)
+            ? Math.hypot((rx - thLx) * 1.1, (ry - thLy) * 0.75, rz - thLz) / radThigh
+            : Math.hypot((rx - thRx) * 1.1, (ry - thRy) * 0.75, rz - thRz) / radThigh;
+          if (d < 1.0) {
+            const w = wendland(d);
+            const spv = rx >= 0 ? spring.thighL : spring.thighR;
+            human.workPos[p3] += spv[0] * w;
+            human.workPos[p3 + 1] += spv[1] * w;
+            human.workPos[p3 + 2] += spv[2] * w;
+          }
+        }
+
+        // Zone 4: Lower Abdomen / Iliac Soft Cushion
+        if (magBelly > 1e-5 && rz > 0.04 * sc && ry > 0.90 * sc && ry < 1.13 * sc && Math.abs(rx) < 0.13 * sc) {
+          const d = Math.hypot(rx * 0.9, ry - belY, (rz - belZ) * 0.8) / radBelly;
+          if (d < 1.0) {
+            const w = wendland(d);
+            human.workPos[p3 + 1] += spring.belly[1] * w;
+            human.workPos[p3 + 2] += spring.belly[2] * w;
+          }
+        }
+
+        // Zone 5: Upper Arm Triceps & Gastrocnemius Calves
+        if (magLimb > 1e-5) {
+          if (ry > 1.26 * sc && ry < 1.44 * sc && Math.abs(rx) > 0.19 * sc && Math.abs(rx) < 0.36 * sc) {
+            human.workPos[p3 + 1] += spring.limb[1] * 0.55;
+          } else if (ry > 0.24 * sc && ry < 0.44 * sc && rz < -0.02 * sc) {
+            human.workPos[p3 + 1] += spring.limb[1] * 0.45;
+            human.workPos[p3 + 2] -= Math.abs(spring.limb[1]) * 0.35;
           }
         }
       }
@@ -817,9 +1036,14 @@
       const hScale = H / 1.7526;
       const clothed = state.garmentId !== "NONE";
 
-      // 1. Step 55-bone SpringBone physics & layer onto human.workPos
-      const jiggleMm = stepSpringBones(dt || 0.016);
-      applySpringBoneToWorkPos();
+      // 1. Optional Locomotion Gait Driver + 5-Zone Multi-Body Adipose Soft-Tissue Physics!
+      const gaitDrive = evaluateLocomotionGait(dt || 0.016);
+      if (gaitDrive && gaitDrive.pose && window.HBInterop) {
+        window.HBInterop.applyArticulatedPose(human, gaitDrive.pose);
+        posedBaseBuf.set(human.workPos);
+      }
+      const jig = stepSpringBones(dt || 0.016, gaitDrive);
+      applySpringBoneToWorkPos(gaitDrive ? gaitDrive.torsoPitchDeg : 0);
 
       // 2. Optional Headless D7 neck-cap masking (collapse head vertices > 0.855*H smoothly into C7 neck seal during headless D7!)
       if (state.headlessD7) {
@@ -872,7 +1096,17 @@
       rebuildPiercingsAndTattoos(hScale, isClay);
       rebuildTailorSeams();
 
-      return { jiggleExcursionMm: +jiggleMm.toFixed(2), slotBMm: getSlotBMillimeters() };
+      return {
+        jiggleExcursionMm: +jig.bustMm.toFixed(2),
+        multiZoneExcursionMm: {
+          bust: +jig.bustMm.toFixed(2),
+          glute: +jig.gluteMm.toFixed(2),
+          thigh: +jig.thighMm.toFixed(2),
+          belly: +jig.bellyMm.toFixed(2)
+        },
+        gaitMode: state.gaitMode,
+        slotBMm: getSlotBMillimeters()
+      };
     }
 
     function applyTierPreset(tierId) {

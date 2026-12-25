@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Wave 6 Unified N=50+ Studio Shell (/studio/index.html), Dynamic N=50+ Sisters Directory (/sisters/index.html),
-Legacy /sisters/<slug>/ Auto-Routers, Root /index.html Edition 09 Launcher, and Universal Transfer Bar Injection
+Legacy /sisters/<slug>/ Auto-Routers, Root /index.html Edition 10 Launcher, and Universal Transfer Bar Injection
 across all hosted laboratories.
 """
 import sys
@@ -21,7 +21,7 @@ studio_html = r"""<!DOCTYPE html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hyper Barbies Unified Studio (Edition 09 / Wave 6 — Dual Overlays, N=50+ &amp; D1-D8 Slot D0)</title>
+  <title>Hyper Barbies Unified Studio (Edition 10 / Wave 6 — Dual Overlays, N=50+ &amp; D1-D8 Slot D0)</title>
   <style>
     :root {
       --bg: #070b12;
@@ -175,14 +175,14 @@ studio_html = r"""<!DOCTYPE html>
       <div class="rail-hdr">
         <h1>
           <span>HYPER BARBIES STUDIO</span>
-          <span class="badge b-teal" id="roster-count-badge">30 PROFILES</span>
+          <span class="badge b-teal" id="roster-count-badge">31 PROFILES</span>
         </h1>
         <div style="font-size:10.5px;color:var(--muted);margin-top:3px;">
-          Edition 09 &bull; Dual Modular Overlays &bull; Slot D0
+          Edition 10 &bull; Dual Modular Overlays &bull; Slot D0
         </div>
       </div>
       <div class="filter-box">
-        <input type="text" id="roster-search" placeholder="Search 30 -> 50+ profiles (name, slot, hex)...">
+        <input type="text" id="roster-search" placeholder="Search 31 -> 50+ profiles (name, slot, hex)...">
         <select id="roster-cohort">
           <option value="ALL">All Cohorts (Coven 21 + Agentify + Clones)</option>
           <option value="CORE_5">Core 5 Command</option>
@@ -194,14 +194,24 @@ studio_html = r"""<!DOCTYPE html>
       </div>
       <div class="roster-list" id="roster-list"></div>
       <div class="left-footer">
+        <div style="display:flex;gap:4px;">
+          <button class="btn btn-primary" id="btn-cloud-load" style="flex:1;" title="Alternate Cloudflare Edge KV Load (zero Pages redeploy)">Cloud Load</button>
+          <button class="btn" id="btn-cloud-save" style="flex:1;" title="Save tweaked preset live to Cloudflare Edge KV">Cloud Save</button>
+          <button class="btn btn-warn" id="btn-reset-baseline" title="Reset character to canonical redlined baseline">Reset</button>
+        </div>
+        <div style="display:flex;gap:4px;">
+          <button class="btn" id="btn-bay46-json" style="flex:1;" title="Original Bay 46 Breast CAD JSON Spec Modal">{ } Bay46 JSON</button>
+          <button class="btn" id="btn-email-preset" style="flex:1;" title="Email or share preset packet + permalink">Email Preset</button>
+        </div>
         <div style="display:flex;gap:5px;">
-          <button class="btn btn-primary" id="btn-clone-sister" style="flex:1;">+ Clone Sister to Sandbox</button>
-          <a href="../sisters/index.html" class="btn" style="text-decoration:none;text-align:center;">Directory</a>
+          <button class="btn btn-primary" id="btn-clone-sister" style="flex:1;">+ Clone Sister</button>
+          <a href="../sisters/index.html" class="btn" style="text-decoration:none;text-align:center;">31 Directory</a>
         </div>
         <div style="display:flex;gap:5px;">
           <select id="snapshot-select" style="flex:1;"><option value="">Version: v1.0 Baseline</option></select>
           <button class="btn" id="btn-save-snapshot">+ Snap</button>
         </div>
+        <div id="cloud-vault-status" style="font-size:10.5px;color:#5eead4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Vault: 31 Bespoke Baselines Ready</div>
       </div>
     </aside>
 
@@ -229,8 +239,16 @@ studio_html = r"""<!DOCTYPE html>
           <button class="btn" data-shader="WIREFRAME">Wire</button>
         </div>
         <div class="hud-pill">
+          <span style="color:var(--muted);">Gait:</span>
+          <button class="btn active" data-gait="IDLE">Idle</button>
+          <button class="btn" data-gait="WALK_1_2HZ">Walk</button>
+          <button class="btn" data-gait="RUN_2_5HZ">Run</button>
+          <button class="btn" data-gait="TOE_TOUCH_HINGE">Toe-Touch</button>
+          <button class="btn" data-gait="HIP_SWAY_LOOP">Sway</button>
+        </div>
+        <div class="hud-pill">
           <button class="btn" id="btn-toggle-openpose">3D OpenPose</button>
-          <button class="btn btn-warn" id="btn-jiggle-test">Jiggle Impulse</button>
+          <button class="btn btn-warn" id="btn-jiggle-test">5-Zone Jiggle</button>
           <a href="../index.html" class="btn" style="text-decoration:none;">Hub</a>
         </div>
       </div>
@@ -792,6 +810,8 @@ studio_html = r"""<!DOCTYPE html>
       dualCtrl.state.slotBRatioLocked = polB.nippleAreolaRatioLocked !== false;
       dualCtrl.state.slotBRatio = polB.nippleAreolaRatio || 0.28;
       dualCtrl.state.springBonePolicy = polB.springBonePolicy || (isFrozen ? "INSPECT_ONLY" : "CLOTHING_GATED");
+      dualCtrl.state.adiposeMultiplier = polB.adiposeJiggleMultiplier !== undefined ? polB.adiposeJiggleMultiplier : (isFrozen ? 0 : 1.0);
+      dualCtrl.state.zoneMultipliers = Object.assign({ bust: 1, glute: 1.05, thigh: 0.95, belly: 0.68, limb: 0.65 }, found.adipose_zone_multipliers || {});
       if (polB.weights) Object.assign(dualCtrl.state.slotBWeights, polB.weights);
 
       document.getElementById("chk-slot-b").checked = false;
@@ -1260,8 +1280,83 @@ studio_html = r"""<!DOCTYPE html>
     document.getElementById("btn-dl-slota-glb").addEventListener("click", () => { window.location.href = "../assets/hm08_intimate_overlay_def_m35.glb"; });
     document.getElementById("btn-dl-slotb-glb").addEventListener("click", () => { window.location.href = "../assets/hm08_breast_nipple_areola_overlay.glb"; });
 
+    // Locomotion Gait Buttons (Idle / Walk / Run / Toe-Touch / Sway)
+    function setGaitMode(gMode) {
+      if (dualCtrl.state.frozenLock && gMode !== "IDLE") return;
+      dualCtrl.state.gaitMode = gMode;
+      dualCtrl.state.gaitPhase = 0;
+      document.querySelectorAll("[data-gait]").forEach((b) => b.classList.toggle("active", b.dataset.gait === gMode));
+      if (gMode !== "IDLE") {
+        if (!dualCtrl.state.slotBAttached && !dualCtrl.state.frozenLock) {
+          dualCtrl.state.slotBAttached = true;
+          document.getElementById("chk-slot-b").checked = true;
+        }
+      } else {
+        recomputeMeshAndOverlays();
+      }
+    }
+    document.querySelectorAll("[data-gait]").forEach((btn) => {
+      btn.addEventListener("click", () => setGaitMode(btn.dataset.gait));
+    });
+
+    // Cloudflare Zero-Redeploy Preset Vault + Reset + Bay46 JSON + Email Preset Controls
+    const setVaultMsg = (m) => { const el = document.getElementById("cloud-vault-status"); if (el) el.textContent = m; };
+
+    document.getElementById("btn-reset-baseline").addEventListener("click", () => {
+      dualCtrl.state.gaitMode = "IDLE";
+      document.querySelectorAll("[data-gait]").forEach((b) => b.classList.toggle("active", b.dataset.gait === "IDLE"));
+      activePose = Object.assign({}, STUDIO_POSES.POSE_N_APOSE);
+      syncPoseSliders();
+      selectCharacter(activeProfile.slug, false);
+      setVaultMsg("Reset to canonical baseline: " + activeProfile.slug);
+    });
+
+    document.getElementById("btn-cloud-save").addEventListener("click", async () => {
+      setVaultMsg("Saving " + activeProfile.slug + " to Cloudflare Vault...");
+      const res = await window.HB_ADAPTERS.cloudSavePreset(activeProfile.slug, buildCurrentEnvelope(), "v1-cloud");
+      refreshSnapshotDropdown();
+      setVaultMsg("Saved (" + res.mode + "): " + activeProfile.slug);
+    });
+
+    document.getElementById("btn-cloud-load").addEventListener("click", async () => {
+      setVaultMsg("Loading " + activeProfile.slug + " from Cloudflare Vault...");
+      const res = await window.HB_ADAPTERS.cloudLoadPreset(activeProfile.slug);
+      if (res.ok && res.envelope) {
+        applyIncomingEnvelope(res.envelope);
+        setVaultMsg("Loaded (" + res.mode + "): " + activeProfile.slug);
+      } else {
+        setVaultMsg("Using built-in redline baseline (" + activeProfile.slug + ")");
+      }
+    });
+
+    document.getElementById("btn-bay46-json").addEventListener("click", () => {
+      const fmtSel = document.getElementById("hb-dock-format");
+      if (fmtSel) fmtSel.value = "BAY46_V3";
+      const bayObj = window.HB_ADAPTERS.ADAPTERS.BAY46_V3.exportFn(buildCurrentEnvelope());
+      const modal = document.getElementById("hb-dock-modal");
+      const ta = document.getElementById("hb-modal-ta");
+      const ti = document.getElementById("hb-modal-title");
+      if (modal && ta) {
+        if (ti) ti.textContent = "Original Bay 46 Breast & Body CAD JSON (bay46.morphometry.cad.v3)";
+        ta.value = JSON.stringify(bayObj, null, 2);
+        modal.style.display = "flex";
+      }
+      setVaultMsg("Opened Bay 46 CAD v3 JSON (" + activeProfile.slug + ")");
+    });
+
+    document.getElementById("btn-email-preset").addEventListener("click", async () => {
+      const pkt = window.HB_ADAPTERS.buildEmailPresetMailto(buildCurrentEnvelope());
+      try { await navigator.clipboard.writeText(pkt.body); } catch (_e) {}
+      setVaultMsg("Preset email packet copied & ready!");
+      window.HB_LAST_EMAIL_PACKET = pkt;
+      if (window.location.protocol !== "file:") {
+        window.open(pkt.mailtoUrl, "_self");
+      }
+    });
+
     // Expose public Studio API for headless QA & Universal Transfer Bar!
     window.HB_STUDIO_APP = {
+      setGaitMode,
       getRegistryCount: () => allProfiles.length,
       getActiveProfile: () => activeProfile,
       selectCharacter,
@@ -1338,7 +1433,7 @@ sisters_dir_html = r"""<!DOCTYPE html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hyper Barbies N=50+ Character Registry &amp; Sisters Directory (Edition 09 / Wave 6)</title>
+  <title>Hyper Barbies N=50+ Character Registry &amp; Sisters Directory (Edition 10 / Wave 6)</title>
   <style>
     body { margin: 0; padding: 24px 28px 64px; background: #070b12; color: #f1f5f9; font-family: Inter, -apple-system, sans-serif; }
     .top { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid #1e293b; padding-bottom: 16px; margin-bottom: 20px; }
@@ -1362,7 +1457,7 @@ sisters_dir_html = r"""<!DOCTYPE html>
     </div>
     <div style="display:flex;gap:8px;">
       <a href="../studio/index.html?char=14c-gellica&amp;tab=overlay" class="btn">Launch Unified Studio (14C Gellica)</a>
-      <a href="../index.html" class="btn btn-sec">Edition 09 Hub</a>
+      <a href="../index.html" class="btn btn-sec">Edition 10 Hub</a>
     </div>
   </div>
   <div class="grid" id="cards-grid"></div>
@@ -1471,15 +1566,15 @@ for hp in hosted_lab_pages:
 print(f"Injected Universal Transfer Bar into {injected_count} hosted laboratory pages!")
 
 
-# 5. Update Root /index.html to Edition 09 (Wave 6 Unified Dual-Overlay, N=50+ & Slot D0 -> D1..D8 Hub)
+# 5. Update Root /index.html to Edition 10 (Wave 6 Unified Dual-Overlay, N=50+ & Slot D0 -> D1..D8 Hub)
 root_html = (SITE / "index.html").read_text(encoding="utf-8")
-# Replace title/edition strings & inject prominent Edition 09 Unified Studio Hero Card right at top of body!
-root_html = root_html.replace("Edition 08", "Edition 09").replace("Wave 5.5", "Wave 6")
+# Replace title/edition strings & inject prominent Edition 10 Unified Studio Hero Card right at top of body!
+root_html = root_html.replace("Edition 08", "Edition 10").replace("Wave 5.5", "Wave 6")
 hero_banner = """
 <div id="wave6-edition09-hero" style="max-width:1220px;margin:18px auto 12px;padding:18px 22px;background:linear-gradient(135deg,#0f172a 0%,#0f292e 100%);border:1px solid #14b8a6;border-radius:10px;font-family:Inter,-apple-system,sans-serif;color:#f8fafc;">
   <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
     <div>
-      <div style="font-size:11px;font-weight:800;color:#2dd4bf;letter-spacing:0.06em;text-transform:uppercase;">Edition 09 &bull; Wave 6 OpenSpec Locked Architecture Live</div>
+      <div style="font-size:11px;font-weight:800;color:#2dd4bf;letter-spacing:0.06em;text-transform:uppercase;">Edition 10 &bull; Wave 6 OpenSpec Locked Architecture Live</div>
       <h2 style="margin:4px 0 6px;font-size:20px;color:#ffffff;">Unified N=50+ Studio Shell, Dual Modular Overlays (Slot A Pelvic 24 + Slot B Breast/Nipple/Jiggle 12) &amp; Slot D0 -&gt; D1..D8 Exporter</h2>
       <div style="font-size:12.5px;color:#cbd5e1;">One clean 5-tab studio scaling 30 -&gt; 50 -&gt; 100+ JSON profiles with zero HTML rewiring, 3-mode 55-bone SpringBone jiggle co-skinned with G2/G3 garments, Universal Copy/Paste/Jump Adapter Bar across all labs, and 0/45/90/180&deg; #808080 + #2E2E2E + 5-Layer Jigsaw + 0.00%-skin Hollow D6A exports.</div>
     </div>
@@ -1498,4 +1593,4 @@ if 'id="wave6-edition09-hero"' not in root_html:
 if "hb_universal_dock.js" not in root_html:
     root_html = root_html.replace("</body>", DOCK_SNIPPET_ROOT + "</body>", 1)
 (SITE / "index.html").write_text(root_html, encoding="utf-8")
-print("Updated root /index.html to Edition 09 (Wave 6 Unified Studio Hero + Universal Bus)")
+print("Updated root /index.html to Edition 10 (Wave 6 Unified Studio Hero + Universal Bus)")
